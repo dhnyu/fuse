@@ -1,0 +1,37 @@
+{
+  "scene_id": "scn_068144ef07b5a87228d748ab",
+  "crs": "EPSG:5186",
+  "center": [197426.63596318138, 554530.07813631883],
+  "extent": {
+    "xmin": 197176.63596318138,
+    "ymin": 554280.07813631883,
+    "xmax": 197676.63596318138,
+    "ymax": 554780.07813631883
+  },
+  "area_m2": 250000,
+  "width_m": 500,
+  "height_m": 500,
+  "center_within_seoul": true,
+  "district_count": 25,
+  "location": {
+    "admin_kind": "administrative_dong",
+    "boundary_date": "2025-06-30",
+    "center_x": 197426.63596318138,
+    "center_y": 554530.07813631883,
+    "dong_candidate_codes": "11010720",
+    "dong_candidate_names": "청운효자동",
+    "dong_join_status": "unique_match",
+    "eupmyeondong_code": "11010720",
+    "eupmyeondong_name": "청운효자동",
+    "hierarchy_status": "consistent",
+    "latitude": 37.590330176657169,
+    "longitude": 126.97086278809429,
+    "scene_id": "scn_068144ef07b5a87228d748ab",
+    "sigungu_candidate_codes": "11010",
+    "sigungu_candidate_names": "종로구",
+    "sigungu_code": "11010",
+    "sigungu_join_status": "unique_match",
+    "sigungu_name": "종로구",
+    "source_crs": "EPSG:5186"
+  }
+}

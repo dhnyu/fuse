@@ -1,0 +1,49 @@
+descriptor_id,descriptor,unit,mode,rank_region,value
+building_coverage,Building coverage,fraction,standard,Rank 1,0.014837056016449857
+building_coverage,Building coverage,fraction,standard,Upper,0.05147135127644928
+building_coverage,Building coverage,fraction,standard,Middle,0.15875517824685906
+building_coverage,Building coverage,fraction,standard,Lower,0.16068558448603568
+building_coverage,Building coverage,fraction,nonlocal,Rank 1,0.038042958128562995
+building_coverage,Building coverage,fraction,nonlocal,Upper,0.059646390434338004
+building_coverage,Building coverage,fraction,nonlocal,Middle,0.15682739343646004
+building_coverage,Building coverage,fraction,nonlocal,Lower,0.16073403072337394
+road_orientation_dispersion,Road orientation dispersion,dimensionless,standard,Rank 1,0.08095810301488898
+road_orientation_dispersion,Road orientation dispersion,dimensionless,standard,Upper,0.1951491132961411
+road_orientation_dispersion,Road orientation dispersion,dimensionless,standard,Middle,0.29170548391703155
+road_orientation_dispersion,Road orientation dispersion,dimensionless,standard,Lower,0.3072504535901963
+road_orientation_dispersion,Road orientation dispersion,dimensionless,nonlocal,Rank 1,0.17593787596219074
+road_orientation_dispersion,Road orientation dispersion,dimensionless,nonlocal,Upper,0.21417437473022796
+road_orientation_dispersion,Road orientation dispersion,dimensionless,nonlocal,Middle,0.29323866471617466
+road_orientation_dispersion,Road orientation dispersion,dimensionless,nonlocal,Lower,0.30732551867760255
+building_use_composition,Building use composition,dimensionless L2,standard,Rank 1,0.10347814941574078
+building_use_composition,Building use composition,dimensionless L2,standard,Upper,0.2369397303280045
+building_use_composition,Building use composition,dimensionless L2,standard,Middle,0.5753576091090022
+building_use_composition,Building use composition,dimensionless L2,standard,Lower,0.744949627554155
+building_use_composition,Building use composition,dimensionless L2,nonlocal,Rank 1,0.2406780909208766
+building_use_composition,Building use composition,dimensionless L2,nonlocal,Upper,0.2831081074150933
+building_use_composition,Building use composition,dimensionless L2,nonlocal,Middle,0.5754904348842872
+building_use_composition,Building use composition,dimensionless L2,nonlocal,Lower,0.7450377636410892
+mean_relational_degree,Mean relational degree,neighbors/entity,standard,Rank 1,0.7288342343924503
+mean_relational_degree,Mean relational degree,neighbors/entity,standard,Upper,1.7372591981426901
+mean_relational_degree,Mean relational degree,neighbors/entity,standard,Middle,4.318766734236913
+mean_relational_degree,Mean relational degree,neighbors/entity,standard,Lower,4.380709248831103
+mean_relational_degree,Mean relational degree,neighbors/entity,nonlocal,Rank 1,1.4881165701005994
+mean_relational_degree,Mean relational degree,neighbors/entity,nonlocal,Upper,1.96360295458948
+mean_relational_degree,Mean relational degree,neighbors/entity,nonlocal,Middle,4.33622510162124
+mean_relational_degree,Mean relational degree,neighbors/entity,nonlocal,Lower,4.379012548108472
+poi_density,POI density,entities/km²,standard,Rank 1,220.0
+poi_density,POI density,entities/km²,standard,Upper,878.4
+poi_density,POI density,entities/km²,standard,Middle,2684.4
+poi_density,POI density,entities/km²,standard,Lower,2909.0
+poi_density,POI density,entities/km²,nonlocal,Rank 1,556.0
+poi_density,POI density,entities/km²,nonlocal,Upper,1033.8
+poi_density,POI density,entities/km²,nonlocal,Middle,2670.6000000000004
+poi_density,POI density,entities/km²,nonlocal,Lower,2907.3999999999996
+landcover_composition,Land cover composition,dimensionless L2,standard,Rank 1,0.115394236851361
+landcover_composition,Land cover composition,dimensionless L2,standard,Upper,0.24811580666608052
+landcover_composition,Land cover composition,dimensionless L2,standard,Middle,0.6304928520100996
+landcover_composition,Land cover composition,dimensionless L2,standard,Lower,0.7083418134287117
+landcover_composition,Land cover composition,dimensionless L2,nonlocal,Rank 1,0.23410714246049194
+landcover_composition,Land cover composition,dimensionless L2,nonlocal,Upper,0.28319967327662354
+landcover_composition,Land cover composition,dimensionless L2,nonlocal,Middle,0.632761666692178
+landcover_composition,Land cover composition,dimensionless L2,nonlocal,Lower,0.7084933365513869

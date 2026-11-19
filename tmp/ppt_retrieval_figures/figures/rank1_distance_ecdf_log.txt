@@ -1,0 +1,4 @@
+거리 ECDF의 가로축을 로그로 표시하여 매우 짧은 Standard 거리부터 수십 km까지 함께 보여준다. 250 m, 2 km, 10 km 보조선을 포함한다. 거리는 EPSG:5186 중심 간 평면거리이다.
+
+입력: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet
+9,000개 query, FM, Standard/Non-local Rank-1. 저장된 결과만 집계; 검색 재계산 없음.

@@ -1,0 +1,4 @@
+Four views: descriptive group mean strength, all 22 descriptor medians compared between modes, land-cover rank-region lines in original units, and normalized mode gaps for all six representative descriptors. Panel (d) uses percentage of each descriptor’s Standard Lower difference, not percentage change from each region’s own value.
+
+Source: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/summary.parquet
+Full-precision accepted summaries; display-only transformations. No retrieval, correlations or descriptors recomputed.

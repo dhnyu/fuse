@@ -1,0 +1,4 @@
+같은 구간 경계로 정규화한 histogram. 각 막대 높이는 전체 query 중 해당 구간의 비율이다. 두 분포의 폭과 꼬리를 비교한다.
+
+입력: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet
+9,000개 query, FM, Standard/Non-local Rank-1. 저장된 결과만 집계; 검색 재계산 없음.

@@ -1,0 +1,4 @@
+같은 query ID끼리 연결해 Standard − Non-local을 계산했다. 첫 histogram 구간에는 정확히 0인 값과 작은 양수 감소량이 함께 포함되며, 0의 비율은 별도로 표기했다.
+
+입력: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet
+9,000개 query, FM, Standard/Non-local Rank-1. 저장된 결과만 집계; 검색 재계산 없음.

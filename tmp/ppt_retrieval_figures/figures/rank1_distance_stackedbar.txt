@@ -1,0 +1,4 @@
+각 모드 9,000개 query를 네 가지 서로 겹치지 않는 거리 구간에 배분했다. 거리 재분배를 가장 빠르게 이해할 수 있다. 색상은 거리 구간이며 모드는 행으로 구분한다.
+
+입력: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet
+9,000개 query, FM, Standard/Non-local Rank-1. 저장된 결과만 집계; 검색 재계산 없음.

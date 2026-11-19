@@ -1,0 +1,4 @@
+Two mode heatmaps for all six representative descriptors. Each row uses a common denominator across both modes: the maximum of that descriptor’s eight stored values. Exact displayed values remain in original units, so no cross-unit absolute magnitude comparison is implied.
+
+Source: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/summary.parquet
+Full-precision accepted summaries; display-only transformations. No retrieval, correlations or descriptors recomputed.

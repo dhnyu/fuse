@@ -1,0 +1,49 @@
+schema_version: 1
+study_id: ablation8_20261119
+models:
+- FM
+- RM
+- VM-all-context
+- VM-geographic-context
+- VM-semantic
+- VM-all
+- VM-geographic
+- VM-semantic-context
+output_root: /mnt/hdd002/dhnyu/fusedata/experiments/ablation8_20261119
+store: /mnt/hdd002/dhnyu/fusedata/targets/fuse-ablation8-20261119
+log_root: /members/dhnyu/fuse/logs/ablation8_20261119
+prepared_cache: /members/dhnyu/fuse-cache/s09cache_dc4e9e271e40ffe8ae17967c
+canonical_cache: /mnt/hdd002/dhnyu/fusedata/models/reduced/formal_training/prepared_cache/s09cache_dc4e9e271e40ffe8ae17967c
+s10_root: /mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10/s10gen_a24b979d4c1557387cbbec35
+reuse: {}
+training_order:
+- VM-all
+- VM-geographic
+- VM-semantic-context
+seed_policy: existing_configuration_seed_with_model_identity
+root_seed: 20260828
+new_configuration_prefix: ablation8_
+dimension: 256
+contrastive_dimension: 256
+bank_k: 8
+augmentation_intensity: 1.0
+ema: 0.999
+peak_learning_rate: 0.001
+world_size: 2
+per_rank_batch: 16
+updates_per_epoch: 76
+maximum_epochs: 200
+validation_interval: 5
+patience: 4
+threads_per_rank: 1
+controller_workers: 1
+nonlocal_m: 2000
+retrieval_k: 10
+query_selection_seed: 20261116
+parent_study: /mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116
+aliases:
+  FM: FM
+  RM: RM
+  VM-all-context: VM
+  VM-geographic-context: VM-geographic
+  VM-semantic: VM-semantic

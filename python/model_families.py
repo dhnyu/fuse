@@ -84,7 +84,8 @@ class SceneEncoder(nn.Module):
         self.register_buffer("wavelengths", torch.logspace(
             math.log10(float(wavelength["minimum_m"])), math.log10(float(wavelength["maximum_m"])),
             int(wavelength["count"])))
-        self.position_encoder = projected_block(64, d, d, dropout, True)
+        if "relative" in self.contract.modalities:
+            self.position_encoder = projected_block(64, d, d, dropout, True)
         if "geometry" in self.contract.modalities:
             self.magnitude_encoder = projected_block(128, 2 * d, d, dropout, False)
             self.phase_encoder = projected_block(256, 2 * d, d, dropout, False)
@@ -187,7 +188,8 @@ class SceneEncoder(nn.Module):
             observed = set(int(value) for value in entities["entity_type"].unique().tolist())
             if not observed <= allowed:
                 raise ValueError("B-series input contains an excluded entity source")
-        values["relative"] = self.position_encoder(sinusoidal_position_features(entities["relative_position_m"], self.wavelengths))
+        if "relative" in self.contract.modalities:
+            values["relative"] = self.position_encoder(sinusoidal_position_features(entities["relative_position_m"], self.wavelengths))
         if "geometry" in self.contract.modalities:
             if geometry is None: raise ValueError("active geometry modality requires Fourier features")
             values["geometry"] = self.geometry_fusion(torch.cat((self.magnitude_encoder(geometry[0]), self.phase_encoder(geometry[1])), 1))

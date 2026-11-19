@@ -1,0 +1,137 @@
+{
+  "created_kst": "2026-10-20T01:35:30.895563+09:00",
+  "source": "Existing accepted full-precision machine-readable summary; supplied rounded values used only for validation",
+  "input_sha256": {
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/summary.parquet": "12d335187679abefa4323af88c09e1e6475c16ea8accb07d78f760885b0997cc",
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/manifest.json": "74f1e65693757343aa38c6122f6a57830059caff71b590660d5d571e05280d26",
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/descriptor_acceptance/accepted/dictionary.json": "cc0a9cb0c7105cda8f340312dc68761fd9c7f34514d76e9af732d0871c03a2c2",
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_revalidation/s11rv_c41x8mg_/receipt.json": "5341490f9c8a31584cc2d313e97c7403e4a98dab49edfcced0565a44cd8db0cb",
+    "/members/dhnyu/dhnyu-masters-dissertation/template/sections/chapters/results/04-representation-analysis.typ": "dd7a7eb5566db97fd10bf6970d9afd39f7cd7ee595064228b71578fcf00a38c1"
+  },
+  "provided_numeric_values_checked": 136,
+  "valid_query_counts_checked": 22,
+  "overview_descriptor_count": 22,
+  "representative_descriptor_count": 6,
+  "all_medians_negative": true,
+  "all_nonlocal_medians_less_negative": true,
+  "six_profiles_nondecreasing_both_modes": true,
+  "six_maximum_absolute_gaps_at_rank1": true,
+  "source_preservation": "PASS",
+  "text_canvas_bounds": "PASS",
+  "scientific_recomputation": false,
+  "figures": [
+    {
+      "name": "table47_dumbbell_ranked",
+      "pixels": [
+        4800,
+        3300
+      ],
+      "description": "All 22 descriptors sorted by Standard median rho. A gray connector shows the small mode gap; a group label on each row provides thematic context. The top three are mean elevation, building use and land cover.",
+      "descriptor_count": 22
+    },
+    {
+      "name": "table47_groupedbar_alignment_strength",
+      "pixels": [
+        4800,
+        3300
+      ],
+      "description": "All 22 descriptors sorted by Standard rho; paired bars compare modes. Strength is exactly -median rho; no pooling of query-level correlations. Larger values indicate stronger correspondence.",
+      "descriptor_count": 22
+    },
+    {
+      "name": "table47_groupedbar_median_rho",
+      "pixels": [
+        4800,
+        3300
+      ],
+      "description": "All 22 descriptors sorted by Standard rho; paired bars compare modes. More negative values indicate stronger correspondence.",
+      "descriptor_count": 22
+    },
+    {
+      "name": "table47_heatmap",
+      "pixels": [
+        4800,
+        3300
+      ],
+      "description": "All 22 descriptors in original group order. Cell numbers are original negative median rho; color intensity is -rho. White separators and right-side labels distinguish descriptor groups.",
+      "descriptor_count": 22
+    },
+    {
+      "name": "table47_standard_vs_nonlocal_scatter",
+      "pixels": [
+        3840,
+        2700
+      ],
+      "description": "One point per descriptor (22 total), against the equality line. Points above the line have a less negative Non-local median. Five key strong and weak descriptors are labeled.",
+      "descriptor_count": 22
+    },
+    {
+      "name": "table47_group_summary",
+      "pixels": [
+        4200,
+        2400
+      ],
+      "description": "A descriptive, unweighted average of -median rho within each of six groups, computed from existing summaries. It is not a pooled Spearman coefficient or a measure weighted by valid-query count.",
+      "descriptor_count": 22
+    },
+    {
+      "name": "table47_valid_query_counts",
+      "pixels": [
+        4800,
+        3300
+      ],
+      "description": "All 22 descriptor support counts, common to both modes, with percentage of 9,000 evaluation queries. Undefined descriptors remain missing and are not imputed as zero.",
+      "descriptor_count": 22
+    },
+    {
+      "name": "table48_rank_region_lines",
+      "pixels": [
+        5100,
+        3000
+      ],
+      "description": "Six representative descriptors in their original units. Values are medians across queries of the mean valid descriptor difference within each region. All six stored profiles are nondecreasing in both modes; differences between modes are largest at Rank 1.",
+      "descriptor_count": 6
+    },
+    {
+      "name": "table48_heatmap_dualmode",
+      "pixels": [
+        4800,
+        2550
+      ],
+      "description": "Two mode heatmaps for all six representative descriptors. Each row uses a common denominator across both modes: the maximum of that descriptor\u2019s eight stored values. Exact displayed values remain in original units, so no cross-unit absolute magnitude comparison is implied.",
+      "descriptor_count": 6
+    },
+    {
+      "name": "table48_nonlocal_minus_standard",
+      "pixels": [
+        4800,
+        2550
+      ],
+      "description": "Cell numbers are raw Non-local minus Standard differences. Diverging colors use gap divided by the descriptor\u2019s Standard Lower value to compare patterns across incompatible units; this denominator is fixed within each row. Tiny negative Middle/Lower gaps are retained, not clipped.",
+      "descriptor_count": 6
+    },
+    {
+      "name": "alignment_summary_multipanel",
+      "pixels": [
+        5760,
+        3240
+      ],
+      "description": "Four views: descriptive group mean strength, all 22 descriptor medians compared between modes, land-cover rank-region lines in original units, and normalized mode gaps for all six representative descriptors. Panel (d) uses percentage of each descriptor\u2019s Standard Lower difference, not percentage change from each region\u2019s own value.",
+      "descriptor_count": 22
+    }
+  ],
+  "visual_review": {
+    "contact_sheet": "All 11 PNGs reviewed",
+    "individual_review": [
+      "table47_dumbbell_ranked",
+      "table47_groupedbar_alignment_strength",
+      "table47_group_summary",
+      "table48_rank_region_lines",
+      "table48_nonlocal_minus_standard",
+      "alignment_summary_multipanel"
+    ],
+    "corrections": "Separated subtitles from titles; removed overlapping composite panel title; reduced scatter tick density",
+    "status": "PASS"
+  },
+  "plot_script_sha256": "153ce434d25dcb3eac052ff7cb6efa9cd5205ecd037aacaec563cb335f82c395"
+}

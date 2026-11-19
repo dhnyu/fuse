@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "query": "scn_011c63b4ca6296d9f1765fa4",
+      "stored_records_exact": 62,
+      "rank1_exact": true,
+      "independent_sort_exact": true,
+      "layout": {
+        "cards": 7,
+        "results": 6,
+        "images": true,
+        "overflow": [],
+        "boxes": [
+          {
+            "x": 876,
+            "y": 100,
+            "w": 538.65625,
+            "h": 628
+          },
+          {
+            "x": 1432.65625,
+            "y": 100,
+            "w": 538.671875,
+            "h": 628
+          },
+          {
+            "x": 1989.328125,
+            "y": 100,
+            "w": 538.671875,
+            "h": 628
+          },
+          {
+            "x": 876,
+            "y": 746,
+            "w": 538.65625,
+            "h": 628
+          },
+          {
+            "x": 1432.65625,
+            "y": 746,
+            "w": 538.671875,
+            "h": 628
+          },
+          {
+            "x": 1989.328125,
+            "y": 746,
+            "w": 538.671875,
+            "h": 628
+          }
+        ]
+      },
+      "png_size": [
+        5120,
+        2880
+      ]
+    },
+    {
+      "query": "scn_23e39be038a3bf0de6783dcd",
+      "stored_records_exact": 62,
+      "rank1_exact": true,
+      "independent_sort_exact": true,
+      "layout": {
+        "cards": 7,
+        "results": 6,
+        "images": true,
+        "overflow": [],
+        "boxes": [
+          {
+            "x": 876,
+            "y": 100,
+            "w": 538.65625,
+            "h": 628
+          },
+          {
+            "x": 1432.65625,
+            "y": 100,
+            "w": 538.671875,
+            "h": 628
+          },
+          {
+            "x": 1989.328125,
+            "y": 100,
+            "w": 538.671875,
+            "h": 628
+          },
+          {
+            "x": 876,
+            "y": 746,
+            "w": 538.65625,
+            "h": 628
+          },
+          {
+            "x": 1432.65625,
+            "y": 746,
+            "w": 538.671875,
+            "h": 628
+          },
+          {
+            "x": 1989.328125,
+            "y": 746,
+            "w": 538.671875,
+            "h": 628
+          }
+        ]
+      },
+      "png_size": [
+        5120,
+        2880
+      ]
+    }
+  ],
+  "source_hashes_unchanged": true,
+  "reference_public_config_equal": true
+}

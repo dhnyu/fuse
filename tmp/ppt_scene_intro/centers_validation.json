@@ -1,0 +1,12 @@
+{
+  "source": "/mnt/hdd002/dhnyu/fusedata/scene_data/reduced/index/rsi_55ccb6d830dac6767b822f16/spatial_scene_index.parquet",
+  "source_sha256_expected": "0ff1357c101ff154ee8a1b7f4c9d655050d5d03796f0c40edc614b07fbfcfe23",
+  "counts": {
+    "evaluation": 9000,
+    "training": 2421,
+    "validation": 1000
+  },
+  "crs": "EPSG:5186",
+  "all_centers_in_seoul": true,
+  "unique_ids": true
+}

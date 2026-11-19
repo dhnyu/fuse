@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "created_at": "2026-10-12T00:26:52.788199+09:00",
+  "detailed_scene_ids": [
+    "scn_068144ef07b5a87228d748ab"
+  ],
+  "scene_center_counts": {
+    "evaluation": 9000,
+    "training": 2421,
+    "validation": 1000
+  },
+  "scene_center_source": {
+    "path": "/mnt/hdd002/dhnyu/fusedata/scene_data/reduced/index/rsi_55ccb6d830dac6767b822f16/spatial_scene_index.parquet",
+    "sha256": "0ff1357c101ff154ee8a1b7f4c9d655050d5d03796f0c40edc614b07fbfcfe23"
+  },
+  "point_alpha": 0.15,
+  "point_size_pt2": 1.1,
+  "viewer_style_reference": "https://reliable-president-increasing-munich.trycloudflare.com",
+  "viewer_svg_exact_except_output_dimensions": true,
+  "scene_center_5186": [
+    197426.63596318138,
+    554530.0781363188
+  ],
+  "extent_5186": {
+    "xmin": 197176.63596318138,
+    "ymin": 554280.0781363188,
+    "xmax": 197676.63596318138,
+    "ymax": 554780.0781363188
+  },
+  "window_m": [
+    500,
+    500
+  ],
+  "area_m2": 250000,
+  "center_within_seoul": true,
+  "counts": {
+    "building": 90,
+    "road": 20,
+    "poi": 51
+  },
+  "accepted_svg_geometry_unchanged": true,
+  "vector_coordinates_inside_window": true,
+  "original_input_and_viewer_hashes_verified": true,
+  "source_files_unchanged": true,
+  "landcover_shape": [
+    22,
+    100,
+    100
+  ],
+  "landcover_valid_cells": 10000,
+  "dem_shape": [
+    17,
+    17
+  ],
+  "dem_valid_cells": 289,
+  "dem_display": "scene-relative grayscale of training-standardized elevations; no metric elevation labels",
+  "landcover_display": "exact live Variant C layer: official LC palette without whitening, soft DEM relief, building outlines, road halos and POIs",
+  "outputs": {
+    "figure_scene_study_area.png": {
+      "dimensions": [
+        3200,
+        1800
+      ],
+      "sha256": "0ee14dd21b417d3c959363c3f6a8ae72061ae5ca3afe841bbed95bb4e9a55933",
+      "bytes": 1103059
+    },
+    "figure_scene_example.png": {
+      "dimensions": [
+        3200,
+        1800
+      ],
+      "sha256": "5e2d8713bc7a7fea3d879350ccbdcfa6a59a30066fa15b213d2675676a1258e2",
+      "bytes": 672720
+    }
+  },
+  "input_sha256": {
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10/s10gen_a24b979d4c1557387cbbec35/original_inputs/scn_068144ef07b5a87228d748ab.pt": "1a646995168adbdfee0fac1ceec1facd51eeb584a580bd354e241006fcd0f306",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_models_ca8e9bba52741dd6a0ff563b/index.json": "0c08fc349b2c8059eeee9f61f3558fc394a8f55cdd744663ccd4d64d0efaacf9",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_models_ca8e9bba52741dd6a0ff563b/palette.json": "7ba0d95cb39534e8b0ce26f2b5f48906e06e0acaadb499d967284ef360e7ba9a",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_models_ca8e9bba52741dd6a0ff563b/summaries/scn_068144ef07b5a87228d748ab.json": "640f81151bb1224ea0a6156ee704193daf17516e23c45af7cfb36cdf597cb113",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_models_ca8e9bba52741dd6a0ff563b/details/scn_068144ef07b5a87228d748ab.json": "b2dc2c74e04d5182b10ae73845d478de7a4f35720e390d55576836ac663d4015",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_models_ca8e9bba52741dd6a0ff563b/lc/scn_068144ef07b5a87228d748ab.json": "89e39c70d417434fdc5dd523fdd6d0a46635b9a955bc1c24edb903cd5129342a",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sido_00_2025_2Q.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sido_00_2025_2Q.dbf": "37584ab7f943cffb14f81f7ddde5284529d7e82644b667e88d70f5b3d116819a",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sido_00_2025_2Q.prj": "e21b26451491c617318aab7d28abf4d07f5facc2aed1564e082ec8d4268cfa3b",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sido_00_2025_2Q.shp": "8edb33f1f633002a41f9bc407943cbebf0c2d8d5b3c18bd3fa5eb41aabe7e77e",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sido_00_2025_2Q.shx": "e70c77ef6c164fe1d3596326b05e700055c7f5267feeaad9defa6936c7f436ea",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sigungu_00_2025_2Q.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sigungu_00_2025_2Q.dbf": "18f7d3a5f0fd8cf12e4a5deca3faf52133db4f7221dfbeccedf94ec06b58ece6",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sigungu_00_2025_2Q.prj": "e21b26451491c617318aab7d28abf4d07f5facc2aed1564e082ec8d4268cfa3b",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sigungu_00_2025_2Q.shp": "85523b10411652aa6b5c286a82eff7e77c7e563d5f644eb62a221a121f7e3968",
+    "/mnt/hdd002/dhnyu/fusedata/koreaadmin/bnd_sigungu_00_2025_2Q.shx": "9fbaeb394ffde8be2fce4e47f2420ac63942fbbdf6c15cf2c71ac69136b9428c",
+    "/mnt/hdd002/dhnyu/fusedata/scene_data/reduced/index/rsi_55ccb6d830dac6767b822f16/spatial_scene_index.parquet": "0ff1357c101ff154ee8a1b7f4c9d655050d5d03796f0c40edc614b07fbfcfe23",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/config.json": "96972457ea7267fa3b1c8452061523274e876d9ef76609cf55f174dcd18e927b",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/catalog.json": "a1ba748ab541a652449abe2b6f8f6faad6a398e388bfe06a7df4fc0c5ecd24c3",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_068144ef07b5a87228d748ab.json": "7bc4dbce1ce1b966beef0257c2b0f0871cfcc39a48eb63067222d7c2f29ea289"
+  },
+  "git_commit": "851efd0c94120ff250f34502fceba73a45080281"
+}

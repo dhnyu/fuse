@@ -1,0 +1,4 @@
+유사도 ECDF, 동일 query 감소량, 거리 ECDF, 거리 구간 비율을 한 장에 통합했다. 전체 비교를 소개하거나 개별 그림 뒤에 요약하기 좋다. 상세 설명에는 개별 그림을 권장한다.
+
+입력: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet
+9,000개 query, FM, Standard/Non-local Rank-1. 저장된 결과만 집계; 검색 재계산 없음.

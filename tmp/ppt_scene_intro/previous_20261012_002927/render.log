@@ -1,0 +1,78 @@
+Fontconfig warning: using without calling FcInit()
+{
+  "status": "PASS",
+  "created_at": "2026-10-12T00:26:52.788199+09:00",
+  "detailed_scene_ids": [
+    "scn_068144ef07b5a87228d748ab"
+  ],
+  "scene_center_counts": {
+    "evaluation": 9000,
+    "training": 2421,
+    "validation": 1000
+  },
+  "scene_center_source": {
+    "path": "/mnt/hdd002/dhnyu/fusedata/scene_data/reduced/index/rsi_55ccb6d830dac6767b822f16/spatial_scene_index.parquet",
+    "sha256": "0ff1357c101ff154ee8a1b7f4c9d655050d5d03796f0c40edc614b07fbfcfe23"
+  },
+  "point_alpha": 0.15,
+  "point_size_pt2": 1.1,
+  "viewer_style_reference": "https://reliable-president-increasing-munich.trycloudflare.com",
+  "viewer_svg_exact_except_output_dimensions": true,
+  "scene_center_5186": [
+    197426.63596318138,
+    554530.0781363188
+  ],
+  "extent_5186": {
+    "xmin": 197176.63596318138,
+    "ymin": 554280.0781363188,
+    "xmax": 197676.63596318138,
+    "ymax": 554780.0781363188
+  },
+  "window_m": [
+    500,
+    500
+  ],
+  "area_m2": 250000,
+  "center_within_seoul": true,
+  "counts": {
+    "building": 90,
+    "road": 20,
+    "poi": 51
+  },
+  "accepted_svg_geometry_unchanged": true,
+  "vector_coordinates_inside_window": true,
+  "original_input_and_viewer_hashes_verified": true,
+  "source_files_unchanged": true,
+  "landcover_shape": [
+    22,
+    100,
+    100
+  ],
+  "landcover_valid_cells": 10000,
+  "dem_shape": [
+    17,
+    17
+  ],
+  "dem_valid_cells": 289,
+  "dem_display": "scene-relative grayscale of training-standardized elevations; no metric elevation labels",
+  "landcover_display": "exact live Variant C layer: official LC palette without whitening, soft DEM relief, building outlines, road halos and POIs",
+  "outputs": {
+    "figure_scene_study_area.png": {
+      "dimensions": [
+        3200,
+        1800
+      ],
+      "sha256": "0ee14dd21b417d3c959363c3f6a8ae72061ae5ca3afe841bbed95bb4e9a55933",
+      "bytes": 1103059
+    },
+    "figure_scene_example.png": {
+      "dimensions": [
+        3200,
+        1800
+      ],
+      "sha256": "5e2d8713bc7a7fea3d879350ccbdcfa6a59a30066fa15b213d2675676a1258e2",
+      "bytes": 672720
+    }
+  },
+  "git_commit": "851efd0c94120ff250f34502fceba73a45080281"
+}

@@ -1,0 +1,319 @@
+{
+  "created_kst": "2026-10-20T00:39:03.575098+09:00",
+  "font": [
+    "Noto Sans CJK KR",
+    "Regular"
+  ],
+  "font_file": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+  "border_colors": {
+    "self": "#505050",
+    "standard": "#26834A",
+    "nonlocal": "#BF3D3D"
+  },
+  "source_file_count": 104,
+  "all_original_files_unchanged": true,
+  "outputs": [
+    {
+      "file": "/members/dhnyu/fuse/tmp/ppt_retrieval_composites/query_scn_011c63b4ca6296d9f1765fa4_presentation_v2.png",
+      "pixels": [
+        5120,
+        2880
+      ],
+      "bytes": 6258732,
+      "scene_count": 7,
+      "cards": [
+        {
+          "scene_id": "scn_011c63b4ca6296d9f1765fa4",
+          "mode": "self",
+          "texts": [
+            "질의 장면",
+            "서울 노원구 · 상계3·4동",
+            "코사인 유사도",
+            "1.0000",
+            "질의 장면과의 거리",
+            "0 m"
+          ],
+          "map_sha256": "ca0fb722688c7f30a1a57255bdf04664bc2c2baf5b2ef6b17e91fe5511676a3e",
+          "map_box": [
+            120,
+            705,
+            1540,
+            2125
+          ]
+        },
+        {
+          "scene_id": "scn_e3ad0189ee8723053ae2c145",
+          "mode": "standard",
+          "texts": [
+            "Standard",
+            "서울 노원구 · 상계3·4동",
+            "코사인 유사도",
+            "0.9463",
+            "질의 장면과의 거리",
+            "92 m",
+            "순위 1 / 8,999"
+          ],
+          "map_sha256": "a4787d1e5ef3f011f88c461e68e9e37ad3dd392ce90a105a4db11718fffda109",
+          "map_box": [
+            1710,
+            246,
+            2670,
+            1206
+          ]
+        },
+        {
+          "scene_id": "scn_d34b2c44e2812fc16723728b",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 관악구 · 행운동",
+            "코사인 유사도",
+            "0.6661",
+            "질의 장면과의 거리",
+            "23.23 km",
+            "순위 1 / 8,848"
+          ],
+          "map_sha256": "1cf1f1196c37a0d743efa5f2949af760d0c68291e01417862d2d529406eec6a9",
+          "map_box": [
+            2860,
+            246,
+            3820,
+            1206
+          ]
+        },
+        {
+          "scene_id": "scn_0bd226264df077e07a6abeb0",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 양천구 · 신정3동",
+            "코사인 유사도",
+            "0.3787",
+            "질의 장면과의 거리",
+            "28.01 km",
+            "순위 249 / 8,848"
+          ],
+          "map_sha256": "0c7eb55530a17c8ba0166f9abb6d39956f113dbf24399bc87444effd000158bd",
+          "map_box": [
+            4010,
+            246,
+            4970,
+            1206
+          ]
+        },
+        {
+          "scene_id": "scn_5f7c1e6515eb2f5b02e710ab",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 서대문구 · 천연동",
+            "코사인 유사도",
+            "0.0903",
+            "질의 장면과의 거리",
+            "15.75 km",
+            "순위 2,889 / 8,848"
+          ],
+          "map_sha256": "e054ad5031c840a097dbf8534c79685735baba1b2d229a4a47551fba6bc81ac4",
+          "map_box": [
+            1710,
+            1634,
+            2670,
+            2594
+          ]
+        },
+        {
+          "scene_id": "scn_34afba2b1baa41027d305530",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 강남구 · 압구정동",
+            "코사인 유사도",
+            "-0.1976",
+            "질의 장면과의 거리",
+            "16.96 km",
+            "순위 7,811 / 8,848"
+          ],
+          "map_sha256": "4de5269e5233625ae6c645a1277a6c81841d3ced38af934b09566a61d3215a47",
+          "map_box": [
+            2860,
+            1634,
+            3820,
+            2594
+          ]
+        },
+        {
+          "scene_id": "scn_573707815fd09329b1173ccf",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 강서구 · 공항동",
+            "코사인 유사도",
+            "-0.4855",
+            "질의 장면과의 거리",
+            "29.65 km",
+            "순위 8,848 / 8,848"
+          ],
+          "map_sha256": "da07dc7ec7cc1b2cbf196812472bd889035b98e953add036d36ebba852bc9f4b",
+          "map_box": [
+            4010,
+            1634,
+            4970,
+            2594
+          ]
+        }
+      ],
+      "checks": "HTML/JSON values and order, SVG hash, Korean glyph coverage, text bounds, exported map pixels: PASS"
+    },
+    {
+      "file": "/members/dhnyu/fuse/tmp/ppt_retrieval_composites/query_scn_23e39be038a3bf0de6783dcd_presentation_v2.png",
+      "pixels": [
+        5120,
+        2880
+      ],
+      "bytes": 5994839,
+      "scene_count": 7,
+      "cards": [
+        {
+          "scene_id": "scn_23e39be038a3bf0de6783dcd",
+          "mode": "self",
+          "texts": [
+            "질의 장면",
+            "서울 관악구 · 청룡동",
+            "코사인 유사도",
+            "1.0000",
+            "질의 장면과의 거리",
+            "0 m"
+          ],
+          "map_sha256": "a931c18daf282df0f094ac3dd3b3b2196e33385637a9d38f29f6c147a83af0c8",
+          "map_box": [
+            120,
+            705,
+            1540,
+            2125
+          ]
+        },
+        {
+          "scene_id": "scn_4358af031b62271ed5ee308b",
+          "mode": "standard",
+          "texts": [
+            "Standard",
+            "서울 관악구 · 청룡동",
+            "코사인 유사도",
+            "0.8748",
+            "질의 장면과의 거리",
+            "65 m",
+            "순위 1 / 8,999"
+          ],
+          "map_sha256": "361154d7c41f86410ed8bedbde1c7a616f75b95e859c62602e215dd0ab3c68e6",
+          "map_box": [
+            1710,
+            246,
+            2670,
+            1206
+          ]
+        },
+        {
+          "scene_id": "scn_4664f18b88ec3e5a04eb5822",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 강남구 · 역삼1동",
+            "코사인 유사도",
+            "0.7055",
+            "질의 장면과의 거리",
+            "8.77 km",
+            "순위 1 / 8,814"
+          ],
+          "map_sha256": "edea5fbfdbc5b144d11d7101a9bda0064a82e80e0f99659f3734e079a07cd19f",
+          "map_box": [
+            2860,
+            246,
+            3820,
+            1206
+          ]
+        },
+        {
+          "scene_id": "scn_1bd0b35cf4f665a193b4e05b",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 마포구 · 서교동",
+            "코사인 유사도",
+            "0.3912",
+            "질의 장면과의 거리",
+            "8.62 km",
+            "순위 286 / 8,814"
+          ],
+          "map_sha256": "52ce5aba5539d9cb9f9d41c5f1e839d672c857221538c6677c3015ee32b39f78",
+          "map_box": [
+            4010,
+            246,
+            4970,
+            1206
+          ]
+        },
+        {
+          "scene_id": "scn_3a05b41b9a652eae52322611",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 은평구 · 수색동",
+            "코사인 유사도",
+            "0.0768",
+            "질의 장면과의 거리",
+            "12.91 km",
+            "순위 3,119 / 8,814"
+          ],
+          "map_sha256": "da80456f8ba91bedfed543013b04860b0929001ff0f56ce95dcb9e823f24dd60",
+          "map_box": [
+            1710,
+            1634,
+            2670,
+            2594
+          ]
+        },
+        {
+          "scene_id": "scn_bf9dbdc46d4f868b0b1f6262",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 강남구 · 일원1동",
+            "코사인 유사도",
+            "-0.2376",
+            "질의 장면과의 거리",
+            "12.69 km",
+            "순위 7,926 / 8,814"
+          ],
+          "map_sha256": "744a47c050b2673e014837bc4119eecd61835282df4fafaebfbecf565b00fb25",
+          "map_box": [
+            2860,
+            1634,
+            3820,
+            2594
+          ]
+        },
+        {
+          "scene_id": "scn_f127b3ba0b9a812586f1d5ab",
+          "mode": "nonlocal",
+          "texts": [
+            "Non-local",
+            "서울 마포구 · 상암동",
+            "코사인 유사도",
+            "-0.5519",
+            "질의 장면과의 거리",
+            "11.44 km",
+            "순위 8,814 / 8,814"
+          ],
+          "map_sha256": "ca918fac6a91863fba0235ecebbbe7daed81f94aa54d36cee69f486a0dcd4217",
+          "map_box": [
+            4010,
+            1634,
+            4970,
+            2594
+          ]
+        }
+      ],
+      "checks": "HTML/JSON values and order, SVG hash, Korean glyph coverage, text bounds, exported map pixels: PASS"
+    }
+  ]
+}

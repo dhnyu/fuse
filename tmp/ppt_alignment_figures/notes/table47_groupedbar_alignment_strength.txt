@@ -1,0 +1,4 @@
+All 22 descriptors sorted by Standard rho; paired bars compare modes. Strength is exactly -median rho; no pooling of query-level correlations. Larger values indicate stronger correspondence.
+
+Source: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/summary.parquet
+Full-precision accepted summaries; display-only transformations. No retrieval, correlations or descriptors recomputed.

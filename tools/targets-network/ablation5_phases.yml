@@ -1,0 +1,8 @@
+schema_version: '1.0.0'
+required_phase_ids: [Foundation, Ablation5]
+phases:
+  - {id: Foundation, label: Inputs, color: '#475569'}
+  - {id: Ablation5, label: Five-model experiment, color: '#0369A1'}
+exact: {}
+rules:
+  - {phase: Ablation5, pattern: '^a5_', future: false}

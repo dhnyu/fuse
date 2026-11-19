@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "panels": 14,
+  "actual_dom_metadata_exact": true,
+  "distance_math_dist_tolerance_m": 1e-09,
+  "max_float64_cosine_error": 1.7881393421514957e-07,
+  "output_sha256": {
+    "query_scn_011c63b4ca6296d9f1765fa4_composite.png": "dd406d6963e64abf277a809f1f171b2654e3aeeda9965c96032b6af06dd789c4",
+    "query_scn_23e39be038a3bf0de6783dcd_composite.png": "514d902e6c0a9cd8003f85a12074c8ded10ab11914a1d454c262a9da38ac1cf1"
+  },
+  "sources_unchanged": true
+}

@@ -1,0 +1,4 @@
+All 22 descriptors in original group order. Cell numbers are original negative median rho; color intensity is -rho. White separators and right-side labels distinguish descriptor groups.
+
+Source: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/summary.parquet
+Full-precision accepted summaries; display-only transformations. No retrieval, correlations or descriptors recomputed.

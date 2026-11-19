@@ -1,0 +1,2 @@
+Presentation histogram with English axes and legend only. No title or annotations. Saved Rank-1 results; 9,000 queries per mode. Heights are per-bin proportions, normalized separately per mode. Distance bins are equally spaced in logarithmic distance, not linear km.
+Source: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet

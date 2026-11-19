@@ -1,0 +1,857 @@
+{
+  "created_kst": "2026-10-12T01:58:48.809018+09:00",
+  "git_commit": "851efd0c94120ff250f34502fceba73a45080281",
+  "purpose": "Master thesis defense presentation; not an official dissertation figure",
+  "reference_url": "https://reliable-president-increasing-munich.trycloudflare.com/",
+  "model": {
+    "acceptance": "p9accv2_b885ef3b63cf88667d2727bd",
+    "authority": "s09auth_174f71df75452977dfd43c61",
+    "bytes": 9216128,
+    "checkpoint": "p9ck_8ff9d205b9ff93e4d985ab06",
+    "configuration": "cmp_FM",
+    "dimension": 256,
+    "embedding_manifest": "s10_embeddings_f70b8dbb9eaf05657fca83d2",
+    "embedding_path": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10/s10gen_a24b979d4c1557387cbbec35/embeddings/cmp_FM/manifest.json",
+    "family": "FM",
+    "group": "COMPARISON",
+    "label": "FM (cmp_FM)",
+    "norm_max": 1.0000001192092896,
+    "norm_min": 0.9999998211860657,
+    "orders": "cmp_FM/orders.json",
+    "orders_sha256": "a0f81dac1afdaadc2a1334c3110e75a2b6b0f981acad1e2f0df8fcdf0d34f9d7",
+    "payload_sha256": "5bf36f518cd24bb8384f3732287a8f7a9df62e0a4375f735183c49c7b64bae9e"
+  },
+  "selection_rule": "1-based ceil(p*N), p=0.25,0.50,0.75,1.00; index=rank-1; descending float32 GEMV cosine; exact ties lexical scene ID",
+  "standard_rule": "Exclude self only",
+  "nonlocal_rule": "Exclude self and EPSG:5186 Euclidean center distance < 2000 m",
+  "public_config_bytes_equal": true,
+  "source_sha256": {
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/config.json": "96972457ea7267fa3b1c8452061523274e876d9ef76609cf55f174dcd18e927b",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/index.json": "0c08fc349b2c8059eeee9f61f3558fc394a8f55cdd744663ccd4d64d0efaacf9",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/catalog.json": "a1ba748ab541a652449abe2b6f8f6faad6a398e388bfe06a7df4fc0c5ecd24c3",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/bands/cmp_FM/orders.json": "a0f81dac1afdaadc2a1334c3110e75a2b6b0f981acad1e2f0df8fcdf0d34f9d7",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10/s10gen_a24b979d4c1557387cbbec35/gallery_manifest.json": "3f7faf720e54aefc570a63e06dbb005511b196f1cd5cb762174c50f1536142c6",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10/s10gen_a24b979d4c1557387cbbec35/acceptance.json": "7db57622f33bb3027f68fe916e3ec1a8d6fbb7aa18a09e0945fe803de8d129f8",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10/s10gen_a24b979d4c1557387cbbec35/rankings/cmp_FM/manifest.json": "3aeab4330fa8ca36f0111e8a7b6bca6455e9906eb63ccd7a2b69d2ca18333106",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10/s10gen_a24b979d4c1557387cbbec35/embeddings/cmp_FM/manifest.json": "81aa39eea921ead66b1ccf5bc0934ef8528fbd78f249f8ec5913f71704cadaa8",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10/s10gen_a24b979d4c1557387cbbec35/embeddings/cmp_FM/vectors.npy": "5bf36f518cd24bb8384f3732287a8f7a9df62e0a4375f735183c49c7b64bae9e",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/bands/cmp_FM/000.bin": "f628dc065fafe9ec606071e7e3b81b08da58d577c7f4e96c3afea73d93887458",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_011c63b4ca6296d9f1765fa4.json": "f4e2cad6931ab3b7c722d566a59c626e01ad94cac0e676f43f4ee60d538e93c6",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_011c63b4ca6296d9f1765fa4.json": "db455f3e9e05cca0b32b100629dcf5afe0e448480a9e24ccc5e77d2225766654",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_e3ad0189ee8723053ae2c145.json": "10ca22e825f9bb81e4e2a6bfd6a05aa5aebafd1fa914819dd41c48cec0e406b1",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_e3ad0189ee8723053ae2c145.json": "03fa0f7858eb00821d5fbb550ac5a4688271518877fd830e3457fc455ea73eae",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_d34b2c44e2812fc16723728b.json": "8716ac87e60668b4cbd495a5014c089634b43734e0c0903d22b4035b8ddd0295",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_d34b2c44e2812fc16723728b.json": "ce8234691a2e1e2daef04a3b470c1b54105950a2fd8eeba522c38eac12111676",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_f48d3f2c49543328c23ee1bd.json": "75cd3956a2bb93feee5211da7cb7e09d406c25e7df83f75f6aeb6d5c632b24b6",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_f48d3f2c49543328c23ee1bd.json": "6822c25baa1f23d4d9b8e7ec697543291abe7378ce16827c80f89ad15706b59c",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_b0d647276540c0f7f4f39d70.json": "f4c25cc5cddf3ee1282553d95dbd5f017c6fe45fd98547a8f6604e939131f7d7",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_b0d647276540c0f7f4f39d70.json": "39260432d67201dca31c0933b1e2acc4410251bb297d517a21d42c75de7ac4a1",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_175caeca3424c37f691e3d52.json": "8ab562cb2a713addd74adc7f8932b9c149474c3c6991083156307e480fe1dd6e",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_175caeca3424c37f691e3d52.json": "7824a6a614052c3cde5b9f554c2d2dbb08bbfeb3dac674c96f788ca9dab12b04",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_573707815fd09329b1173ccf.json": "78dfb75f04eece20cce9258a340fd55c72501b0d243aa9876d20b913e49fecf8",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_573707815fd09329b1173ccf.json": "9e35abe35fab3d23e512f08c28a2aeb83a63bd1670e3830002126f7e2913309d",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/bands/cmp_FM/012.bin": "cc7aca522df0b8bf7a178aa2156240deb6c1aee3642b95222890f8e2bccda547",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_23e39be038a3bf0de6783dcd.json": "5f501856516b47b97a8275b8526ef4e50c920049f2afb97db024059a80221c4c",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_23e39be038a3bf0de6783dcd.json": "ae861d44dba215fcd2721a6d11e79a2694d9dd2820de7eb5b6dab0766f4d4d1a",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_4358af031b62271ed5ee308b.json": "4f2f80e62c0da4b9e1b96270c57cceb01b05802898f4ff110d200351ff3b5193",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_4358af031b62271ed5ee308b.json": "955cea962ab67d87ae3b6beadd640c1d8118e08e78f873dfd1005c3ef7c51322",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_4664f18b88ec3e5a04eb5822.json": "dc3a4a8a47f6c130c7db0f7a56d35dc0884da80863a7b25228703748cc90596c",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_4664f18b88ec3e5a04eb5822.json": "0cd56a6db09979b49a0cca21ec218c1553f2bb90efcda0473b6d661429f3cc12",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_02ff634143e5ae6ee706fe5a.json": "a7552f63b3e57ca6f083c62db4105628520d2aefb9206cd9434302ed1db85a8e",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_02ff634143e5ae6ee706fe5a.json": "c57e1cb1319b4a15447dc8bce53781da4ab62cf898400ddb7a7d6c1b542cd429",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_b338fec04c1e6b2472b10d6a.json": "431ff07d55037160a63efbb03fddc1c6d2f88b089792cebf5419f3e782c51f5c",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_b338fec04c1e6b2472b10d6a.json": "22913088695095cc68d1e5f87edb24892fce81b1db5191be31a3b999536c714f",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_5b800665498386cc4a4a7975.json": "c30191b1515deb11a26f3b5bf3f59e93e9ae221680efcaeb34b48840b0b54d5d",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_5b800665498386cc4a4a7975.json": "1378e175cf53ee820928cc0a21f04b58bdd1d485842697b86646d01d7ca3e6b2",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/summaries/scn_f127b3ba0b9a812586f1d5ab.json": "b593a7bc38cc14ef7c7d06769be47eea8e5140644a8b91753ff1fb0a87ce9a7e",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_f127b3ba0b9a812586f1d5ab.json": "c4d4c7da4b7b92e9c9c69b73ba3a7634c8c3e3ebf92e7ba1cd0825272c14885d"
+  },
+  "selections": [
+    {
+      "query_scene_id": "scn_011c63b4ca6296d9f1765fa4",
+      "query_index": 44,
+      "nonlocal_candidate_count": 8848,
+      "panels": [
+        {
+          "query_scene_id": "scn_011c63b4ca6296d9f1765fa4",
+          "role": "Query",
+          "mode": "self",
+          "rank": null,
+          "zero_based_index": null,
+          "candidate_count": 0,
+          "scene_id": "scn_011c63b4ca6296d9f1765fa4",
+          "similarity": 0.9999998211860657,
+          "distance_m": 0.0,
+          "similarity_display": "1.0000",
+          "distance_display": "0 m",
+          "location": "서울 노원구 · 상계3·4동",
+          "center_epsg5186": [
+            207178.81297585944,
+            563441.25962344
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 207178.81297585944,
+            "center_y": 563441.25962344,
+            "dong_candidate_codes": [
+              "11110760"
+            ],
+            "dong_candidate_names": [
+              "상계3·4동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11110760",
+            "eupmyeondong_name": "상계3·4동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.67059421722215,
+            "longitude": 127.08137039742118,
+            "scene_id": "scn_011c63b4ca6296d9f1765fa4",
+            "sigungu_candidate_codes": [
+              "11110"
+            ],
+            "sigungu_candidate_names": [
+              "노원구"
+            ],
+            "sigungu_code": "11110",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "노원구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 1106,
+            "poi": 1189,
+            "road": 43
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_011c63b4ca6296d9f1765fa4.json",
+          "svg_sha256": "afcb4bf562873621aa504aa00b9bf35e1af19b7446178aca71baecaa67019538",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_011c63b4ca6296d9f1765fa4",
+          "role": "Standard Rank 1",
+          "mode": "standard",
+          "rank": 1,
+          "zero_based_index": 0,
+          "candidate_count": 8999,
+          "scene_id": "scn_e3ad0189ee8723053ae2c145",
+          "similarity": 0.9462702870368958,
+          "distance_m": 91.67369897294599,
+          "similarity_display": "0.9463",
+          "distance_display": "92 m",
+          "location": "서울 노원구 · 상계3·4동",
+          "center_epsg5186": [
+            207214.22687960882,
+            563525.8168378253
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 207214.22687960882,
+            "center_y": 563525.8168378253,
+            "dong_candidate_codes": [
+              "11110760"
+            ],
+            "dong_candidate_names": [
+              "상계3·4동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11110760",
+            "eupmyeondong_name": "상계3·4동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.671355782395636,
+            "longitude": 127.08177264245516,
+            "scene_id": "scn_e3ad0189ee8723053ae2c145",
+            "sigungu_candidate_codes": [
+              "11110"
+            ],
+            "sigungu_candidate_names": [
+              "노원구"
+            ],
+            "sigungu_code": "11110",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "노원구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 1223,
+            "poi": 1108,
+            "road": 41
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_e3ad0189ee8723053ae2c145.json",
+          "svg_sha256": "4c7c7fe22a02c388515f293e81a522e87cfb7303caa0f372f836a802ff8442ef",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_011c63b4ca6296d9f1765fa4",
+          "role": "Non-local Rank 1",
+          "mode": "nonlocal",
+          "rank": 1,
+          "zero_based_index": 0,
+          "candidate_count": 8848,
+          "scene_id": "scn_d34b2c44e2812fc16723728b",
+          "similarity": 0.6661362648010254,
+          "distance_m": 23231.113571975988,
+          "similarity_display": "0.6661",
+          "distance_display": "23.23 km",
+          "location": "서울 관악구 · 행운동",
+          "center_epsg5186": [
+            196230.84204610978,
+            542951.5897794575
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 196230.84204610978,
+            "center_y": 542951.5897794575,
+            "dong_candidate_codes": [
+              "11210570"
+            ],
+            "dong_candidate_names": [
+              "행운동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11210570",
+            "eupmyeondong_name": "행운동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.4860038733326,
+            "longitude": 126.95738268966495,
+            "scene_id": "scn_d34b2c44e2812fc16723728b",
+            "sigungu_candidate_codes": [
+              "11210"
+            ],
+            "sigungu_candidate_names": [
+              "관악구"
+            ],
+            "sigungu_code": "11210",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "관악구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 742,
+            "poi": 1511,
+            "road": 76
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_d34b2c44e2812fc16723728b.json",
+          "svg_sha256": "5fccfea44bd0fddaba4db45eaeab44ee23fa78bebf72b80d4ba481a6e8bf63f4",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_011c63b4ca6296d9f1765fa4",
+          "role": "Non-local Upper 25%",
+          "mode": "nonlocal",
+          "rank": 2212,
+          "zero_based_index": 2211,
+          "candidate_count": 8848,
+          "scene_id": "scn_f48d3f2c49543328c23ee1bd",
+          "similarity": 0.13639725744724274,
+          "distance_m": 26058.918499237407,
+          "similarity_display": "0.1364",
+          "distance_display": "26.06 km",
+          "location": "서울 관악구 · 미성동",
+          "center_epsg5186": [
+            192279.11959250527,
+            542062.1490144383
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 192279.11959250527,
+            "center_y": 542062.1490144383,
+            "dong_candidate_codes": [
+              "11210830"
+            ],
+            "dong_candidate_names": [
+              "미성동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11210830",
+            "eupmyeondong_name": "미성동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.47796537637331,
+            "longitude": 126.91271050815315,
+            "scene_id": "scn_f48d3f2c49543328c23ee1bd",
+            "sigungu_candidate_codes": [
+              "11210"
+            ],
+            "sigungu_candidate_names": [
+              "관악구"
+            ],
+            "sigungu_code": "11210",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "관악구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 607,
+            "poi": 986,
+            "road": 41
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_f48d3f2c49543328c23ee1bd.json",
+          "svg_sha256": "7081ea0ba9d4475ba6dea33084092f1aa6bcb6edbdd7a864fc23fe8f276fe0f3",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_011c63b4ca6296d9f1765fa4",
+          "role": "Non-local Middle 50%",
+          "mode": "nonlocal",
+          "rank": 4424,
+          "zero_based_index": 4423,
+          "candidate_count": 8848,
+          "scene_id": "scn_b0d647276540c0f7f4f39d70",
+          "similarity": 0.00814586877822876,
+          "distance_m": 11827.211280357673,
+          "similarity_display": "0.0081",
+          "distance_display": "11.83 km",
+          "location": "서울 성동구 · 마장동",
+          "center_epsg5186": [
+            204124.75647453824,
+            552015.1638091665
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 204124.75647453824,
+            "center_y": 552015.1638091665,
+            "dong_candidate_codes": [
+              "11040540"
+            ],
+            "dong_candidate_names": [
+              "마장동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11040540",
+            "eupmyeondong_name": "마장동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.56766531271148,
+            "longitude": 127.04668887685477,
+            "scene_id": "scn_b0d647276540c0f7f4f39d70",
+            "sigungu_candidate_codes": [
+              "11040"
+            ],
+            "sigungu_candidate_names": [
+              "성동구"
+            ],
+            "sigungu_code": "11040",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "성동구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 436,
+            "poi": 517,
+            "road": 74
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_b0d647276540c0f7f4f39d70.json",
+          "svg_sha256": "09823d86484953f7b3e5a1dbfb26bf2c0f6125a3d0da0a736c48608901f74b0c",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_011c63b4ca6296d9f1765fa4",
+          "role": "Non-local Lower 75%",
+          "mode": "nonlocal",
+          "rank": 6636,
+          "zero_based_index": 6635,
+          "candidate_count": 8848,
+          "scene_id": "scn_175caeca3424c37f691e3d52",
+          "similarity": -0.11248020827770233,
+          "distance_m": 26399.884204185244,
+          "similarity_display": "-0.1125",
+          "distance_display": "26.40 km",
+          "location": "서울 강서구 · 방화1동",
+          "center_epsg5186": [
+            183062.07116630554,
+            552701.7693894622
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 183062.07116630554,
+            "center_y": 552701.7693894622,
+            "dong_candidate_codes": [
+              "11160700"
+            ],
+            "dong_candidate_names": [
+              "방화1동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11160700",
+            "eupmyeondong_name": "방화1동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.573705119132164,
+            "longitude": 126.8082610740054,
+            "scene_id": "scn_175caeca3424c37f691e3d52",
+            "sigungu_candidate_codes": [
+              "11160"
+            ],
+            "sigungu_candidate_names": [
+              "강서구"
+            ],
+            "sigungu_code": "11160",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "강서구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 380,
+            "poi": 1025,
+            "road": 71
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_175caeca3424c37f691e3d52.json",
+          "svg_sha256": "e5343033574b5e414786d0a4f7dd542d3764f291cb5f65d2e400cd19f3f4465b",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_011c63b4ca6296d9f1765fa4",
+          "role": "Non-local Bottom 100%",
+          "mode": "nonlocal",
+          "rank": 8848,
+          "zero_based_index": 8847,
+          "candidate_count": 8848,
+          "scene_id": "scn_573707815fd09329b1173ccf",
+          "similarity": -0.4855223596096039,
+          "distance_m": 29654.513313424606,
+          "similarity_display": "-0.4855",
+          "distance_display": "29.65 km",
+          "location": "서울 강서구 · 공항동",
+          "center_epsg5186": [
+            180915.90222769504,
+            549669.9242165149
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 180915.90222769504,
+            "center_y": 549669.9242165149,
+            "dong_candidate_codes": [
+              "11160690"
+            ],
+            "dong_candidate_names": [
+              "공항동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11160690",
+            "eupmyeondong_name": "공항동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.546346522319084,
+            "longitude": 126.78404524793751,
+            "scene_id": "scn_573707815fd09329b1173ccf",
+            "sigungu_candidate_codes": [
+              "11160"
+            ],
+            "sigungu_candidate_names": [
+              "강서구"
+            ],
+            "sigungu_code": "11160",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "강서구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 2,
+            "poi": 3,
+            "road": 0
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_573707815fd09329b1173ccf.json",
+          "svg_sha256": "6c6979c3dee6c4e7d7e79e5f1e8e9e4f4f841f68c90f4c14ad954920b4942786",
+          "map_frame_m": 500
+        }
+      ],
+      "output": "/members/dhnyu/fuse/tmp/ppt_retrieval_composites/query_scn_011c63b4ca6296d9f1765fa4_composite.png"
+    },
+    {
+      "query_scene_id": "scn_23e39be038a3bf0de6783dcd",
+      "query_index": 1234,
+      "nonlocal_candidate_count": 8814,
+      "panels": [
+        {
+          "query_scene_id": "scn_23e39be038a3bf0de6783dcd",
+          "role": "Query",
+          "mode": "self",
+          "rank": null,
+          "zero_based_index": null,
+          "candidate_count": 0,
+          "scene_id": "scn_23e39be038a3bf0de6783dcd",
+          "similarity": 1.0,
+          "distance_m": 0.0,
+          "similarity_display": "1.0000",
+          "distance_display": "0 m",
+          "location": "서울 관악구 · 청룡동",
+          "center_epsg5186": [
+            195770.83179079223,
+            542112.0485383528
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 195770.83179079223,
+            "center_y": 542112.0485383528,
+            "dong_candidate_codes": [
+              "11210800"
+            ],
+            "dong_candidate_names": [
+              "청룡동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11210800",
+            "eupmyeondong_name": "청룡동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.47843754449692,
+            "longitude": 126.95218624388207,
+            "scene_id": "scn_23e39be038a3bf0de6783dcd",
+            "sigungu_candidate_codes": [
+              "11210"
+            ],
+            "sigungu_candidate_names": [
+              "관악구"
+            ],
+            "sigungu_code": "11210",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "관악구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 588,
+            "poi": 2047,
+            "road": 37
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_23e39be038a3bf0de6783dcd.json",
+          "svg_sha256": "abe24f65ea1bde2ba58497d7366f5f0766ff9778bcc86bcaa5ea7d4f1fb779da",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_23e39be038a3bf0de6783dcd",
+          "role": "Standard Rank 1",
+          "mode": "standard",
+          "rank": 1,
+          "zero_based_index": 0,
+          "candidate_count": 8999,
+          "scene_id": "scn_4358af031b62271ed5ee308b",
+          "similarity": 0.8748008012771606,
+          "distance_m": 65.3733658634572,
+          "similarity_display": "0.8748",
+          "distance_display": "65 m",
+          "location": "서울 관악구 · 청룡동",
+          "center_epsg5186": [
+            195716.5970005249,
+            542148.5487368314
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 195716.5970005249,
+            "center_y": 542148.5487368314,
+            "dong_candidate_codes": [
+              "11210800"
+            ],
+            "dong_candidate_names": [
+              "청룡동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11210800",
+            "eupmyeondong_name": "청룡동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.47876616488098,
+            "longitude": 126.95157286895913,
+            "scene_id": "scn_4358af031b62271ed5ee308b",
+            "sigungu_candidate_codes": [
+              "11210"
+            ],
+            "sigungu_candidate_names": [
+              "관악구"
+            ],
+            "sigungu_code": "11210",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "관악구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 551,
+            "poi": 2193,
+            "road": 40
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_4358af031b62271ed5ee308b.json",
+          "svg_sha256": "8c2630076a7792f792e3e173b37a8f8761c30448916a6b302cbb72c06256c0dc",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_23e39be038a3bf0de6783dcd",
+          "role": "Non-local Rank 1",
+          "mode": "nonlocal",
+          "rank": 1,
+          "zero_based_index": 0,
+          "candidate_count": 8814,
+          "scene_id": "scn_4664f18b88ec3e5a04eb5822",
+          "similarity": 0.7055350542068481,
+          "distance_m": 8773.621960164495,
+          "similarity_display": "0.7055",
+          "distance_display": "8.77 km",
+          "location": "서울 강남구 · 역삼1동",
+          "center_epsg5186": [
+            203868.71748929552,
+            545488.5392482255
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 203868.71748929552,
+            "center_y": 545488.5392482255,
+            "dong_candidate_codes": [
+              "11230640"
+            ],
+            "dong_candidate_names": [
+              "역삼1동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11230640",
+            "eupmyeondong_name": "역삼1동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.5088615353168,
+            "longitude": 127.04375634997,
+            "scene_id": "scn_4664f18b88ec3e5a04eb5822",
+            "sigungu_candidate_codes": [
+              "11230"
+            ],
+            "sigungu_candidate_names": [
+              "강남구"
+            ],
+            "sigungu_code": "11230",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "강남구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 404,
+            "poi": 2491,
+            "road": 30
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_4664f18b88ec3e5a04eb5822.json",
+          "svg_sha256": "ba2c5c2fd837555e58d5025d77b5c7bfbce2b5475ad545b40e8a11e79c79a25e",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_23e39be038a3bf0de6783dcd",
+          "role": "Non-local Upper 25%",
+          "mode": "nonlocal",
+          "rank": 2204,
+          "zero_based_index": 2203,
+          "candidate_count": 8814,
+          "scene_id": "scn_02ff634143e5ae6ee706fe5a",
+          "similarity": 0.13620617985725403,
+          "distance_m": 2611.42811679125,
+          "similarity_display": "0.1362",
+          "distance_display": "2.61 km",
+          "location": "서울 관악구 · 대학동",
+          "center_epsg5186": [
+            195020.06530801085,
+            539610.8675178147
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 195020.06530801085,
+            "center_y": 539610.8675178147,
+            "dong_candidate_codes": [
+              "11210730"
+            ],
+            "dong_candidate_names": [
+              "대학동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11210730",
+            "eupmyeondong_name": "대학동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.45589789598668,
+            "longitude": 126.94371519596196,
+            "scene_id": "scn_02ff634143e5ae6ee706fe5a",
+            "sigungu_candidate_codes": [
+              "11210"
+            ],
+            "sigungu_candidate_names": [
+              "관악구"
+            ],
+            "sigungu_code": "11210",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "관악구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 7,
+            "poi": 12,
+            "road": 0
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_02ff634143e5ae6ee706fe5a.json",
+          "svg_sha256": "55fc222132611455c44320fa45d5c038582b925307db8fb421747fad39feb2c2",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_23e39be038a3bf0de6783dcd",
+          "role": "Non-local Middle 50%",
+          "mode": "nonlocal",
+          "rank": 4407,
+          "zero_based_index": 4406,
+          "candidate_count": 8814,
+          "scene_id": "scn_b338fec04c1e6b2472b10d6a",
+          "similarity": 0.002751089632511139,
+          "distance_m": 12982.434955472123,
+          "similarity_display": "0.0028",
+          "distance_display": "12.98 km",
+          "location": "서울 양천구 · 신월3동",
+          "center_epsg5186": [
+            184452.86206340996,
+            548471.8581756866
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 184452.86206340996,
+            "center_y": 548471.8581756866,
+            "dong_candidate_codes": [
+              "11150590"
+            ],
+            "dong_candidate_names": [
+              "신월3동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11150590",
+            "eupmyeondong_name": "신월3동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.53561841492306,
+            "longitude": 126.82409448828416,
+            "scene_id": "scn_b338fec04c1e6b2472b10d6a",
+            "sigungu_candidate_codes": [
+              "11150"
+            ],
+            "sigungu_candidate_names": [
+              "양천구"
+            ],
+            "sigungu_code": "11150",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "양천구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 475,
+            "poi": 577,
+            "road": 14
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_b338fec04c1e6b2472b10d6a.json",
+          "svg_sha256": "3941fb0c6f6398c1007f5946954cb1793fa754ff13f05c3452e371f85701eba0",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_23e39be038a3bf0de6783dcd",
+          "role": "Non-local Lower 75%",
+          "mode": "nonlocal",
+          "rank": 6611,
+          "zero_based_index": 6610,
+          "candidate_count": 8814,
+          "scene_id": "scn_5b800665498386cc4a4a7975",
+          "similarity": -0.12805846333503723,
+          "distance_m": 16472.486405062835,
+          "similarity_display": "-0.1281",
+          "distance_display": "16.47 km",
+          "location": "서울 광진구 · 중곡4동",
+          "center_epsg5186": [
+            208861.74813515777,
+            552110.5843126451
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 208861.74813515777,
+            "center_y": 552110.5843126451,
+            "dong_candidate_codes": [
+              "11050580"
+            ],
+            "dong_candidate_names": [
+              "중곡4동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11050580",
+            "eupmyeondong_name": "중곡4동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.56849166541475,
+            "longitude": 127.1003088540716,
+            "scene_id": "scn_5b800665498386cc4a4a7975",
+            "sigungu_candidate_codes": [
+              "11050"
+            ],
+            "sigungu_candidate_names": [
+              "광진구"
+            ],
+            "sigungu_code": "11050",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "광진구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 0,
+            "poi": 3,
+            "road": 0
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_5b800665498386cc4a4a7975.json",
+          "svg_sha256": "134d9fcd9c3e63dc323c9a1be5a76676bf87e0506475db1d9d8ed786a616f855",
+          "map_frame_m": 500
+        },
+        {
+          "query_scene_id": "scn_23e39be038a3bf0de6783dcd",
+          "role": "Non-local Bottom 100%",
+          "mode": "nonlocal",
+          "rank": 8814,
+          "zero_based_index": 8813,
+          "candidate_count": 8814,
+          "scene_id": "scn_f127b3ba0b9a812586f1d5ab",
+          "similarity": -0.5519397258758545,
+          "distance_m": 11443.863530724208,
+          "similarity_display": "-0.5519",
+          "distance_display": "11.44 km",
+          "location": "서울 마포구 · 상암동",
+          "center_epsg5186": [
+            189377.69579675057,
+            551603.6145140772
+          ],
+          "location_metadata": {
+            "admin_kind": "administrative_dong",
+            "boundary_date": "2025-06-30",
+            "center_x": 189377.69579675057,
+            "center_y": 551603.6145140772,
+            "dong_candidate_codes": [
+              "11140740"
+            ],
+            "dong_candidate_names": [
+              "상암동"
+            ],
+            "dong_join_status": "unique_match",
+            "eupmyeondong_code": "11140740",
+            "eupmyeondong_name": "상암동",
+            "hierarchy_status": "consistent",
+            "latitude": 37.56390528380487,
+            "longitude": 126.87977024851753,
+            "scene_id": "scn_f127b3ba0b9a812586f1d5ab",
+            "sigungu_candidate_codes": [
+              "11140"
+            ],
+            "sigungu_candidate_names": [
+              "마포구"
+            ],
+            "sigungu_code": "11140",
+            "sigungu_join_status": "unique_match",
+            "sigungu_name": "마포구",
+            "source_crs": "EPSG:5186"
+          },
+          "counts": {
+            "building": 40,
+            "poi": 20,
+            "road": 2
+          },
+          "svg_source": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b/composite/layers/scn_f127b3ba0b9a812586f1d5ab.json",
+          "svg_sha256": "70d5c690b6ef50acca614b5f44a20806a396156e7ee1665146f3424e9e57f894",
+          "map_frame_m": 500
+        }
+      ],
+      "output": "/members/dhnyu/fuse/tmp/ppt_retrieval_composites/query_scn_23e39be038a3bf0de6783dcd_composite.png"
+    }
+  ]
+}

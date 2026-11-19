@@ -1,0 +1,38 @@
+{
+  "standard": {
+    "mean_similarity": 0.802292376048035,
+    "median_similarity": 0.7961804866790771,
+    "similarity_q25": 0.7243310958147049,
+    "similarity_q75": 0.8811953812837601,
+    "similarity_ge_0.90_percent": 20.41111111111111,
+    "median_distance_km": 0.16421015560607638,
+    "distance_q25_km": 0.0840096015531677,
+    "distance_q75_km": 1.616760428464302,
+    "distance_lt_250m_percent": 60.766666666666666,
+    "distance_lt_2km_percent": 76.1,
+    "distance_ge_10km_percent": 11.322222222222223
+  },
+  "nonlocal": {
+    "mean_similarity": 0.6911595277157094,
+    "median_similarity": 0.6821643710136414,
+    "similarity_q25": 0.6422355473041534,
+    "similarity_q75": 0.7268429398536682,
+    "similarity_ge_0.90_percent": 2.1222222222222222,
+    "median_distance_km": 9.313632754315574,
+    "distance_q25_km": 4.916986399059251,
+    "distance_q75_km": 15.720891705837087,
+    "distance_lt_250m_percent": 0.0,
+    "distance_lt_2km_percent": 0.0,
+    "distance_ge_10km_percent": 46.41111111111111
+  },
+  "paired": {
+    "changed_count": 6849,
+    "changed_percent": 76.1,
+    "retained_count": 2151,
+    "median_decrease": 0.09446164965629578,
+    "mean_decrease": 0.11113284833232562,
+    "strict_decrease_count": 6833,
+    "zero_decrease_count": 2167,
+    "changed_with_equal_score_count": 16
+  }
+}

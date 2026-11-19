@@ -1,0 +1,4 @@
+실제 거리의 사분위수와 5/95 백분위수를 로그 축에 표시한 boxplot이다. 수염 밖의 점은 제외 데이터나 오류가 아니라 나머지 관측치다.
+
+입력: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet
+9,000개 query, FM, Standard/Non-local Rank-1. 저장된 결과만 집계; 검색 재계산 없음.

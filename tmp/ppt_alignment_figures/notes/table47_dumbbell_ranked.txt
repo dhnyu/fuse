@@ -1,0 +1,4 @@
+All 22 descriptors sorted by Standard median rho. A gray connector shows the small mode gap; a group label on each row provides thematic context. The top three are mean elevation, building use and land cover.
+
+Source: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/summary.parquet
+Full-precision accepted summaries; display-only transformations. No retrieval, correlations or descriptors recomputed.

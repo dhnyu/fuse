@@ -1,0 +1,4 @@
+Violin은 KDE로 평활한 형태이고 흰 점과 굵은 선은 실제 중앙값/IQR이다. 범위 밖 외삽은 하지 않는다. 정확한 누적 비율 비교에는 ECDF를 권장한다.
+
+입력: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet
+9,000개 query, FM, Standard/Non-local Rank-1. 저장된 결과만 집계; 검색 재계산 없음.

@@ -1,0 +1,167 @@
+{
+  "created_kst": "2026-10-20T01:04:08.439519+09:00",
+  "git_commit": "851efd0c94120ff250f34502fceba73a45080281",
+  "input_paths_and_sha256": {
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet": "5f0ab85f142e5cf528f31a0dff304b700253e7393db906544f8068124004aaf2",
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/rank1_transition_standard_to_nonlocal.csv": "4f74494d6e0b813701f08f638673e53b3d116559d1ef0662e7e9839b99df5a30",
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/audit_manifest.json": "b06cc478b88b6c6777555101e7377c719f818cdbe69323c4b35b7cc388e726ee",
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/output_checksums.json": "df156fcfc6cda4d5ac7035b4bf9d2bd2c532f532217f5bf11d7c01d0ecd60ce9",
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/independent_acceptance_checks.csv": "d1ae33bd9b2ea714c2c7deab3436358038cae2dc929874ce03109957ba9025a2",
+    "/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/summary_statistics.csv": "7d70c8328f6aa465473f7e3a321555da8d32bbd0b93209087f1fe012c647db76",
+    "/members/dhnyu/dhnyu-masters-dissertation/template/sections/chapters/results/03-spatial-scene-retrieval.typ": "f4dab604c8300d9901db2fb2767df2797c5c297b97919e2b8cafff1a6d6c8aa0",
+    "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_query_bands/s10all_0d929355b8cad37b85860e2c/bands.parquet": "b24ce294735ebf046f6d45d2aafe06026e0353de0a47b7532ef3a97ab4ebcf6f"
+  },
+  "query_count": 9000,
+  "master_rows": 18000,
+  "accepted_band_rank1_parity_rows": 18000,
+  "thesis_rounding_checks": 23,
+  "checks": "PASS: input checksum, coverage, finite values, ID pairing, stored-band exact parity, transition parity, Non-local threshold, delta nonnegative, distance mass, thesis rounding, text canvas bounds, input preservation",
+  "stats": {
+    "standard": {
+      "mean_similarity": 0.802292376048035,
+      "median_similarity": 0.7961804866790771,
+      "similarity_q25": 0.7243310958147049,
+      "similarity_q75": 0.8811953812837601,
+      "similarity_ge_0.90_percent": 20.41111111111111,
+      "median_distance_km": 0.16421015560607638,
+      "distance_q25_km": 0.0840096015531677,
+      "distance_q75_km": 1.616760428464302,
+      "distance_lt_250m_percent": 60.766666666666666,
+      "distance_lt_2km_percent": 76.1,
+      "distance_ge_10km_percent": 11.322222222222223
+    },
+    "nonlocal": {
+      "mean_similarity": 0.6911595277157094,
+      "median_similarity": 0.6821643710136414,
+      "similarity_q25": 0.6422355473041534,
+      "similarity_q75": 0.7268429398536682,
+      "similarity_ge_0.90_percent": 2.1222222222222222,
+      "median_distance_km": 9.313632754315574,
+      "distance_q25_km": 4.916986399059251,
+      "distance_q75_km": 15.720891705837087,
+      "distance_lt_250m_percent": 0.0,
+      "distance_lt_2km_percent": 0.0,
+      "distance_ge_10km_percent": 46.41111111111111
+    },
+    "paired": {
+      "changed_count": 6849,
+      "changed_percent": 76.1,
+      "retained_count": 2151,
+      "median_decrease": 0.09446164965629578,
+      "mean_decrease": 0.11113284833232562,
+      "strict_decrease_count": 6833,
+      "zero_decrease_count": 2167,
+      "changed_with_equal_score_count": 16
+    }
+  },
+  "font": "Noto Sans CJK KR Regular (existing TTC face 1; temporary extraction, no font installation)",
+  "colors": {
+    "standard": "#26834A",
+    "nonlocal": "#BF3D3D"
+  },
+  "figures": [
+    {
+      "name": "rank1_similarity_ecdf",
+      "pixels": [
+        3840,
+        2160
+      ],
+      "png_bytes": 262607,
+      "description": "분포 전체와 유사도 0.90 이상의 비율을 비교한다. 평균만 제시하는 것보다 전체 이동과 상위 꼬리 차이를 명확히 보여준다."
+    },
+    {
+      "name": "rank1_similarity_hist",
+      "pixels": [
+        3840,
+        2160
+      ],
+      "png_bytes": 198168,
+      "description": "같은 구간 경계로 정규화한 histogram. 각 막대 높이는 전체 query 중 해당 구간의 비율이다. 두 분포의 폭과 꼬리를 비교한다."
+    },
+    {
+      "name": "rank1_similarity_violin",
+      "pixels": [
+        3840,
+        2160
+      ],
+      "png_bytes": 247882,
+      "description": "Violin은 KDE로 평활한 형태이고 흰 점과 굵은 선은 실제 중앙값/IQR이다. 범위 밖 외삽은 하지 않는다. 정확한 누적 비율 비교에는 ECDF를 권장한다."
+    },
+    {
+      "name": "rank1_similarity_delta_hist",
+      "pixels": [
+        3840,
+        2160
+      ],
+      "png_bytes": 201974,
+      "description": "같은 query ID끼리 연결해 Standard − Non-local을 계산했다. 첫 histogram 구간에는 정확히 0인 값과 작은 양수 감소량이 함께 포함되며, 0의 비율은 별도로 표기했다."
+    },
+    {
+      "name": "rank1_similarity_hexbin",
+      "pixels": [
+        3840,
+        2160
+      ],
+      "png_bytes": 434531,
+      "description": "9,000개의 짝을 hexbin으로 집계한다. 대각선 아래는 Non-local 점수가 더 낮은 query이며, 대각선 위의 동일 점수와 후보 ID 유지 여부는 별개다. 색상은 로그 query 수이다."
+    },
+    {
+      "name": "rank1_distance_ecdf_log",
+      "pixels": [
+        3840,
+        2160
+      ],
+      "png_bytes": 249206,
+      "description": "거리 ECDF의 가로축을 로그로 표시하여 매우 짧은 Standard 거리부터 수십 km까지 함께 보여준다. 250 m, 2 km, 10 km 보조선을 포함한다. 거리는 EPSG:5186 중심 간 평면거리이다."
+    },
+    {
+      "name": "rank1_distance_boxplot_log",
+      "pixels": [
+        3840,
+        2160
+      ],
+      "png_bytes": 184483,
+      "description": "실제 거리의 사분위수와 5/95 백분위수를 로그 축에 표시한 boxplot이다. 수염 밖의 점은 제외 데이터나 오류가 아니라 나머지 관측치다."
+    },
+    {
+      "name": "rank1_distance_stackedbar",
+      "pixels": [
+        3840,
+        2160
+      ],
+      "png_bytes": 191263,
+      "description": "각 모드 9,000개 query를 네 가지 서로 겹치지 않는 거리 구간에 배분했다. 거리 재분배를 가장 빠르게 이해할 수 있다. 색상은 거리 구간이며 모드는 행으로 구분한다."
+    },
+    {
+      "name": "rank1_candidate_change_bar",
+      "pixels": [
+        3840,
+        2160
+      ],
+      "png_bytes": 195111,
+      "description": "후보 ID가 달라진 비율과 유지된 비율을 보여준다. 변경은 6,849/9,000=76.1%. 점수 감소 여부와 혼동하지 않도록 ID 변경으로 정의한다. 보라색/회색은 변경/유지 상태이다."
+    },
+    {
+      "name": "retrieval_behavior_multipanel",
+      "pixels": [
+        4800,
+        2700
+      ],
+      "png_bytes": 616056,
+      "description": "유사도 ECDF, 동일 query 감소량, 거리 ECDF, 거리 구간 비율을 한 장에 통합했다. 전체 비교를 소개하거나 개별 그림 뒤에 요약하기 좋다. 상세 설명에는 개별 그림을 권장한다."
+    }
+  ],
+  "retrieval_recomputed": false,
+  "visual_review": {
+    "all_ten_final_pngs_in_contact_sheet": "PASS",
+    "individual_opened": [
+      "rank1_similarity_ecdf",
+      "rank1_distance_stackedbar",
+      "rank1_candidate_change_bar",
+      "retrieval_behavior_multipanel"
+    ],
+    "korean_glyphs_and_layout": "PASS",
+    "opaque_white_background": "PASS",
+    "unresolved_data_discrepancies": []
+  }
+}

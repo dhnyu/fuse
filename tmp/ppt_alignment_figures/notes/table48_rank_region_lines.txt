@@ -1,0 +1,4 @@
+Six representative descriptors in their original units. Values are medians across queries of the mean valid descriptor difference within each region. All six stored profiles are nondecreasing in both modes; differences between modes are largest at Rank 1.
+
+Source: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/summary.parquet
+Full-precision accepted summaries; display-only transformations. No retrieval, correlations or descriptors recomputed.

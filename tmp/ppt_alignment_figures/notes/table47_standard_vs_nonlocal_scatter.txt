@@ -1,0 +1,4 @@
+One point per descriptor (22 total), against the equality line. Points above the line have a less negative Non-local median. Five key strong and weak descriptors are labeled.
+
+Source: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/summary.parquet
+Full-precision accepted summaries; display-only transformations. No retrieval, correlations or descriptors recomputed.

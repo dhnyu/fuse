@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "created_at": "2026-10-12T00:20:15.212914+09:00",
+  "scene_ids_used": [
+    "scn_068144ef07b5a87228d748ab"
+  ],
+  "scene_center_5186": [
+    197426.63596318138,
+    554530.0781363188
+  ],
+  "extent_5186": {
+    "xmin": 197176.63596318138,
+    "ymin": 554280.0781363188,
+    "xmax": 197676.63596318138,
+    "ymax": 554780.0781363188
+  },
+  "window_m": [
+    500,
+    500
+  ],
+  "area_m2": 250000,
+  "center_within_seoul": true,
+  "counts": {
+    "building": 90,
+    "road": 20,
+    "poi": 51
+  },
+  "accepted_svg_geometry_unchanged": true,
+  "vector_coordinates_inside_window": true,
+  "original_input_and_viewer_hashes_verified": true,
+  "source_files_unchanged": true,
+  "landcover_shape": [
+    22,
+    100,
+    100
+  ],
+  "landcover_valid_cells": 10000,
+  "dem_shape": [
+    17,
+    17
+  ],
+  "dem_valid_cells": 289,
+  "dem_display": "scene-relative grayscale of training-standardized elevations; no metric elevation labels",
+  "landcover_display": "official palette, fraction-weighted RGB, 50 percent white mixture; nearest-neighbour display",
+  "outputs": {
+    "figure_scene_study_area.png": {
+      "dimensions": [
+        3200,
+        1800
+      ],
+      "sha256": "263901b9463d91510f8399076f992320848d6c7d3e37eb1c57f077038ed7abaf",
+      "bytes": 526754
+    },
+    "figure_scene_example.png": {
+      "dimensions": [
+        3200,
+        1800
+      ],
+      "sha256": "d749da11d6b4e1f475a375087ad54875eff7d43c291e972dc1cea0a8dbad6f18",
+      "bytes": 499038
+    }
+  },
+  "git_commit": "851efd0c94120ff250f34502fceba73a45080281"
+}

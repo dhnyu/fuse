@@ -1,0 +1,4 @@
+후보 ID가 달라진 비율과 유지된 비율을 보여준다. 변경은 6,849/9,000=76.1%. 점수 감소 여부와 혼동하지 않도록 ID 변경으로 정의한다. 보라색/회색은 변경/유지 상태이다.
+
+입력: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet
+9,000개 query, FM, Standard/Non-local Rank-1. 저장된 결과만 집계; 검색 재계산 없음.

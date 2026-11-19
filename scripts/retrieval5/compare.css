@@ -1,0 +1,21 @@
+/* Extend the existing Inspector theme and card conventions. */
+#comparison{display:grid;grid-template-columns:repeat(var(--columns,6),minmax(0,1fr));min-width:0;gap:10px;align-items:start}
+#comparison>.column{min-width:0}#comparison .column-head{min-height:115px}#comparison .map-frame{aspect-ratio:1;width:100%;height:auto;position:relative}
+#comparison .map-frame.composite-map{aspect-ratio:1}#comparison .scene-location{min-height:88px}
+#comparison .rank-select{font-size:12px;margin:4px 0}#comparison .shared-badge{display:block;color:#176b52;font-size:11px;min-height:28px}
+.scale-bar{position:absolute;left:4%;bottom:4%;width:20%;border-bottom:3px solid #1d3028;font:10px system-ui;text-align:center;pointer-events:none;text-shadow:0 0 3px white;background:#ffffffb3;z-index:2}
+.tie-warning{display:none;font-size:11px;background:#fff7d7;color:#655021;padding:5px;margin-top:4px}body.show-ties .tie-warning{display:block}
+.visibility label{display:inline-flex;flex-direction:row;align-items:center;margin:4px}.controls input[type=checkbox]{width:auto}
+#agreement{padding:8px 0;color:#176b52;font-size:13px}#descriptorPanel{margin:18px 0;border:1px solid #cbd3ce;padding:12px}#descriptorPanel>summary{cursor:pointer;font-weight:600}
+.descriptor-scroll{overflow-x:auto}.descriptor-table{border-collapse:collapse;width:100%;font-size:12px}.descriptor-table td,.descriptor-table th{border:1px solid #dce3de;padding:7px;text-align:left;vertical-align:top}.descriptor-table th{background:#edf3ef}.descriptor-table details{max-width:230px}.composition-values{max-height:220px;overflow:auto;font-size:11px}.composition-values span{display:block}.descriptor-title{font-weight:600}.descriptor-definition{font-size:11px;color:#657069}
+.column[hidden]{display:none!important}.controls .layer-group label{display:inline-flex;flex-direction:row}#comparison .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1100px){#comparison{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){#comparison{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{align-items:stretch}header{padding:10px}.brand h1{font-size:20px}}
+@media(max-width:440px){#comparison{grid-template-columns:1fr}#comparison .column-head{min-height:0}#comparison .scene-location{min-height:0}.controls input[type=search]{width:190px}}
+
+.scene-map{position:relative}
+.controls .layer-group{flex-wrap:wrap;height:auto;max-width:100%;min-width:0}
+.descriptor-table td,.descriptor-table th{white-space:normal;min-width:150px;overflow:visible;overflow-wrap:anywhere}
+#comparison .column-head{height:156px;min-height:156px}
+@media(max-width:1400px){#comparison{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){#comparison{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){#comparison{grid-template-columns:1fr}#comparison .column-head{height:auto;min-height:0}}

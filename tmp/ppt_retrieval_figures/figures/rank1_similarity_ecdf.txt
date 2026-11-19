@@ -1,0 +1,4 @@
+분포 전체와 유사도 0.90 이상의 비율을 비교한다. 평균만 제시하는 것보다 전체 이동과 상위 꼬리 차이를 명확히 보여준다.
+
+입력: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/fm_retrieval_behavior/20260924_0352_full/master_query_table.parquet
+9,000개 query, FM, Standard/Non-local Rank-1. 저장된 결과만 집계; 검색 재계산 없음.

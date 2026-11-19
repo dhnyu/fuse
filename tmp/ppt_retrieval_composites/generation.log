@@ -1,0 +1,16 @@
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+scn_011c63b4ca6296d9f1765fa4 PASS non-local N= 8848 ranks= [None, 1, 1, 249, 2889, 7811, 8848]
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+scn_23e39be038a3bf0de6783dcd PASS non-local N= 8814 ranks= [None, 1, 1, 286, 3119, 7926, 8814]
+Wrote /members/dhnyu/fuse/tmp/ppt_retrieval_composites

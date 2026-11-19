@@ -1,0 +1,4 @@
+Cell numbers are raw Non-local minus Standard differences. Diverging colors use gap divided by the descriptor’s Standard Lower value to compare patterns across incompatible units; this denominator is fixed within each row. Tiny negative Middle/Lower gaps are retained, not clipped.
+
+Source: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/alignment_summaries/summaries/summary.parquet
+Full-precision accepted summaries; display-only transformations. No retrieval, correlations or descriptors recomputed.

@@ -7,8 +7,8 @@ R05,MEDIUM,OPEN,renv is absent from current R environment; environment lock not 
 R06,MEDIUM,OPEN,"Full raw-data inventory, dynamic import graph, scene-level equivalence, DDP/resume and end-to-end reproduction pending."
 R07,MEDIUM,PRESERVED,123 initial untracked paths plus 11 modified tracked files are user work; backup refs alone do not preserve these. External patch/archive created.
 R08,LOW,OPEN,main.pdf absent at documented template path; current Typst methodology/results sources inspected instead.
-P1A,HIGH,OPEN,Raw geographic producers and complete fresh training/selection are not integrated into the canonical compatibility graph.
-P1B,HIGH,OPEN,"Only six real-scene final embeddings per model verified. Geographic strata, intermediate representations, preprocessing regression and all 9000 scenes remain unverified."
-P1C,HIGH,OPEN,Model/augmentation/Fourier/window/raw/palette invalidation contracts and independent process checkpoint resume not fully tested.
-P1D,MEDIUM,OPEN,DDP smoke requires NCCL_P2P_DISABLE=1 on observed host; first initialization attempt was interrupted. Full-training equivalence under this transport not established.
-P1E,MEDIUM,OPEN,"Legacy code retained except entrypoint consolidation; descriptor, figure and Inspector output producers and broad cleanup pending."
+P1A,HIGH,PARTIAL,Raw road windows and fresh prepared-data training implemented. Full B/R/P/raster features and new-bank-to-prepared adapter remain unconnected.
+P1B,HIGH,PARTIAL,"Exact raw-road geometry, 44 descriptor values, 27228 augmentation rows and 1200 ranking positions verified. Full geographic tensors, strata and 9000-scene inference remain unverified."
+P1C,HIGH,PARTIAL,"Fresh model/temperature, window, bank, missing payload, palette, model-source and independent resume verified. Fourier/raw POI/split sampling and full producer chain invalidation remain pending."
+P1D,MEDIUM,PILOT_CHARACTERIZED,P2P enabled probe timed out; disabled probe and training succeeded. Pilot config explicit; production transport choice/performance unresolved.
+P1E,MEDIUM,PARTIAL,"Sixteen obsolete files removed and two root ablation entrypoints retired. Native thesis/Inspector outputs, full analysis and remaining historical closure cleanup pending."

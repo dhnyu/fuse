@@ -1,7 +1,7 @@
-# Phase 1 final status
+# Phase 2 final status
 
-**PARTIAL**. Canonical compatibility pipeline implemented and executed; complete raw-to-thesis production integration remains pending.
+**PARTIAL**. Actual raw-road, P4 bank, fresh/resume DDP, evaluation inference, retrieval, descriptor and diagnostic output producers were executed. Full multimodal raw-to-prepared-to-training and native thesis/Inspector analysis remain unconnected.
 
-Detailed report: [20261209_1415_canonical_pipeline_phase1.md](../../reports/20261209_1415_canonical_pipeline_phase1.md).
+Detailed report: [20261209_1548_canonical_producers_phase2.md](../../reports/20261209_1548_canonical_producers_phase2.md). Machine-readable evidence and all profile registries: [phase2_results.json](phase2_results.json).
 
-Implementation commit: `886be04`. 17 targets/34 edges; 59 unit tests passed; 60 real checkpoint-scene comparisons with max embedding difference 0; exact six-query Non-local Top-10 for ten models; two-GPU save/load smoke passed. Final no-change build reused all 53 targets/branches. Main/reduced unchanged; no merge/push. See phase1 JSON evidence for exact scope and remaining unverified contracts.
+14 unit cases; real producer/incremental tests; 18/18 latest resume state comparisons across both ranks; 44/44 descriptor values, 27,228 augmentation rows and 1,200 retrieval rank positions matched historical values exactly. Sixteen superseded files removed; tracked root targets entrypoints reduced from 12 to 10. Main/reduced preserved; no merge/push; promotion gate not met.

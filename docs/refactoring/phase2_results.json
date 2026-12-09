@@ -1,0 +1,2892 @@
+{
+  "status": "PARTIAL",
+  "created": "2026-12-09T15:48:21.975071+09:00",
+  "implementation_commits": [
+    "fe9bcc0",
+    "197813b",
+    "acfc4f3",
+    "8acf3bf",
+    "ad21a50"
+  ],
+  "baseline": "94081aac4af8c3542cef9675dadc331fe77645d4",
+  "phase1": "7bab0a4",
+  "registry": {
+    "thesis": {
+      "targets": [
+        {
+          "name": "thesis_adoption_source",
+          "command": "\"c(\\\"python/canonical_pipeline.py\\\", \\\"python/canonical_identity.py\\\")\"",
+          "format": "file",
+          "_row": "c(\"python/canonical_pipeline.py\", \"python/canonical_identity.py\")"
+        },
+        {
+          "name": "thesis_evaluation_source",
+          "command": "\"\\\"python/canonical_evaluation.py\\\"\"",
+          "format": "file",
+          "_row": "\"python/canonical_evaluation.py\""
+        },
+        {
+          "name": "thesis_config_file",
+          "command": "\"canonical_config_path\"",
+          "format": "file",
+          "_row": "canonical_config_path"
+        },
+        {
+          "name": "thesis_config",
+          "command": "\"canonical_config(thesis_config_file)\"",
+          "format": "rds",
+          "_row": "canonical_config(thesis_config_file)"
+        },
+        {
+          "name": "thesis_python",
+          "command": "\"thesis_config$python\"",
+          "format": "rds",
+          "_row": "thesis_config$python"
+        },
+        {
+          "name": "thesis_models",
+          "command": "\"as.list(thesis_config$models)\"",
+          "format": "rds",
+          "_row": "as.list(thesis_config$models)"
+        },
+        {
+          "name": "thesis_artifact_config",
+          "command": "\"thesis_config[c(\\\"study_root\\\", \\\"output_root\\\", \\\"scientific\\\")]\"",
+          "format": "rds",
+          "_row": "thesis_config[c(\"study_root\", \"output_root\", \"scientific\")]"
+        },
+        {
+          "name": "thesis_retrieval_config",
+          "command": "\"thesis_config$retrieval\"",
+          "format": "rds",
+          "_row": "thesis_config$retrieval"
+        },
+        {
+          "name": "thesis_legacy_inputs",
+          "command": "\"canonical_inputs(thesis_artifact_config, thesis_models)\"",
+          "format": "file",
+          "_row": "canonical_inputs(thesis_artifact_config, thesis_models)"
+        },
+        {
+          "name": "thesis_checkpoints",
+          "command": "\"{\\n     thesis_legacy_inputs\\n     thesis_adoption_source\\n     canonical_run(\\\"adopt\\\", list(config = thesis_artifact_config, \\n         model = thesis_models), thesis_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     thesis_legacy_inputs\n     thesis_adoption_source\n     canonical_run(\"adopt\", list(config = thesis_artifact_config, \n         model = thesis_models), thesis_python)\n }"
+        },
+        {
+          "name": "thesis_retrieval",
+          "command": "\"{\\n     thesis_adoption_source\\n     thesis_evaluation_source\\n     canonical_run(\\\"retrieval\\\", list(adopted = thesis_checkpoints, \\n         retrieval = thesis_retrieval_config, output_root = thesis_artifact_config$output_root), \\n         thesis_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     thesis_adoption_source\n     thesis_evaluation_source\n     canonical_run(\"retrieval\", list(adopted = thesis_checkpoints, \n         retrieval = thesis_retrieval_config, output_root = thesis_artifact_config$output_root), \n         thesis_python)\n }"
+        },
+        {
+          "name": "thesis_run_manifest",
+          "command": "\"canonical_finish(thesis_config, thesis_checkpoints, \\n     thesis_retrieval)\"",
+          "format": "file",
+          "_row": "canonical_finish(thesis_config, thesis_checkpoints, \n     thesis_retrieval)"
+        }
+      ],
+      "edges": [
+        {
+          "from": "thesis_adoption_source",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_adoption_source",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_legacy_inputs"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_checkpoints",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_checkpoints",
+          "to": "thesis_run_manifest"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_python"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_models"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_retrieval_config"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_artifact_config"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_run_manifest"
+        },
+        {
+          "from": "thesis_config_file",
+          "to": "thesis_config"
+        },
+        {
+          "from": "thesis_evaluation_source",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_legacy_inputs",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_models",
+          "to": "thesis_legacy_inputs"
+        },
+        {
+          "from": "thesis_models",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_python",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_python",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_retrieval",
+          "to": "thesis_run_manifest"
+        },
+        {
+          "from": "thesis_retrieval_config",
+          "to": "thesis_retrieval"
+        }
+      ]
+    },
+    "validation": {
+      "targets": [
+        {
+          "name": "thesis_adoption_source",
+          "command": "\"c(\\\"python/canonical_pipeline.py\\\", \\\"python/canonical_identity.py\\\")\"",
+          "format": "file",
+          "_row": "c(\"python/canonical_pipeline.py\", \"python/canonical_identity.py\")"
+        },
+        {
+          "name": "thesis_evaluation_source",
+          "command": "\"\\\"python/canonical_evaluation.py\\\"\"",
+          "format": "file",
+          "_row": "\"python/canonical_evaluation.py\""
+        },
+        {
+          "name": "thesis_config_file",
+          "command": "\"canonical_config_path\"",
+          "format": "file",
+          "_row": "canonical_config_path"
+        },
+        {
+          "name": "thesis_inference_sources",
+          "command": "\"c(canonical_source_files(c(\\\"canonical_inference\\\")), \\n     \\\"config/training.yml\\\", \\\"config/model_inputs.yml\\\", \\\"config/ablation10.yml\\\")\"",
+          "format": "file",
+          "_row": "c(canonical_source_files(c(\"canonical_inference\")), \n     \"config/training.yml\", \"config/model_inputs.yml\", \"config/ablation10.yml\")"
+        },
+        {
+          "name": "thesis_prepared_manifests",
+          "command": "\"canonical_prepared_manifests()\"",
+          "format": "file",
+          "_row": "canonical_prepared_manifests()"
+        },
+        {
+          "name": "thesis_training_smoke_sources",
+          "command": "\"c(canonical_source_files(c(\\\"canonical_training\\\", \\\"ablation10_runtime\\\")), \\n     \\\"config/ablation10.yml\\\", \\\"config/training.yml\\\", \\\"config/model_inputs.yml\\\", \\n     \\\"config/producer_pilot.yml\\\")\"",
+          "format": "file",
+          "_row": "c(canonical_source_files(c(\"canonical_training\", \"ablation10_runtime\")), \n     \"config/ablation10.yml\", \"config/training.yml\", \"config/model_inputs.yml\", \n     \"config/producer_pilot.yml\")"
+        },
+        {
+          "name": "thesis_config",
+          "command": "\"canonical_config(thesis_config_file)\"",
+          "format": "rds",
+          "_row": "canonical_config(thesis_config_file)"
+        },
+        {
+          "name": "thesis_python",
+          "command": "\"thesis_config$python\"",
+          "format": "rds",
+          "_row": "thesis_config$python"
+        },
+        {
+          "name": "thesis_models",
+          "command": "\"as.list(thesis_config$models)\"",
+          "format": "rds",
+          "_row": "as.list(thesis_config$models)"
+        },
+        {
+          "name": "thesis_artifact_config",
+          "command": "\"thesis_config[c(\\\"study_root\\\", \\\"output_root\\\", \\\"scientific\\\")]\"",
+          "format": "rds",
+          "_row": "thesis_config[c(\"study_root\", \"output_root\", \"scientific\")]"
+        },
+        {
+          "name": "thesis_retrieval_config",
+          "command": "\"thesis_config$retrieval\"",
+          "format": "rds",
+          "_row": "thesis_config$retrieval"
+        },
+        {
+          "name": "thesis_legacy_inputs",
+          "command": "\"canonical_inputs(thesis_artifact_config, thesis_models)\"",
+          "format": "file",
+          "_row": "canonical_inputs(thesis_artifact_config, thesis_models)"
+        },
+        {
+          "name": "thesis_checkpoints",
+          "command": "\"{\\n     thesis_legacy_inputs\\n     thesis_adoption_source\\n     canonical_run(\\\"adopt\\\", list(config = thesis_artifact_config, \\n         model = thesis_models), thesis_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     thesis_legacy_inputs\n     thesis_adoption_source\n     canonical_run(\"adopt\", list(config = thesis_artifact_config, \n         model = thesis_models), thesis_python)\n }"
+        },
+        {
+          "name": "thesis_retrieval",
+          "command": "\"{\\n     thesis_adoption_source\\n     thesis_evaluation_source\\n     canonical_run(\\\"retrieval\\\", list(adopted = thesis_checkpoints, \\n         retrieval = thesis_retrieval_config, output_root = thesis_artifact_config$output_root), \\n         thesis_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     thesis_adoption_source\n     thesis_evaluation_source\n     canonical_run(\"retrieval\", list(adopted = thesis_checkpoints, \n         retrieval = thesis_retrieval_config, output_root = thesis_artifact_config$output_root), \n         thesis_python)\n }"
+        },
+        {
+          "name": "thesis_inference_regression",
+          "command": "\"{\\n     thesis_prepared_manifests\\n     thesis_inference_sources\\n     thesis_adoption_source\\n     canonical_run(\\\"regression\\\", list(adopted = thesis_checkpoints, \\n         output_root = thesis_artifact_config$output_root, sources = thesis_inference_sources), \\n         thesis_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     thesis_prepared_manifests\n     thesis_inference_sources\n     thesis_adoption_source\n     canonical_run(\"regression\", list(adopted = thesis_checkpoints, \n         output_root = thesis_artifact_config$output_root, sources = thesis_inference_sources), \n         thesis_python)\n }"
+        },
+        {
+          "name": "thesis_training_smoke",
+          "command": "\"{\\n     thesis_prepared_manifests\\n     thesis_training_smoke_sources\\n     thesis_checkpoints\\n     canonical_run(\\\"smoke\\\", list(output_root = thesis_artifact_config$output_root, \\n         sources = thesis_training_smoke_sources, config = thesis_artifact_config), \\n         thesis_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     thesis_prepared_manifests\n     thesis_training_smoke_sources\n     thesis_checkpoints\n     canonical_run(\"smoke\", list(output_root = thesis_artifact_config$output_root, \n         sources = thesis_training_smoke_sources, config = thesis_artifact_config), \n         thesis_python)\n }"
+        },
+        {
+          "name": "thesis_run_manifest",
+          "command": "\"canonical_finish(thesis_config, thesis_checkpoints, \\n     thesis_retrieval)\"",
+          "format": "file",
+          "_row": "canonical_finish(thesis_config, thesis_checkpoints, \n     thesis_retrieval)"
+        }
+      ],
+      "edges": [
+        {
+          "from": "thesis_adoption_source",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_adoption_source",
+          "to": "thesis_inference_regression"
+        },
+        {
+          "from": "thesis_adoption_source",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_inference_regression"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_legacy_inputs"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_training_smoke"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_checkpoints",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_checkpoints",
+          "to": "thesis_inference_regression"
+        },
+        {
+          "from": "thesis_checkpoints",
+          "to": "thesis_run_manifest"
+        },
+        {
+          "from": "thesis_checkpoints",
+          "to": "thesis_training_smoke"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_python"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_models"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_retrieval_config"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_artifact_config"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_run_manifest"
+        },
+        {
+          "from": "thesis_config_file",
+          "to": "thesis_config"
+        },
+        {
+          "from": "thesis_evaluation_source",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_inference_sources",
+          "to": "thesis_inference_regression"
+        },
+        {
+          "from": "thesis_legacy_inputs",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_models",
+          "to": "thesis_legacy_inputs"
+        },
+        {
+          "from": "thesis_models",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_prepared_manifests",
+          "to": "thesis_inference_regression"
+        },
+        {
+          "from": "thesis_prepared_manifests",
+          "to": "thesis_training_smoke"
+        },
+        {
+          "from": "thesis_python",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_python",
+          "to": "thesis_inference_regression"
+        },
+        {
+          "from": "thesis_python",
+          "to": "thesis_training_smoke"
+        },
+        {
+          "from": "thesis_python",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_retrieval",
+          "to": "thesis_run_manifest"
+        },
+        {
+          "from": "thesis_retrieval_config",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_training_smoke_sources",
+          "to": "thesis_training_smoke"
+        }
+      ]
+    },
+    "raw-pilot": {
+      "targets": [
+        {
+          "name": "producer_config_file",
+          "command": "\"producer_config_path\"",
+          "format": "file",
+          "_row": "producer_config_path"
+        },
+        {
+          "name": "producer_python",
+          "command": "\"canonical_config(\\\"config/thesis_pipeline.yml\\\")$python\"",
+          "format": "rds",
+          "_row": "canonical_config(\"config/thesis_pipeline.yml\")$python"
+        },
+        {
+          "name": "producer_config",
+          "command": "\"producer_settings(producer_config_file)\"",
+          "format": "rds",
+          "_row": "producer_settings(producer_config_file)"
+        },
+        {
+          "name": "producer_scene_config",
+          "command": "\"producer_config[c(\\\"output_root\\\", \\\"raw\\\", \\\"scene\\\")]\"",
+          "format": "rds",
+          "_row": "producer_config[c(\"output_root\", \"raw\", \"scene\")]"
+        },
+        {
+          "name": "producer_output_root",
+          "command": "\"producer_config$output_root\"",
+          "format": "rds",
+          "_row": "producer_config$output_root"
+        },
+        {
+          "name": "producer_geo_config",
+          "command": "\"producer_config[c(\\\"output_root\\\", \\\"raw\\\")]\"",
+          "format": "rds",
+          "_row": "producer_config[c(\"output_root\", \"raw\")]"
+        },
+        {
+          "name": "producer_raw_source",
+          "command": "\"producer_raw_input(producer_geo_config)\"",
+          "format": "file",
+          "_row": "producer_raw_input(producer_geo_config)"
+        },
+        {
+          "name": "producer_geo_sources",
+          "command": "\"producer_converter_sources(producer_geo_config)\"",
+          "format": "file",
+          "_row": "producer_converter_sources(producer_geo_config)"
+        },
+        {
+          "name": "producer_geographic",
+          "command": "\"producer_raw(producer_geo_config, producer_raw_source, \\n     producer_geo_sources)\"",
+          "format": "file",
+          "_row": "producer_raw(producer_geo_config, producer_raw_source, \n     producer_geo_sources)"
+        },
+        {
+          "name": "producer_scenes",
+          "command": "\"producer_road_scenes(producer_scene_config, producer_geographic)\"",
+          "format": "file",
+          "_row": "producer_road_scenes(producer_scene_config, producer_geographic)"
+        }
+      ],
+      "edges": [
+        {
+          "from": "producer_config",
+          "to": "producer_output_root"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_geo_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_scene_config"
+        },
+        {
+          "from": "producer_config_file",
+          "to": "producer_config"
+        },
+        {
+          "from": "producer_geo_config",
+          "to": "producer_raw_source"
+        },
+        {
+          "from": "producer_geo_config",
+          "to": "producer_geographic"
+        },
+        {
+          "from": "producer_geo_config",
+          "to": "producer_geo_sources"
+        },
+        {
+          "from": "producer_geo_sources",
+          "to": "producer_geographic"
+        },
+        {
+          "from": "producer_geographic",
+          "to": "producer_scenes"
+        },
+        {
+          "from": "producer_raw_source",
+          "to": "producer_geographic"
+        },
+        {
+          "from": "producer_scene_config",
+          "to": "producer_scenes"
+        }
+      ]
+    },
+    "augmentation-pilot": {
+      "targets": [
+        {
+          "name": "producer_config_file",
+          "command": "\"producer_config_path\"",
+          "format": "file",
+          "_row": "producer_config_path"
+        },
+        {
+          "name": "producer_augmentation_sources",
+          "command": "\"c(\\\"python/canonical_producers.py\\\", \\\"python/augmentation_bank.py\\\", \\n     \\\"python/augmentation_rng.py\\\", \\\"config/p4_deterministic_augmentation.yml\\\")\"",
+          "format": "file",
+          "_row": "c(\"python/canonical_producers.py\", \"python/augmentation_bank.py\", \n     \"python/augmentation_rng.py\", \"config/p4_deterministic_augmentation.yml\")"
+        },
+        {
+          "name": "producer_python",
+          "command": "\"canonical_config(\\\"config/thesis_pipeline.yml\\\")$python\"",
+          "format": "rds",
+          "_row": "canonical_config(\"config/thesis_pipeline.yml\")$python"
+        },
+        {
+          "name": "producer_config",
+          "command": "\"producer_settings(producer_config_file)\"",
+          "format": "rds",
+          "_row": "producer_settings(producer_config_file)"
+        },
+        {
+          "name": "producer_output_root",
+          "command": "\"producer_config$output_root\"",
+          "format": "rds",
+          "_row": "producer_config$output_root"
+        },
+        {
+          "name": "producer_augmentation_config",
+          "command": "\"producer_config[c(\\\"output_root\\\", \\\"augmentation\\\")]\"",
+          "format": "rds",
+          "_row": "producer_config[c(\"output_root\", \"augmentation\")]"
+        },
+        {
+          "name": "producer_augmentation_inputs",
+          "command": "\"producer_bank_inputs(producer_augmentation_config)\"",
+          "format": "file",
+          "_row": "producer_bank_inputs(producer_augmentation_config)"
+        },
+        {
+          "name": "producer_bank",
+          "command": "\"{\\n     producer_augmentation_inputs\\n     canonical_run(\\\"bank\\\", list(config = producer_augmentation_config, \\n         sources = producer_augmentation_sources), producer_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     producer_augmentation_inputs\n     canonical_run(\"bank\", list(config = producer_augmentation_config, \n         sources = producer_augmentation_sources), producer_python)\n }"
+        }
+      ],
+      "edges": [
+        {
+          "from": "producer_augmentation_config",
+          "to": "producer_augmentation_inputs"
+        },
+        {
+          "from": "producer_augmentation_config",
+          "to": "producer_bank"
+        },
+        {
+          "from": "producer_augmentation_inputs",
+          "to": "producer_bank"
+        },
+        {
+          "from": "producer_augmentation_sources",
+          "to": "producer_bank"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_output_root"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_augmentation_config"
+        },
+        {
+          "from": "producer_config_file",
+          "to": "producer_config"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_bank"
+        }
+      ]
+    },
+    "train": {
+      "targets": [
+        {
+          "name": "producer_training_inputs",
+          "command": "\"c(canonical_prepared_manifests()[1:3], file.path(yaml::read_yaml(\\\"config/ablation10.yml\\\")$s10_root, \\n     \\\"model_manifest.json\\\"))\"",
+          "format": "file",
+          "_row": "c(canonical_prepared_manifests()[1:3], file.path(yaml::read_yaml(\"config/ablation10.yml\")$s10_root, \n     \"model_manifest.json\"))"
+        },
+        {
+          "name": "producer_config_file",
+          "command": "\"producer_config_path\"",
+          "format": "file",
+          "_row": "producer_config_path"
+        },
+        {
+          "name": "producer_inference_sources",
+          "command": "\"canonical_source_files(c(\\\"canonical_inference\\\"))\"",
+          "format": "file",
+          "_row": "canonical_source_files(c(\"canonical_inference\"))"
+        },
+        {
+          "name": "producer_evaluation_sources",
+          "command": "\"\\\"python/canonical_evaluation.py\\\"\"",
+          "format": "file",
+          "_row": "\"python/canonical_evaluation.py\""
+        },
+        {
+          "name": "producer_python",
+          "command": "\"canonical_config(\\\"config/thesis_pipeline.yml\\\")$python\"",
+          "format": "rds",
+          "_row": "canonical_config(\"config/thesis_pipeline.yml\")$python"
+        },
+        {
+          "name": "producer_training_sources",
+          "command": "\"c(canonical_source_files(c(\\\"canonical_training\\\")), \\n     \\\"python/canonical_pipeline.py\\\", \\\"config/training.yml\\\", \\\"config/model_inputs.yml\\\", \\n     \\\"config/ablation10.yml\\\")\"",
+          "format": "file",
+          "_row": "c(canonical_source_files(c(\"canonical_training\")), \n     \"python/canonical_pipeline.py\", \"config/training.yml\", \"config/model_inputs.yml\", \n     \"config/ablation10.yml\")"
+        },
+        {
+          "name": "producer_config",
+          "command": "\"producer_settings(producer_config_file)\"",
+          "format": "rds",
+          "_row": "producer_settings(producer_config_file)"
+        },
+        {
+          "name": "producer_output_root",
+          "command": "\"producer_config$output_root\"",
+          "format": "rds",
+          "_row": "producer_config$output_root"
+        },
+        {
+          "name": "producer_retrieval_config",
+          "command": "\"producer_config$retrieval\"",
+          "format": "rds",
+          "_row": "producer_config$retrieval"
+        },
+        {
+          "name": "producer_training_config",
+          "command": "\"producer_config[c(\\\"output_root\\\", \\\"training\\\")]\"",
+          "format": "rds",
+          "_row": "producer_config[c(\"output_root\", \"training\")]"
+        },
+        {
+          "name": "producer_inference_config",
+          "command": "\"producer_config$inference\"",
+          "format": "rds",
+          "_row": "producer_config$inference"
+        },
+        {
+          "name": "producer_visualization_config",
+          "command": "\"producer_config$visualization\"",
+          "format": "rds",
+          "_row": "producer_config$visualization"
+        },
+        {
+          "name": "producer_checkpoint",
+          "command": "\"{\\n     producer_training_inputs\\n     canonical_run(\\\"train\\\", list(config = producer_training_config, \\n         mode = canonical_profile, sources = producer_training_sources), \\n         producer_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     producer_training_inputs\n     canonical_run(\"train\", list(config = producer_training_config, \n         mode = canonical_profile, sources = producer_training_sources), \n         producer_python)\n }"
+        },
+        {
+          "name": "producer_original_inputs",
+          "command": "\"producer_original_input_files(producer_inference_config)\"",
+          "format": "file",
+          "_row": "producer_original_input_files(producer_inference_config)"
+        },
+        {
+          "name": "producer_embeddings",
+          "command": "\"{\\n     producer_original_inputs\\n     canonical_run(\\\"infer\\\", list(selected = producer_checkpoint[[1]], \\n         output_root = producer_output_root, sources = producer_inference_sources, \\n         inference = producer_inference_config), producer_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     producer_original_inputs\n     canonical_run(\"infer\", list(selected = producer_checkpoint[[1]], \n         output_root = producer_output_root, sources = producer_inference_sources, \n         inference = producer_inference_config), producer_python)\n }"
+        },
+        {
+          "name": "producer_retrieval",
+          "command": "\"{\\n     producer_evaluation_sources\\n     canonical_run(\\\"retrieval\\\", list(adopted = producer_embeddings[[1]], \\n         output_root = producer_output_root, retrieval = producer_retrieval_config, \\n         validate_reference = FALSE), producer_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     producer_evaluation_sources\n     canonical_run(\"retrieval\", list(adopted = producer_embeddings[[1]], \n         output_root = producer_output_root, retrieval = producer_retrieval_config, \n         validate_reference = FALSE), producer_python)\n }"
+        },
+        {
+          "name": "producer_outputs",
+          "command": "\"canonical_run(\\\"outputs\\\", list(retrieval = producer_retrieval, \\n     output_root = producer_output_root, visualization = producer_visualization_config, \\n     sources = producer_evaluation_sources), producer_python)\"",
+          "format": "file",
+          "_row": "canonical_run(\"outputs\", list(retrieval = producer_retrieval, \n     output_root = producer_output_root, visualization = producer_visualization_config, \n     sources = producer_evaluation_sources), producer_python)"
+        }
+      ],
+      "edges": [
+        {
+          "from": "producer_checkpoint",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_output_root"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_training_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_visualization_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_retrieval_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_inference_config"
+        },
+        {
+          "from": "producer_config_file",
+          "to": "producer_config"
+        },
+        {
+          "from": "producer_embeddings",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_evaluation_sources",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_evaluation_sources",
+          "to": "producer_outputs"
+        },
+        {
+          "from": "producer_inference_config",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_inference_config",
+          "to": "producer_original_inputs"
+        },
+        {
+          "from": "producer_inference_sources",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_original_inputs",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "producer_outputs"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_checkpoint"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_outputs"
+        },
+        {
+          "from": "producer_retrieval",
+          "to": "producer_outputs"
+        },
+        {
+          "from": "producer_retrieval_config",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_training_config",
+          "to": "producer_checkpoint"
+        },
+        {
+          "from": "producer_training_inputs",
+          "to": "producer_checkpoint"
+        },
+        {
+          "from": "producer_training_sources",
+          "to": "producer_checkpoint"
+        },
+        {
+          "from": "producer_visualization_config",
+          "to": "producer_outputs"
+        }
+      ]
+    },
+    "resume": {
+      "targets": [
+        {
+          "name": "producer_training_inputs",
+          "command": "\"c(canonical_prepared_manifests()[1:3], file.path(yaml::read_yaml(\\\"config/ablation10.yml\\\")$s10_root, \\n     \\\"model_manifest.json\\\"))\"",
+          "format": "file",
+          "_row": "c(canonical_prepared_manifests()[1:3], file.path(yaml::read_yaml(\"config/ablation10.yml\")$s10_root, \n     \"model_manifest.json\"))"
+        },
+        {
+          "name": "producer_config_file",
+          "command": "\"producer_config_path\"",
+          "format": "file",
+          "_row": "producer_config_path"
+        },
+        {
+          "name": "producer_inference_sources",
+          "command": "\"canonical_source_files(c(\\\"canonical_inference\\\"))\"",
+          "format": "file",
+          "_row": "canonical_source_files(c(\"canonical_inference\"))"
+        },
+        {
+          "name": "producer_evaluation_sources",
+          "command": "\"\\\"python/canonical_evaluation.py\\\"\"",
+          "format": "file",
+          "_row": "\"python/canonical_evaluation.py\""
+        },
+        {
+          "name": "producer_python",
+          "command": "\"canonical_config(\\\"config/thesis_pipeline.yml\\\")$python\"",
+          "format": "rds",
+          "_row": "canonical_config(\"config/thesis_pipeline.yml\")$python"
+        },
+        {
+          "name": "producer_training_sources",
+          "command": "\"c(canonical_source_files(c(\\\"canonical_training\\\")), \\n     \\\"python/canonical_pipeline.py\\\", \\\"config/training.yml\\\", \\\"config/model_inputs.yml\\\", \\n     \\\"config/ablation10.yml\\\")\"",
+          "format": "file",
+          "_row": "c(canonical_source_files(c(\"canonical_training\")), \n     \"python/canonical_pipeline.py\", \"config/training.yml\", \"config/model_inputs.yml\", \n     \"config/ablation10.yml\")"
+        },
+        {
+          "name": "producer_config",
+          "command": "\"producer_settings(producer_config_file)\"",
+          "format": "rds",
+          "_row": "producer_settings(producer_config_file)"
+        },
+        {
+          "name": "producer_output_root",
+          "command": "\"producer_config$output_root\"",
+          "format": "rds",
+          "_row": "producer_config$output_root"
+        },
+        {
+          "name": "producer_retrieval_config",
+          "command": "\"producer_config$retrieval\"",
+          "format": "rds",
+          "_row": "producer_config$retrieval"
+        },
+        {
+          "name": "producer_training_config",
+          "command": "\"producer_config[c(\\\"output_root\\\", \\\"training\\\")]\"",
+          "format": "rds",
+          "_row": "producer_config[c(\"output_root\", \"training\")]"
+        },
+        {
+          "name": "producer_inference_config",
+          "command": "\"producer_config$inference\"",
+          "format": "rds",
+          "_row": "producer_config$inference"
+        },
+        {
+          "name": "producer_visualization_config",
+          "command": "\"producer_config$visualization\"",
+          "format": "rds",
+          "_row": "producer_config$visualization"
+        },
+        {
+          "name": "producer_checkpoint",
+          "command": "\"{\\n     producer_training_inputs\\n     canonical_run(\\\"train\\\", list(config = producer_training_config, \\n         mode = canonical_profile, sources = producer_training_sources), \\n         producer_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     producer_training_inputs\n     canonical_run(\"train\", list(config = producer_training_config, \n         mode = canonical_profile, sources = producer_training_sources), \n         producer_python)\n }"
+        },
+        {
+          "name": "producer_original_inputs",
+          "command": "\"producer_original_input_files(producer_inference_config)\"",
+          "format": "file",
+          "_row": "producer_original_input_files(producer_inference_config)"
+        },
+        {
+          "name": "producer_embeddings",
+          "command": "\"{\\n     producer_original_inputs\\n     canonical_run(\\\"infer\\\", list(selected = producer_checkpoint[[1]], \\n         output_root = producer_output_root, sources = producer_inference_sources, \\n         inference = producer_inference_config), producer_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     producer_original_inputs\n     canonical_run(\"infer\", list(selected = producer_checkpoint[[1]], \n         output_root = producer_output_root, sources = producer_inference_sources, \n         inference = producer_inference_config), producer_python)\n }"
+        },
+        {
+          "name": "producer_retrieval",
+          "command": "\"{\\n     producer_evaluation_sources\\n     canonical_run(\\\"retrieval\\\", list(adopted = producer_embeddings[[1]], \\n         output_root = producer_output_root, retrieval = producer_retrieval_config, \\n         validate_reference = FALSE), producer_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     producer_evaluation_sources\n     canonical_run(\"retrieval\", list(adopted = producer_embeddings[[1]], \n         output_root = producer_output_root, retrieval = producer_retrieval_config, \n         validate_reference = FALSE), producer_python)\n }"
+        },
+        {
+          "name": "producer_outputs",
+          "command": "\"canonical_run(\\\"outputs\\\", list(retrieval = producer_retrieval, \\n     output_root = producer_output_root, visualization = producer_visualization_config, \\n     sources = producer_evaluation_sources), producer_python)\"",
+          "format": "file",
+          "_row": "canonical_run(\"outputs\", list(retrieval = producer_retrieval, \n     output_root = producer_output_root, visualization = producer_visualization_config, \n     sources = producer_evaluation_sources), producer_python)"
+        }
+      ],
+      "edges": [
+        {
+          "from": "producer_checkpoint",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_output_root"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_training_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_visualization_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_retrieval_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_inference_config"
+        },
+        {
+          "from": "producer_config_file",
+          "to": "producer_config"
+        },
+        {
+          "from": "producer_embeddings",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_evaluation_sources",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_evaluation_sources",
+          "to": "producer_outputs"
+        },
+        {
+          "from": "producer_inference_config",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_inference_config",
+          "to": "producer_original_inputs"
+        },
+        {
+          "from": "producer_inference_sources",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_original_inputs",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "producer_outputs"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_checkpoint"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_embeddings"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_outputs"
+        },
+        {
+          "from": "producer_retrieval",
+          "to": "producer_outputs"
+        },
+        {
+          "from": "producer_retrieval_config",
+          "to": "producer_retrieval"
+        },
+        {
+          "from": "producer_training_config",
+          "to": "producer_checkpoint"
+        },
+        {
+          "from": "producer_training_inputs",
+          "to": "producer_checkpoint"
+        },
+        {
+          "from": "producer_training_sources",
+          "to": "producer_checkpoint"
+        },
+        {
+          "from": "producer_visualization_config",
+          "to": "producer_outputs"
+        }
+      ]
+    },
+    "descriptors": {
+      "targets": [
+        {
+          "name": "producer_config_file",
+          "command": "\"producer_config_path\"",
+          "format": "file",
+          "_row": "producer_config_path"
+        },
+        {
+          "name": "producer_descriptor_sources",
+          "command": "\"c(canonical_source_files(c(\\\"s11_descriptors\\\")), \\\"python/canonical_producers.py\\\", \\n     \\\"R/scene_descriptors.R\\\", \\\"R/s11_p3_reader.R\\\", \\\"scripts/s11_descriptor_worker.R\\\")\"",
+          "format": "file",
+          "_row": "c(canonical_source_files(c(\"s11_descriptors\")), \"python/canonical_producers.py\", \n     \"R/scene_descriptors.R\", \"R/s11_p3_reader.R\", \"scripts/s11_descriptor_worker.R\")"
+        },
+        {
+          "name": "producer_python",
+          "command": "\"canonical_config(\\\"config/thesis_pipeline.yml\\\")$python\"",
+          "format": "rds",
+          "_row": "canonical_config(\"config/thesis_pipeline.yml\")$python"
+        },
+        {
+          "name": "producer_config",
+          "command": "\"producer_settings(producer_config_file)\"",
+          "format": "rds",
+          "_row": "producer_settings(producer_config_file)"
+        },
+        {
+          "name": "producer_output_root",
+          "command": "\"producer_config$output_root\"",
+          "format": "rds",
+          "_row": "producer_config$output_root"
+        },
+        {
+          "name": "producer_descriptor_config",
+          "command": "\"producer_config[c(\\\"output_root\\\", \\\"descriptors\\\")]\"",
+          "format": "rds",
+          "_row": "producer_config[c(\"output_root\", \"descriptors\")]"
+        },
+        {
+          "name": "producer_descriptor_inputs",
+          "command": "\"producer_descriptor_input_files(producer_descriptor_config)\"",
+          "format": "file",
+          "_row": "producer_descriptor_input_files(producer_descriptor_config)"
+        },
+        {
+          "name": "producer_descriptors",
+          "command": "\"{\\n     producer_descriptor_inputs\\n     canonical_run(\\\"descriptors\\\", list(config = producer_descriptor_config, \\n         sources = producer_descriptor_sources), producer_python)\\n }\"",
+          "format": "file",
+          "_row": "{\n     producer_descriptor_inputs\n     canonical_run(\"descriptors\", list(config = producer_descriptor_config, \n         sources = producer_descriptor_sources), producer_python)\n }"
+        }
+      ],
+      "edges": [
+        {
+          "from": "producer_config",
+          "to": "producer_output_root"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_descriptor_config"
+        },
+        {
+          "from": "producer_config_file",
+          "to": "producer_config"
+        },
+        {
+          "from": "producer_descriptor_config",
+          "to": "producer_descriptors"
+        },
+        {
+          "from": "producer_descriptor_config",
+          "to": "producer_descriptor_inputs"
+        },
+        {
+          "from": "producer_descriptor_inputs",
+          "to": "producer_descriptors"
+        },
+        {
+          "from": "producer_descriptor_sources",
+          "to": "producer_descriptors"
+        },
+        {
+          "from": "producer_python",
+          "to": "producer_descriptors"
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "raw": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/scene_pilot/65430283dbea625abcd3f2be92775f2bf4cf3cf93c3ee05cc00e0013c5b593ef/scenes.rds",
+    "bank": [
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/bank/fdfeb762fd5c147b53ba798e6c9d62108ffc4b61977226a7fcc06a1ca3fbc80d/receipt.json",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/candidates.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/removals.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/geometry.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/fallbacks.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/attributes.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/raster.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/landcover_mask_provenance.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/context.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/relation_delta.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/topology.parquet",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/augmentation/f70a9f4c82006f50232a70632360cbc7d167b3337628ee86929bc7524b074a83/absorption.parquet"
+    ],
+    "descriptors": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/descriptors/625b0ba9d3da34d2df9305303410d80640ff48750202842f63efbf8d9e460439/receipt.json",
+    "checkpoint": [
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/training/f9612eb284f0b57d6feb62c2598af9013e633e6178e73994c65c7dbe3bed79d9/selected.json",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/training/f9612eb284f0b57d6feb62c2598af9013e633e6178e73994c65c7dbe3bed79d9/best.pt"
+    ],
+    "embeddings": [
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/fresh_embeddings/3eb680bb540abaad787288241843d8d88786e8d04486ce2e0b1ee8cbda835395/receipt.json",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/fresh_inference/ccdbf9da7f257a7b8ad26ddec287acac02c2f139068ddb72486e2416124dfe82/embeddings.npy",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/fresh_inference/ccdbf9da7f257a7b8ad26ddec287acac02c2f139068ddb72486e2416124dfe82/scene_ids.csv"
+    ],
+    "retrieval": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/retrieval/cee5f126981afe4e859e4ed6f3948aa83c88e31b909b9520ea29d2f789c5570d/receipt.json",
+    "outputs": [
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/outputs/799574ea18db1f17597234b4b7555847dac24ecaea916059325705e5bfb0ebc6/receipt.json",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/outputs/9dab6103e47d1cf53a0497e02a04975b63145c8d54761b0e6fb7d40225440161/retrieval.csv",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/outputs/9dab6103e47d1cf53a0497e02a04975b63145c8d54761b0e6fb7d40225440161/retrieval.png",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/outputs/9dab6103e47d1cf53a0497e02a04975b63145c8d54761b0e6fb7d40225440161/index.html"
+    ]
+  },
+  "metrics": {
+    "R": {
+      "files": 17,
+      "normalized_baseline_lines": 2355,
+      "current_lines": 2541
+    },
+    "Python": {
+      "files": 47,
+      "normalized_baseline_lines": 11611,
+      "current_lines": 11848
+    },
+    "tracked_before": 1135,
+    "tracked_after_code": 1126,
+    "active_scope": "Conservative local-import and explicit R/subprocess closure; normalized before/after uses same Phase 2 file set. Not a full dynamic-use audit.",
+    "tracked_after": 1129,
+    "root_entrypoints_before": 12,
+    "root_entrypoints_after": 10,
+    "removed_files": 16,
+    "removed_code_files": 13,
+    "removed_duplicate_audit_files": 3,
+    "python_closure": [
+      "python/ablation10_models.py",
+      "python/ablation10_pipeline.py",
+      "python/ablation10_runtime.py",
+      "python/ablation5_models.py",
+      "python/ablation8_models.py",
+      "python/artifact_protocol.py",
+      "python/augmentation_bank.py",
+      "python/augmentation_rng.py",
+      "python/canonical_config.py",
+      "python/canonical_evaluation.py",
+      "python/canonical_identity.py",
+      "python/canonical_inference.py",
+      "python/canonical_pipeline.py",
+      "python/canonical_producers.py",
+      "python/canonical_training.py",
+      "python/checkpoint_resolution.py",
+      "python/current_methodology.py",
+      "python/model_data.py",
+      "python/model_families.py",
+      "python/representation_analysis.py",
+      "python/retrieval_artifacts.py",
+      "python/retrieval_geometry.py",
+      "python/retrieval_inference.py",
+      "python/retrieval_lineage.py",
+      "python/retrieval_ranking.py",
+      "python/rotating_padding_sampler.py",
+      "python/s11_artifacts.py",
+      "python/s11_descriptors.py",
+      "python/scene_encoder.py",
+      "python/scene_model.py",
+      "python/training_acceptance.py",
+      "python/training_bundle.py",
+      "python/training_cache_storage.py",
+      "python/training_configuration.py",
+      "python/training_controller.py",
+      "python/training_family_inputs.py",
+      "python/training_finalization.py",
+      "python/training_geometry_cache.py",
+      "python/training_identity.py",
+      "python/training_ledger.py",
+      "python/training_prepared_cache.py",
+      "python/training_replay.py",
+      "python/training_runtime_inputs.py",
+      "python/training_runtime_provenance.py",
+      "python/training_schema.py",
+      "python/training_support.py",
+      "python/training_worker.py"
+    ]
+  },
+  "unit_tests": {
+    "canonical": 6,
+    "raster": 8,
+    "phase1_59": "reused prior result, not rerun"
+  },
+  "integration": [
+    {
+      "test": "raw_initial",
+      "profile": "raw-pilot",
+      "wall_seconds": 6.792396819917485,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_augmentation_config",
+        "producer_config",
+        "producer_config_file",
+        "producer_descriptor_config",
+        "producer_geo_config",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_output_root",
+        "producer_python",
+        "producer_raw_source",
+        "producer_scene_config",
+        "producer_scenes",
+        "producer_training_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_road_scenes",
+        "producer_settings",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "raw_no_change",
+      "profile": "raw-pilot",
+      "wall_seconds": 1.2215011599473655,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_config_file"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_augmentation_config",
+        "producer_bank_inputs",
+        "producer_config",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_config",
+        "producer_descriptor_input_files",
+        "producer_geo_config",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_output_root",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_road_scenes",
+        "producer_scene_config",
+        "producer_scenes",
+        "producer_settings",
+        "producer_training_config",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "window_size",
+      "profile": "raw-pilot",
+      "wall_seconds": 2.110224003903568,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_augmentation_config",
+        "producer_config",
+        "producer_config_file",
+        "producer_descriptor_config",
+        "producer_geo_config",
+        "producer_output_root",
+        "producer_scene_config",
+        "producer_scenes",
+        "producer_training_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_road_scenes",
+        "producer_settings",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "bank_initial",
+      "profile": "augmentation-pilot",
+      "wall_seconds": 23.035055003128946,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_augmentation_config",
+        "producer_augmentation_inputs",
+        "producer_augmentation_sources",
+        "producer_bank",
+        "producer_config",
+        "producer_config_file",
+        "producer_descriptor_config",
+        "producer_geo_config",
+        "producer_output_root",
+        "producer_scene_config",
+        "producer_training_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_road_scenes",
+        "producer_scenes",
+        "producer_settings",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "augmentation_profile",
+      "profile": "augmentation-pilot",
+      "wall_seconds": 23.579411551123485,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_augmentation_config",
+        "producer_bank",
+        "producer_config",
+        "producer_config_file",
+        "producer_descriptor_config",
+        "producer_geo_config",
+        "producer_output_root",
+        "producer_scene_config",
+        "producer_training_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_augmentation_inputs",
+        "producer_augmentation_sources",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_road_scenes",
+        "producer_scenes",
+        "producer_settings",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "missing_bank_payload",
+      "profile": "augmentation-pilot",
+      "wall_seconds": 22.95542764500715,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_bank",
+        "producer_config_file"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_augmentation_config",
+        "producer_augmentation_inputs",
+        "producer_augmentation_sources",
+        "producer_bank_inputs",
+        "producer_config",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_config",
+        "producer_descriptor_input_files",
+        "producer_geo_config",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_output_root",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_road_scenes",
+        "producer_scene_config",
+        "producer_scenes",
+        "producer_settings",
+        "producer_training_config",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "independent_stop_after_checkpoint",
+      "profile": "train",
+      "wall_seconds": 13.077255832962692,
+      "exit_status": 1,
+      "status": "PASS"
+    },
+    {
+      "test": "independent_resume",
+      "profile": "resume",
+      "wall_seconds": 21.06696149893105,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_augmentation_config",
+        "producer_checkpoint",
+        "producer_config",
+        "producer_config_file",
+        "producer_descriptor_config",
+        "producer_embeddings",
+        "producer_evaluation_sources",
+        "producer_geo_config",
+        "producer_inference_sources",
+        "producer_output_root",
+        "producer_outputs",
+        "producer_retrieval",
+        "producer_scene_config",
+        "producer_training_config",
+        "producer_training_inputs",
+        "producer_training_sources",
+        "producer_visualization_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_augmentation_inputs",
+        "producer_augmentation_sources",
+        "producer_bank",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_road_scenes",
+        "producer_scenes",
+        "producer_settings",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "fresh_reuse",
+      "profile": "train",
+      "wall_seconds": 3.3914695931598544,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_config_file"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_augmentation_config",
+        "producer_augmentation_inputs",
+        "producer_augmentation_sources",
+        "producer_bank",
+        "producer_bank_inputs",
+        "producer_checkpoint",
+        "producer_config",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_config",
+        "producer_descriptor_input_files",
+        "producer_embeddings",
+        "producer_evaluation_sources",
+        "producer_geo_config",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_inference_sources",
+        "producer_output_root",
+        "producer_outputs",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_retrieval",
+        "producer_road_scenes",
+        "producer_scene_config",
+        "producer_scenes",
+        "producer_settings",
+        "producer_training_config",
+        "producer_training_inputs",
+        "producer_training_sources",
+        "producer_visualization_config",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "uninterrupted_reference",
+      "profile": "train",
+      "wall_seconds": 21.377883672947064,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_augmentation_config",
+        "producer_checkpoint",
+        "producer_config",
+        "producer_config_file",
+        "producer_descriptor_config",
+        "producer_embeddings",
+        "producer_geo_config",
+        "producer_output_root",
+        "producer_outputs",
+        "producer_retrieval",
+        "producer_scene_config",
+        "producer_training_config",
+        "producer_visualization_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_augmentation_inputs",
+        "producer_augmentation_sources",
+        "producer_bank",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_evaluation_sources",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_inference_sources",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_road_scenes",
+        "producer_scenes",
+        "producer_settings",
+        "producer_training_inputs",
+        "producer_training_sources",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "resume_vs_uninterrupted_weights",
+      "status": "PASS",
+      "exact": true
+    },
+    {
+      "test": "training_temperature",
+      "profile": "train",
+      "wall_seconds": 22.38332271715626,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_augmentation_config",
+        "producer_checkpoint",
+        "producer_config",
+        "producer_config_file",
+        "producer_descriptor_config",
+        "producer_embeddings",
+        "producer_geo_config",
+        "producer_output_root",
+        "producer_outputs",
+        "producer_retrieval",
+        "producer_scene_config",
+        "producer_training_config",
+        "producer_visualization_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_augmentation_inputs",
+        "producer_augmentation_sources",
+        "producer_bank",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_evaluation_sources",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_inference_sources",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_road_scenes",
+        "producer_scenes",
+        "producer_settings",
+        "producer_training_inputs",
+        "producer_training_sources",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "palette_only",
+      "profile": "train",
+      "wall_seconds": 2.1666245530359447,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_augmentation_config",
+        "producer_config",
+        "producer_config_file",
+        "producer_descriptor_config",
+        "producer_geo_config",
+        "producer_output_root",
+        "producer_outputs",
+        "producer_scene_config",
+        "producer_training_config",
+        "producer_visualization_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_augmentation_inputs",
+        "producer_augmentation_sources",
+        "producer_bank",
+        "producer_bank_inputs",
+        "producer_checkpoint",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_embeddings",
+        "producer_evaluation_sources",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_inference_sources",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_retrieval",
+        "producer_road_scenes",
+        "producer_scenes",
+        "producer_settings",
+        "producer_training_inputs",
+        "producer_training_sources",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "model_only",
+      "profile": "train",
+      "wall_seconds": 26.668799798935652,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_augmentation_config",
+        "producer_checkpoint",
+        "producer_config",
+        "producer_config_file",
+        "producer_descriptor_config",
+        "producer_embeddings",
+        "producer_geo_config",
+        "producer_output_root",
+        "producer_outputs",
+        "producer_retrieval",
+        "producer_scene_config",
+        "producer_training_config",
+        "producer_visualization_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_augmentation_inputs",
+        "producer_augmentation_sources",
+        "producer_bank",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_evaluation_sources",
+        "producer_geo_sources",
+        "producer_geographic",
+        "producer_inference_sources",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_raw_source",
+        "producer_road_scenes",
+        "producer_scenes",
+        "producer_settings",
+        "producer_training_inputs",
+        "producer_training_sources",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    }
+  ],
+  "latest_resume_execution": [
+    {
+      "test": "independent_stop_after_checkpoint",
+      "profile": "train",
+      "wall_seconds": 15.807886344147846,
+      "exit_status": 1,
+      "status": "PASS"
+    },
+    {
+      "test": "independent_resume",
+      "profile": "resume",
+      "wall_seconds": 21.641255337977782,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_checkpoint",
+        "producer_config",
+        "producer_config_file",
+        "producer_embeddings",
+        "producer_evaluation_sources",
+        "producer_inference_config",
+        "producer_inference_sources",
+        "producer_original_inputs",
+        "producer_output_root",
+        "producer_outputs",
+        "producer_python",
+        "producer_retrieval",
+        "producer_retrieval_config",
+        "producer_training_config",
+        "producer_training_inputs",
+        "producer_training_sources",
+        "producer_visualization_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_config_path",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_original_input_files",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_road_scenes",
+        "producer_settings",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "fresh_reuse",
+      "profile": "train",
+      "wall_seconds": 3.343052042881027,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_config_file"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_config_path",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_bank_inputs",
+        "producer_checkpoint",
+        "producer_config",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_embeddings",
+        "producer_evaluation_sources",
+        "producer_inference_config",
+        "producer_inference_sources",
+        "producer_original_input_files",
+        "producer_original_inputs",
+        "producer_output_root",
+        "producer_outputs",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_retrieval",
+        "producer_retrieval_config",
+        "producer_road_scenes",
+        "producer_settings",
+        "producer_training_config",
+        "producer_training_inputs",
+        "producer_training_sources",
+        "producer_visualization_config",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "uninterrupted_reference",
+      "profile": "train",
+      "wall_seconds": 23.5198020900134,
+      "exit_status": 0,
+      "status": "PASS",
+      "executed": [
+        "producer_checkpoint",
+        "producer_config",
+        "producer_config_file",
+        "producer_embeddings",
+        "producer_inference_config",
+        "producer_output_root",
+        "producer_outputs",
+        "producer_retrieval",
+        "producer_retrieval_config",
+        "producer_training_config",
+        "producer_visualization_config"
+      ],
+      "reused": [
+        "assign_local_entity_ids",
+        "build_role_observations",
+        "build_vector_observation_shard",
+        "canonical_config",
+        "canonical_config_path",
+        "canonical_finish",
+        "canonical_inputs",
+        "canonical_prepared_manifests",
+        "canonical_profile",
+        "canonical_run",
+        "canonical_source_files",
+        "canonicalize_official_grid",
+        "clip_geometry_by_scene",
+        "common_observation_columns",
+        "controller_05",
+        "controller_gpu_02",
+        "coordinate_token",
+        "derive_official_training_scenes",
+        "deterministic_footprint_ids",
+        "deterministic_scene_ids",
+        "geometry_bbox_centers",
+        "geometry_component_count",
+        "geometry_coordinate_count",
+        "geometry_hole_count",
+        "geometry_sha256",
+        "geometry_wkb",
+        "inspect_standard_geoparquet",
+        "line_endpoint_summary",
+        "lineal_only",
+        "load_observation_config",
+        "observation_contract_paths",
+        "observation_output_names",
+        "observation_scene_sf",
+        "observation_source_fields",
+        "observation_thread_state",
+        "polygonal_only",
+        "producer_bank_inputs",
+        "producer_config_path",
+        "producer_converter_sources",
+        "producer_descriptor_input_files",
+        "producer_evaluation_sources",
+        "producer_inference_sources",
+        "producer_original_input_files",
+        "producer_original_inputs",
+        "producer_python",
+        "producer_raw",
+        "producer_raw_input",
+        "producer_road_scenes",
+        "producer_settings",
+        "producer_training_inputs",
+        "producer_training_sources",
+        "read_branch_membership",
+        "read_source_entities_by_id",
+        "read_standard_geoparquet",
+        "restore_observation_threads",
+        "round_to_precision",
+        "set_observation_threads",
+        "sql_identifier",
+        "sql_string",
+        "square_footprints",
+        "validate_observation_config",
+        "validate_observation_spec",
+        "validate_observation_table",
+        "with_research_rng",
+        "wkb_fingerprint",
+        "write_geo_parquet",
+        "write_standard_geoparquet"
+      ]
+    },
+    {
+      "test": "resume_vs_uninterrupted_weights",
+      "status": "PASS",
+      "exact": true
+    }
+  ],
+  "resume_state_equivalence": {
+    "status": "PASS",
+    "checks": {
+      "online": true,
+      "target": true,
+      "optimizer": true,
+      "queue": true,
+      "progress": true,
+      "torch_rng": true,
+      "cuda_rng": true,
+      "python_rng": true,
+      "numpy_rng": true
+    },
+    "epoch": 2,
+    "updates": 4,
+    "resumed": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/integration_no9z98lv/outputs/training/f9612eb284f0b57d6feb62c2598af9013e633e6178e73994c65c7dbe3bed79d9/rank0.pt",
+    "uninterrupted": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/integration_no9z98lv/uninterrupted_outputs/training/f9612eb284f0b57d6feb62c2598af9013e633e6178e73994c65c7dbe3bed79d9/rank0.pt",
+    "scope": "Both ranks: latest online, EMA, optimizer, queue, progress and RNG states exactly match uninterrupted reference",
+    "checks_by_rank": {
+      "0": {
+        "online": true,
+        "target": true,
+        "optimizer": true,
+        "queue": true,
+        "progress": true,
+        "torch_rng": true,
+        "cuda_rng": true,
+        "python_rng": true,
+        "numpy_rng": true
+      },
+      "1": {
+        "online": true,
+        "target": true,
+        "optimizer": true,
+        "queue": true,
+        "progress": true,
+        "torch_rng": true,
+        "cuda_rng": true,
+        "python_rng": true,
+        "numpy_rng": true
+      }
+    }
+  },
+  "model_source_change": {
+    "test": "python_model_source_change",
+    "status": "PASS",
+    "before": [
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/source_test_brd9ft8q/outputs/training/2b0b3f54ecafe2413345553e66982e456d270a8bb780b4fe3cd5fc70a79a748c/selected.json",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/source_test_brd9ft8q/outputs/training/2b0b3f54ecafe2413345553e66982e456d270a8bb780b4fe3cd5fc70a79a748c/best.pt"
+    ],
+    "after": [
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/source_test_brd9ft8q/outputs/training/862eda2b5b537b9aee38f6ace07d5c29db421c5c8f6b6596c165ba2af9af1812/selected.json",
+      "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/source_test_brd9ft8q/outputs/training/862eda2b5b537b9aee38f6ace07d5c29db421c5c8f6b6596c165ba2af9af1812/best.pt"
+    ],
+    "executed": [
+      "producer_checkpoint",
+      "producer_training_sources"
+    ],
+    "reused": [
+      "assign_local_entity_ids",
+      "build_role_observations",
+      "build_vector_observation_shard",
+      "canonical_config",
+      "canonical_finish",
+      "canonical_inputs",
+      "canonical_prepared_manifests",
+      "canonical_profile",
+      "canonical_run",
+      "canonical_source_files",
+      "canonicalize_official_grid",
+      "clip_geometry_by_scene",
+      "common_observation_columns",
+      "controller_05",
+      "controller_gpu_02",
+      "coordinate_token",
+      "derive_official_training_scenes",
+      "deterministic_footprint_ids",
+      "deterministic_scene_ids",
+      "geometry_bbox_centers",
+      "geometry_component_count",
+      "geometry_coordinate_count",
+      "geometry_hole_count",
+      "geometry_sha256",
+      "geometry_wkb",
+      "inspect_standard_geoparquet",
+      "line_endpoint_summary",
+      "lineal_only",
+      "load_observation_config",
+      "observation_contract_paths",
+      "observation_output_names",
+      "observation_scene_sf",
+      "observation_source_fields",
+      "observation_thread_state",
+      "polygonal_only",
+      "producer_bank_inputs",
+      "producer_config",
+      "producer_config_file",
+      "producer_config_path",
+      "producer_converter_sources",
+      "producer_descriptor_input_files",
+      "producer_python",
+      "producer_raw",
+      "producer_raw_input",
+      "producer_road_scenes",
+      "producer_settings",
+      "producer_training_config",
+      "producer_training_inputs",
+      "read_branch_membership",
+      "read_source_entities_by_id",
+      "read_standard_geoparquet",
+      "restore_observation_threads",
+      "round_to_precision",
+      "set_observation_threads",
+      "sql_identifier",
+      "sql_string",
+      "square_footprints",
+      "validate_observation_config",
+      "validate_observation_spec",
+      "validate_observation_table",
+      "with_research_rng",
+      "wkb_fingerprint",
+      "write_geo_parquet",
+      "write_standard_geoparquet"
+    ],
+    "wall_seconds": 12.99086304497905,
+    "scope": "actual training in copied local import closure; original source untouched"
+  },
+  "geographic_regression": {
+    "status": "PASS",
+    "scenes": 3,
+    "entities": 3,
+    "width_m": 500,
+    "geometry_exact": true,
+    "relative_position_bounds": true,
+    "scope": "road-only raw pilot, not full B/R/P/raster preprocessing"
+  },
+  "augmentation_regression": {
+    "status": "PASS",
+    "tables": [
+      {
+        "table": "candidates.parquet",
+        "rows": 4,
+        "exact": true
+      },
+      {
+        "table": "removals.parquet",
+        "rows": 499,
+        "exact": true
+      },
+      {
+        "table": "geometry.parquet",
+        "rows": 1351,
+        "exact": true
+      },
+      {
+        "table": "fallbacks.parquet",
+        "rows": 6,
+        "exact": true
+      },
+      {
+        "table": "attributes.parquet",
+        "rows": 4049,
+        "exact": true
+      },
+      {
+        "table": "raster.parquet",
+        "rows": 5156,
+        "exact": true
+      },
+      {
+        "table": "landcover_mask_provenance.parquet",
+        "rows": 4,
+        "exact": true
+      },
+      {
+        "table": "context.parquet",
+        "rows": 6801,
+        "exact": true
+      },
+      {
+        "table": "relation_delta.parquet",
+        "rows": 9338,
+        "exact": true
+      },
+      {
+        "table": "topology.parquet",
+        "rows": 16,
+        "exact": true
+      },
+      {
+        "table": "absorption.parquet",
+        "rows": 4,
+        "exact": true
+      }
+    ],
+    "reference": "/mnt/hdd002/dhnyu/fusedata/scene_data/reduced/augmentation_banks/augbank_f0c7083cca57c1426e710351/shards/main_1.0x/ab_87a833a5ceceb06ac8dc2891/ab_87a833a5ceceb06ac8dc2891.tar"
+  },
+  "descriptor_regression": {
+    "comparisons": 44,
+    "exact": 44,
+    "max_absolute_difference": 0.0,
+    "atol": 1e-12,
+    "rtol": 0
+  },
+  "retrieval_regression": {
+    "status": "PASS",
+    "exact_rank_positions": {
+      "standard": 600,
+      "nonlocal": 600
+    },
+    "scope": "six queries per model, full 9000-scene gallery"
+  },
+  "benchmark": {
+    "root": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/benchmark_j_p9ri0_",
+    "original_config": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/benchmark_j_p9ri0_/original.yml",
+    "canonical_config": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/benchmark_j_p9ri0_/canonical.yml",
+    "measurements": {
+      "original": {
+        "wall_seconds": 4.025326585862786,
+        "resources": "\tCommand being timed: \"Rscript scripts/preprocess/02_road.R --mode=smoke --config=/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/benchmark_j_p9ri0_/original.yml\"\n\tUser time (seconds): 6.26\n\tSystem time (seconds): 0.54\n\tPercent of CPU this job got: 169%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:04.02\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 98428\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 232882\n\tVoluntary context switches: 516\n\tInvoluntary context switches: 335\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 2616\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+      },
+      "canonical": {
+        "wall_seconds": 6.146445426857099,
+        "resources": "\tCommand being timed: \"Rscript -e targets::tar_make(names=producer_geographic,store=\"/mnt/hdd002/dhnyu/fusedata/refactoring/phase2/benchmark_j_p9ri0_/store\",use_crew=FALSE)\"\n\tUser time (seconds): 14.06\n\tSystem time (seconds): 0.86\n\tPercent of CPU this job got: 242%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:06.14\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 226636\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 316776\n\tVoluntary context switches: 805\n\tInvoluntary context switches: 652\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 3360\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+      }
+    }
+  },
+  "benchmark_equivalence": {
+    "links": 100,
+    "geometry_exact": true,
+    "attributes_exact": true,
+    "original_bytes": 237568,
+    "canonical_bytes": 237568
+  },
+  "nccl": [
+    {
+      "NCCL_P2P_DISABLE": "0",
+      "timeout": true,
+      "exit_status": 1,
+      "wall_seconds": 20.96563842589967,
+      "measurement": null
+    },
+    {
+      "NCCL_P2P_DISABLE": "1",
+      "timeout": false,
+      "exit_status": 0,
+      "wall_seconds": 5.374592441832647,
+      "measurement": {
+        "status": "PASS",
+        "seconds": 0.04588486114516854,
+        "iterations": 100,
+        "elements": 262144,
+        "world_size": 2
+      }
+    }
+  ],
+  "not_run": [
+    "full multimodal raw-to-model-input pilot",
+    "new bank to new prepared cache to training",
+    "Fourier parameter invalidation",
+    "raw POI source invalidation",
+    "full scene split/sampling producer",
+    "full geographic feature regression",
+    "all 9000-scene inference",
+    "UMAP/variogram/MC1\u2013MC8 output integration",
+    "native Inspector bundle production",
+    "isolated environment restore/lock validation",
+    "dedicated training-seed/masking/queue/learning-rate invalidation cases",
+    "arbitrary mid-update resume",
+    "all current validation-profile regression targets"
+  ],
+  "safety": {
+    "initial_untracked_files_unchanged": 123,
+    "main": "88c3f19a259a2c095df23f9c1fd04b62b80af888",
+    "reduced": "94081aac4af8c3542cef9675dadc331fe77645d4",
+    "merge": false,
+    "push": false
+  },
+  "updated": "2026-12-09T15:59:07.631981+09:00",
+  "validation_fixture": {
+    "status": "PASS",
+    "scope": "targeted optional validation smoke and upstream legacy adoption, not full validation profile",
+    "log": "/tmp/fuse_phase2_validation_fixture.log"
+  }
+}

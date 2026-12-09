@@ -1,0 +1,2369 @@
+{
+  "status": "PARTIAL",
+  "created": "2026-12-09T16:58:15.711200+09:00",
+  "baseline": "94081aac4af8c3542cef9675dadc331fe77645d4",
+  "start_commit": "7eef146",
+  "branch": "refactor/targets-pipeline-20261209",
+  "cleanup_commit": "562d041",
+  "implementation_commit": "390c55bd71f0d780ec64f4f4b52a0a0a009db03b",
+  "scientific_reference": "886bc412db8f4046bcc3e4b912e4e4d6f3e7144c",
+  "metrics": {
+    "tracked_before": 1129,
+    "removed_files_this_phase": 10,
+    "removed_LOC": 747,
+    "root_entrypoints_before": 10,
+    "python_closure": [
+      "python/ablation10_models.py",
+      "python/ablation10_pipeline.py",
+      "python/ablation10_runtime.py",
+      "python/ablation5_models.py",
+      "python/ablation8_models.py",
+      "python/artifact_protocol.py",
+      "python/augmentation_bank.py",
+      "python/augmentation_rng.py",
+      "python/canonical_config.py",
+      "python/canonical_evaluation.py",
+      "python/canonical_identity.py",
+      "python/canonical_inference.py",
+      "python/canonical_pipeline.py",
+      "python/canonical_prepared.py",
+      "python/canonical_producers.py",
+      "python/canonical_training.py",
+      "python/checkpoint_resolution.py",
+      "python/current_methodology.py",
+      "python/model_data.py",
+      "python/model_families.py",
+      "python/representation_analysis.py",
+      "python/retrieval_artifacts.py",
+      "python/retrieval_geometry.py",
+      "python/retrieval_inference.py",
+      "python/retrieval_lineage.py",
+      "python/retrieval_originals.py",
+      "python/retrieval_ranking.py",
+      "python/rotating_padding_sampler.py",
+      "python/s11_artifacts.py",
+      "python/s11_descriptors.py",
+      "python/scene_encoder.py",
+      "python/scene_model.py",
+      "python/training_acceptance.py",
+      "python/training_bundle.py",
+      "python/training_cache_storage.py",
+      "python/training_configuration.py",
+      "python/training_controller.py",
+      "python/training_family_inputs.py",
+      "python/training_finalization.py",
+      "python/training_geometry_cache.py",
+      "python/training_identity.py",
+      "python/training_ledger.py",
+      "python/training_prepared_cache.py",
+      "python/training_replay.py",
+      "python/training_runtime_inputs.py",
+      "python/training_runtime_provenance.py",
+      "python/training_schema.py",
+      "python/training_support.py",
+      "python/training_worker.py",
+      "scripts/retrieval10/build.py"
+    ],
+    "r_closure": [
+      "R/canonical_pipeline.R",
+      "R/canonical_producers.R",
+      "R/canonical_geography.R",
+      "R/scene_index_support.R",
+      "R/vector_observations.R",
+      "R/spatial_membership.R",
+      "R/raster_observations.R",
+      "R/spatial_relations.R",
+      "R/contracts.R",
+      "R/io_spatial.R",
+      "R/config_paths.R",
+      "R/scene_descriptors.R",
+      "R/s11_p3_reader.R",
+      "R/preprocessing_utils.R",
+      "scripts/s11_descriptor_worker.R",
+      "scripts/preprocess/02_road.R",
+      "scripts/run_pipeline.R"
+    ],
+    "normalized_same_file_set": {
+      "Python": {
+        "before": 12044,
+        "after": 12270,
+        "files": 50
+      },
+      "R": {
+        "before": 3994,
+        "after": 4164,
+        "files": 17
+      }
+    },
+    "method": "Conservative local-import closure plus explicit R/CLI dependencies; same current file set used for normalized before/after LOC; excludes user-owned untracked code. Not a complete dynamic import proof.",
+    "tracked_after_code": 1131,
+    "tracked_after_deliverables": 1133,
+    "root_entrypoints_after": 9
+  },
+  "registry": {
+    "thesis": {
+      "manifest": [
+        {
+          "name": "thesis_adoption_source",
+          "format": "file"
+        },
+        {
+          "name": "thesis_evaluation_source",
+          "format": "file"
+        },
+        {
+          "name": "thesis_config_file",
+          "format": "file"
+        },
+        {
+          "name": "thesis_config",
+          "format": "rds"
+        },
+        {
+          "name": "thesis_python",
+          "format": "rds"
+        },
+        {
+          "name": "thesis_models",
+          "format": "rds"
+        },
+        {
+          "name": "thesis_artifact_config",
+          "format": "rds"
+        },
+        {
+          "name": "thesis_retrieval_config",
+          "format": "rds"
+        },
+        {
+          "name": "thesis_legacy_inputs",
+          "format": "file"
+        },
+        {
+          "name": "thesis_checkpoints",
+          "format": "file"
+        },
+        {
+          "name": "thesis_retrieval",
+          "format": "file"
+        },
+        {
+          "name": "thesis_run_manifest",
+          "format": "file"
+        }
+      ],
+      "edges": [
+        {
+          "from": "thesis_adoption_source",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_adoption_source",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_legacy_inputs"
+        },
+        {
+          "from": "thesis_artifact_config",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_checkpoints",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_checkpoints",
+          "to": "thesis_run_manifest"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_python"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_models"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_retrieval_config"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_artifact_config"
+        },
+        {
+          "from": "thesis_config",
+          "to": "thesis_run_manifest"
+        },
+        {
+          "from": "thesis_config_file",
+          "to": "thesis_config"
+        },
+        {
+          "from": "thesis_evaluation_source",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_legacy_inputs",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_models",
+          "to": "thesis_legacy_inputs"
+        },
+        {
+          "from": "thesis_models",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_python",
+          "to": "thesis_retrieval"
+        },
+        {
+          "from": "thesis_python",
+          "to": "thesis_checkpoints"
+        },
+        {
+          "from": "thesis_retrieval",
+          "to": "thesis_run_manifest"
+        },
+        {
+          "from": "thesis_retrieval_config",
+          "to": "thesis_retrieval"
+        }
+      ],
+      "target_count": 12,
+      "edge_count": 21,
+      "store": "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_test_store"
+    },
+    "e2e": {
+      "manifest": [
+        {
+          "name": "e2e_observation_sources",
+          "format": "file"
+        },
+        {
+          "name": "producer_python",
+          "format": "rds"
+        },
+        {
+          "name": "e2e_training_sources",
+          "format": "file"
+        },
+        {
+          "name": "e2e_augmentation_sources",
+          "format": "file"
+        },
+        {
+          "name": "e2e_inference_sources",
+          "format": "file"
+        },
+        {
+          "name": "e2e_evaluation_sources",
+          "format": "file"
+        },
+        {
+          "name": "e2e_descriptor_sources",
+          "format": "file"
+        },
+        {
+          "name": "producer_config_file",
+          "format": "file"
+        },
+        {
+          "name": "producer_config",
+          "format": "rds"
+        },
+        {
+          "name": "e2e_observation_config",
+          "format": "rds"
+        },
+        {
+          "name": "producer_output_root",
+          "format": "rds"
+        },
+        {
+          "name": "e2e_visualization_config",
+          "format": "rds"
+        },
+        {
+          "name": "e2e_training_config",
+          "format": "rds"
+        },
+        {
+          "name": "e2e_descriptor_config",
+          "format": "rds"
+        },
+        {
+          "name": "e2e_augmentation_config",
+          "format": "rds"
+        },
+        {
+          "name": "e2e_inference_config",
+          "format": "rds"
+        },
+        {
+          "name": "e2e_retrieval_config",
+          "format": "rds"
+        },
+        {
+          "name": "e2e_observation_inputs",
+          "format": "file"
+        },
+        {
+          "name": "e2e_prepared_inputs",
+          "format": "file"
+        },
+        {
+          "name": "e2e_descriptor_inputs",
+          "format": "file"
+        },
+        {
+          "name": "e2e_bank_inputs",
+          "format": "file"
+        },
+        {
+          "name": "e2e_observations",
+          "format": "file"
+        },
+        {
+          "name": "e2e_bank",
+          "format": "file"
+        },
+        {
+          "name": "e2e_descriptors",
+          "format": "file"
+        },
+        {
+          "name": "e2e_prepared",
+          "format": "file"
+        },
+        {
+          "name": "e2e_checkpoint",
+          "format": "file"
+        },
+        {
+          "name": "e2e_embeddings",
+          "format": "file"
+        },
+        {
+          "name": "e2e_retrieval",
+          "format": "file"
+        },
+        {
+          "name": "e2e_outputs",
+          "format": "file"
+        },
+        {
+          "name": "e2e_run_manifest",
+          "format": "file"
+        }
+      ],
+      "edges": [
+        {
+          "from": "e2e_augmentation_config",
+          "to": "e2e_bank"
+        },
+        {
+          "from": "e2e_augmentation_config",
+          "to": "e2e_bank_inputs"
+        },
+        {
+          "from": "e2e_augmentation_sources",
+          "to": "e2e_bank"
+        },
+        {
+          "from": "e2e_bank",
+          "to": "e2e_prepared"
+        },
+        {
+          "from": "e2e_bank",
+          "to": "e2e_run_manifest"
+        },
+        {
+          "from": "e2e_bank_inputs",
+          "to": "e2e_bank"
+        },
+        {
+          "from": "e2e_checkpoint",
+          "to": "e2e_run_manifest"
+        },
+        {
+          "from": "e2e_checkpoint",
+          "to": "e2e_embeddings"
+        },
+        {
+          "from": "e2e_descriptor_config",
+          "to": "e2e_descriptor_inputs"
+        },
+        {
+          "from": "e2e_descriptor_config",
+          "to": "e2e_descriptors"
+        },
+        {
+          "from": "e2e_descriptor_inputs",
+          "to": "e2e_descriptors"
+        },
+        {
+          "from": "e2e_descriptor_sources",
+          "to": "e2e_descriptors"
+        },
+        {
+          "from": "e2e_descriptors",
+          "to": "e2e_run_manifest"
+        },
+        {
+          "from": "e2e_embeddings",
+          "to": "e2e_run_manifest"
+        },
+        {
+          "from": "e2e_embeddings",
+          "to": "e2e_retrieval"
+        },
+        {
+          "from": "e2e_evaluation_sources",
+          "to": "e2e_retrieval"
+        },
+        {
+          "from": "e2e_evaluation_sources",
+          "to": "e2e_outputs"
+        },
+        {
+          "from": "e2e_inference_config",
+          "to": "e2e_embeddings"
+        },
+        {
+          "from": "e2e_inference_sources",
+          "to": "e2e_embeddings"
+        },
+        {
+          "from": "e2e_observation_config",
+          "to": "e2e_observations"
+        },
+        {
+          "from": "e2e_observation_config",
+          "to": "e2e_observation_inputs"
+        },
+        {
+          "from": "e2e_observation_config",
+          "to": "e2e_prepared_inputs"
+        },
+        {
+          "from": "e2e_observation_inputs",
+          "to": "e2e_observations"
+        },
+        {
+          "from": "e2e_observation_sources",
+          "to": "e2e_observations"
+        },
+        {
+          "from": "e2e_observation_sources",
+          "to": "e2e_prepared"
+        },
+        {
+          "from": "e2e_observations",
+          "to": "e2e_prepared"
+        },
+        {
+          "from": "e2e_observations",
+          "to": "e2e_bank"
+        },
+        {
+          "from": "e2e_observations",
+          "to": "e2e_run_manifest"
+        },
+        {
+          "from": "e2e_observations",
+          "to": "e2e_descriptors"
+        },
+        {
+          "from": "e2e_outputs",
+          "to": "e2e_run_manifest"
+        },
+        {
+          "from": "e2e_prepared",
+          "to": "e2e_checkpoint"
+        },
+        {
+          "from": "e2e_prepared",
+          "to": "e2e_run_manifest"
+        },
+        {
+          "from": "e2e_prepared_inputs",
+          "to": "e2e_prepared"
+        },
+        {
+          "from": "e2e_retrieval",
+          "to": "e2e_run_manifest"
+        },
+        {
+          "from": "e2e_retrieval",
+          "to": "e2e_outputs"
+        },
+        {
+          "from": "e2e_retrieval_config",
+          "to": "e2e_retrieval"
+        },
+        {
+          "from": "e2e_training_config",
+          "to": "e2e_checkpoint"
+        },
+        {
+          "from": "e2e_training_sources",
+          "to": "e2e_checkpoint"
+        },
+        {
+          "from": "e2e_visualization_config",
+          "to": "e2e_outputs"
+        },
+        {
+          "from": "producer_config",
+          "to": "e2e_visualization_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "producer_output_root"
+        },
+        {
+          "from": "producer_config",
+          "to": "e2e_training_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "e2e_observation_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "e2e_run_manifest"
+        },
+        {
+          "from": "producer_config",
+          "to": "e2e_inference_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "e2e_descriptor_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "e2e_augmentation_config"
+        },
+        {
+          "from": "producer_config",
+          "to": "e2e_retrieval_config"
+        },
+        {
+          "from": "producer_config_file",
+          "to": "producer_config"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "e2e_prepared"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "e2e_embeddings"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "e2e_retrieval"
+        },
+        {
+          "from": "producer_output_root",
+          "to": "e2e_outputs"
+        },
+        {
+          "from": "producer_python",
+          "to": "e2e_observations"
+        },
+        {
+          "from": "producer_python",
+          "to": "e2e_prepared"
+        },
+        {
+          "from": "producer_python",
+          "to": "e2e_checkpoint"
+        },
+        {
+          "from": "producer_python",
+          "to": "e2e_bank"
+        },
+        {
+          "from": "producer_python",
+          "to": "e2e_embeddings"
+        },
+        {
+          "from": "producer_python",
+          "to": "e2e_retrieval"
+        },
+        {
+          "from": "producer_python",
+          "to": "e2e_descriptors"
+        },
+        {
+          "from": "producer_python",
+          "to": "e2e_outputs"
+        }
+      ],
+      "target_count": 30,
+      "edge_count": 61,
+      "store": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final_store",
+      "artifacts": {
+        "e2e_observations": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/observations/dc594c919002f8d0d9c13850183e7e0bf4de17f59eb7ef8810387d015c499743/receipt.json",
+        "e2e_bank": [
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/bank/435499af3a7c5ba2a2d4c57a043f08e6937bfff167df0348e4a40cd4287a090b/receipt.json",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/candidates.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/removals.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/geometry.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/fallbacks.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/attributes.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/raster.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/landcover_mask_provenance.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/context.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/relation_delta.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/topology.parquet",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/augmentation/938162de0d85ac5aac6b3fe600513c19bbc2fdeccb9adfb693fecce90aa2f792/absorption.parquet"
+        ],
+        "e2e_prepared": [
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared_dataset/72a41aef288f376de0f0b604c9cec438edd0f6bfdfdb5382669da90ae7494043/receipt.json",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/a9bca0c266aec4b0e543fefab599fc10627116143fa5a6409ff61facab8a87c9.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/d4adc85ab5f3adc575756c1e006c2afd46730dd71c3c1ef41e8ae2ed996aaae8.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/f1ffe4de81671ed70f9b15a5b0a2b8c7658d228713385bca43d7a95eae40a05f.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/186a313dc57b2dcdc71098442050ccb78d3aa8460507ded1808987afdf2103d8.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/2dba8edbe69124a32a1b2171e44c16d3effa8067afd94b2d8c44c51e0dce7ac6.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/cba76eb8a0eeb39f51c9308f1aeb480f8bebc955c4e2c9f0aba8c723642dc137.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/4894adfadcc18eb385063df7bf6436947780e5f9cbe343a9316b9c240ad278de.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/0c61e56f7c4fb7d92b4d6aa4d0a2de5f5934e6c7d006195e6e1eba9c6e642614.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/7b5d86f79571fdc3f29cc1f1f12c4625f4d542026e7b151bc2e966881d66fab3.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/ab7f667bb807cce5fe492308f324550e703a3b98add0f014ed5435a0b0720bff.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/26425c4e218d871976261792b2824dadfa227426c68fb594d3dfb0cdd5b3064f.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/65af593df11ef727b0f80684870ac5410d7f28f27fdcf50686d158a105d4e7ae.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/d81d57c4a9e25e425516ad081478bb1be3c1b37ecfa1b63de38659cc1a802c6d.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/61c03a10c5f61fd3c2f044df8842039763e816f3d5384e1431ebca464f068257.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/09dc107f9a2852dc0e2ff4771fce198c6a4a99d0f1adf982a04a6691a73761da.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/b5d509ea2f1f152b35c4c2eb428c1a1f1b8daab40922548d5da9b6269a113198.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/27aa9d49420c7ed64a42e6f11ef60711e615e3e7f43469cbdffb2cef137d8ec0.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/6c03cd2447b438746d1a765a4890f6387aca81ab6056e467501eff55f6126196.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/89c5a107776c134c4de3212195c930f62b6b4379df056e50f0ccc5820ed03a24.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/d0afe5d5702cd7bf23e9837396b00bbf08285412de53e8e83694960a10a7d917.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/06d4a6978533a26c2a2dcb879fee8976d85d9b23d7e07de7143c0b6c3136c762.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/bd00946c79fdd6e2c4034c5794358c6c7d99ae966a7eaad31599b649a0760b43.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/1a9eda915eeb71a3b9f3fc4edf5264e3ce2fff8f04bc6221cc58d4135502a399.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/cfa08e436f1fcdcd854a328e11cd2e1a4c1948b54b34a59fd649456fc1bc2d4b.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/510087cc5cd21469850e9a3131b8aa19cdbd56ee81c316616941dc3fec181c4f.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/8ea2e9764482d0a314304c96559c2ea4e685dbb47e52e96092a6d4a7e6699618.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/0b750557ea4e6c1fb28bc014d2f00d76ebce4abf4a7c7608188a9d000fa00f33.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/cee7a02df4f8da3069934b84cd10ca1ed9ae2de141e02411b772712a0502bc8e.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/086863b14f861e828bf1efcabeddaac1bdc0ee6daef5c555f98f7051fed5b285.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/84259a8e935a97f3a26aeea5897ae2522da9cce9eb445267f8d1f1f4eca818d4.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/e4b00534ec0c584f360b094a6aaeb1bd763a0113f444df21c350ce5e8ecdec01.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/2c20e24c35bdb9b22b9c08c5e69207e47bf86b249e8f355f0c26b9b7d89fe90a.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/c780536645d2efd9f8b3201142446584f1744addf6ed86f2e29989f53ad10a05.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/f7be118afe187326cb9006b40f98d6e3e9ba1e55f828377898aeeab6fac4ece5.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/7d732aef2ec4acad41ba28a4c0aceeda8b4b121321aeb893dcec63719dec0552.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/9753d8ddb67f390ac1f44a6dc1fddc99691439109f4ad5acc67659b32c87e8d1.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/7a1c41b43d81ec14af2472c94a26cad3ea71938efb998a93faa06a657b2f1cad.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/67d76464195ac78b7bf8b8850a4ce4ab91a9c42a8269b4c95ef9c14f09fb9331.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/ab142a91b7e48f8f29ec734aff7aa0d4efae3876de8dbc91b86c8057a9ce0722.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/b2ae6f47c59d9df5dad3b789f677067b84726524a19d6f3d1330eb9f7020c7bb.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/48f00beb1c150c7f5b17ef9c155e1a30a5b9095f6d23ea9fbe33342f140712f3.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/a380e138beff01d4f1d7f85835736ad0ff70fe65076f7637f6859b692ec1ac5b.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/e21f8208e17db80b58cfbf3c12dd4d920a6af6d9cf8b5d61f555b587116fa3ec.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/ea1b6b572292d67da65826a74e092c57253144d2435df652ea7352b6af70f6fa.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/8e07778d637b4aa50e47fc967509e0daf15d412c5377fd41d36f881b3a6d936e.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/3ac041eed7de085917acff11509dbf2a9f37526e536b3fdf9dcead0e03f15c9e.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/9e890d9ef400f17866f17fa6c02374d334477a6f2f825ddff65750a4f4c23f0d.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/7c8867ef893e801a6b6ebb277fc40b3537bc8ee6d5a13cfc020dc86cf8b16a44.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/79914563f5eb3e2b2afbacd72051b0fee496b8d70a42bcec87d6bd5d496941d7.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/092ca10aaf57fe8c9895a80aa7eab703715b8c5a796e7d5155c6ac614357a5b2.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/c43c2fa11541cccd4faa0a26921339c43cc99f603ea8303f1cae7f3074183ab5.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/b72f12ceab392ff631537fe2fd3911164665bf1ab888055c91b3426a7d74b2b8.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/0d99643f4f5f7b4f47e59a1a23ceb9ad8f88eef0e5e99a9697d852bf57cac151.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/5fc50a4bd45f0bbb6a92f16246a7f751f8f147ead5e47cd7201fb5217721ecd6.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/354087f8cf128275787d986366c1a4c588328e55f6dde675232896c924f6d8a2.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/7dab2878ac90309d45d6ed60cb015ae068ae0d9d3da8db0f1cba05318ad90855.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/117530a5382ccd69c2ef1d988d582c46b7e2ffe8bfe53617a5954db5e8eea27b.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/66dc2ee0cfea79cbbc3e65fd17a64de5fd5fb134a4699ac17ef213e9eeb1ea09.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/3699707130437d268d21dfb596d8f617bcdb08f7baa19cf04c64530c9daf9f67.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/83a68b7647fd107fd3885b3c910ee143439b94793e1120e4ae317fe813aba872.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/ee6f200ec8515aeb79d4a145db5451858d33f349655333f26a0421aed7a3b62a.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/8dfba39c94516861f0533e88ca12a088146f75ab4eac893729b851fca131ec09.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/39cbcb6824d4b72b2c2f37500bf4f23823f0e2388ca40c6c11e24cbb1bc0b509.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/710faea7c3e8ef6114054cb9f182b3cd07f31ef18ac05347868250d961388272.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/cbb4c41a99c4f19381af3415ec567179b14a26ae5dd51679bd8e764a33b9ccf9.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/de0feaa39eeefe649751b8aaae581ff77470e63b334e433a815fb1f95fa416a9.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/6d967d7dfeb65557617433250036dafa3735868b23b3007cace17586df38a0e1.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/7f7e43ca4c2e9b49e97dc35ec30c72996061fd3aa3765130b93b0c8b296a96cd.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/5ba7a9e25e218a90bcab005cf7c5ac7af526e681c1d921363377b70a015146a9.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/bd9866fb07ca2607da567951b91db8846aaefceb12ec366fdb8dfa6650b432a5.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/f4d6e2e5230c666f285ab43e4f749f861cca87a553eaf7962c708ce732f4cb96.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/02e2d693f161bc4c517feee42c62687ba4d31bb8228b4fc8054f113b52a6f7b4.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/bc059edb051b8e9f6bd3a532e0ba29abb0be9280dd3275c29993e01c2cc00a15.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/05404e9a103b52081b4aae00e2545d0d2a385a6ee256fcc83b0f704fbf361895.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/05b304d8fb3d4ed22f3d1e217c4ff4d7f12c516906bafbd5f1ed9defeb07569d.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/3edbefc8a4b68a9a54b92e83d8016006ff46a81971cf5b1048aba41a76cb5d62.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/2a5f3928701c636631dd42bc9781caabcaef5a4ab30e21ab837c89892721df76.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/cbe8193dd9633a37849fa90dd3f55758b7403fddf7087e626e0ce17aad79dcf6.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/a18f0e1d155b03b53018b415a92b8dff4f5f6655a0f4bdfd1b0dfc6d575d8882.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/c31a8a957768769d99ed199ecf66207af516a7cee672c5cbdac6095717362c5e.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/001743edc91e943ececec952a4fe00d4869a5a2831193f28b82ddbd9cfc9bf67.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/89a1f35db697e4d0dd58a8177fcb508a6b6d9823dc573d63fd261faebb369abe.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/215af0b2a6e79b6a7110ad651c52b89fa1bcf3e11e8ed69b24cd3542854bc3d4.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/00589f4d5f1522ff0bfee7e555eacf8cbd4cbefc0f45f0f5489c0b95e161a8e0.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/bd7baf78246a9ea32887d221c15a29d0a457f5b777764ed4dabde966a35f1519.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/3735d22f51cc29c71de3eefc9ab9e41f6a177e8500c4fe8e4f4ed1bf0efe2f77.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/a6dc96ce8a880f8124f7a98d0bf8f0ae676ccb62f8e48e7fb89994977d0eaafb.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/03e1682d50b5856a5ee243fe4f12e68e18ab541d181a7842d7538e5b9e6f9405.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/76a7d4d3dc17f181250601e2566f00b0015cb88a9980bd77c9f30851e2c63875.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/66aeb9d9aaa2c62d9fb2f292d6939b94a45f82c426983905ee87eebfd0943025.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/ebd24f7da48cd75b1212e3463c1e1b049d48fb6457c370aeb00dac2a193157a6.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/5fc8f9736769837f7db7adc66ef4efcab9d55182b2cf24543422793ad4c6f969.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/0fafa0b4b08d58b7db524a25ca4c7fc861dee8b6aef1fc85e37c5db708d5a6d3.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/95514c17562c28b6f528774ef680843400dc81f5426474d796d58dbe5fa17d2b.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/8bc4856d8f7a7ebbe16c2a8810d67cf4d297389c5c2f11900ae5a65dec22bd79.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/1afcd76a45b0f2ac2483d3e96f4e3b547da19988827fde7589b3dd686a5c10af.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/85903b9cf67a119c22d507c40f995931db81ed489e54bf08aab0794208a1e065.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/d6ec353e12d36c3ed9ff847be3e6aff0439caccccd90e689fb503e5c5a225fce.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/a03fca9c7200e062e3b9e4313fa0b68cc6bf2225d6678f934eb9691efb17ed93.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/012680179cca44e8c5aa155fa554d316a4770992de45b7d5d210c23086d1ec17.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/4ed346c05d8677865dcc4b4db2ed3165935e9e2ace191e1c25000bb81af1ccf7.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/f5e76a1233ea3fac7b68aa755d91d85b719d44b53ea8d45be703072e0cd28f4b.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/6325b32ac15a6e90f0d54edb8ffc7b75509983e456474477ad0cc0c8ef7cc599.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/664cdc3047f7d931158c7329b3f1eca8ccac9d921778a6628d2d5db5a58f0bc9.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/29c2f9dffac246170a7de15a8df6949a44d4b3a46511504ac499e424acf69c1a.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/2db8e7b5853881cf29d0ef2619d75494d153bb7e444690642a823f0f2a96b4e5.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/39630cdae147ee2e5ab2babd9cae7cb699fbb958925cd3f95adcfe751780b53d.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/3d3a1a03db6bfcb44507cd7cd45a1ee009df10f91fba064135b722a8950d68b6.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/cd6a97f681a79777592aa72ab6cdef6d5e99585bda5111917fda829901c23643.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/8f31f44952039469243618ef21f6bd920bd079deaa0a16119f82985a3dd99b23.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/d1d95e28c8be82154ac490952d88da68d191bee3963c456be6b9fdb95f715b21.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/f3e7412d383a68ed6eb73c839317c631cf23b0c05f1dcb95036848e99b1bde5b.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/3a67deee471d0f7099f6380f47e30262c6f2d5fcf0ac3c581f75c2cc90afb792.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/8a6bd2451be934230873a00285258a4a9847a7c9ed908bd6b3700217fd4ce537.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/94a65896c39b5c8d664e16562518631534d964b58bb6e3b270d0daac556ebf02.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/e9688857364000422cb6e19bbeed653e8a945944948b685c7479d00b57b9ea59.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/75f3b5ddedd1866c36b77c4e9a679285eaa7e46f4c42f4ae0f50a71e95daa012.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/a146e9ed106fc2abd031c22d1c44077fec76af99838f2dda3bb7111734aa13e0.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/1af90a05ff6c525cee2a1e317c8d3644d14e45378a09a374092810ccab1b5c5a.pt",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared/d9c4f53fbf8b5d525b1a9b5bba126de82882d4262372551da01b3255c597d522/55be0e6ce2cc6eb6aed0c8d76f5f922953360e483d003a58f0be8e20e780e511.pt"
+        ],
+        "e2e_checkpoint": [
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/training/1bd71a720fb5d43f92ec031834136e93b1cf994c100e6ba755e04795d987671d/selected.json",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/training/1bd71a720fb5d43f92ec031834136e93b1cf994c100e6ba755e04795d987671d/best.pt"
+        ],
+        "e2e_embeddings": [
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/fresh_embeddings/9f1cd01b4be2f48fd4138b70031f488788a7e0f61609b04cee74dd05d7ba566e/receipt.json",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/fresh_inference/3f81edfaf7cb409b2e6cc4f0f6161ee381256d1bc66d3be48a973e5868a4cfa9/embeddings.npy",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/fresh_inference/3f81edfaf7cb409b2e6cc4f0f6161ee381256d1bc66d3be48a973e5868a4cfa9/scene_ids.csv"
+        ],
+        "e2e_descriptors": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/descriptors/f5b0e1dced6d420277c09e109f309423d53e2d6eda5cda31caa42afb5d2fd44f/receipt.json",
+        "e2e_retrieval": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/retrieval/288690b77fc4945dcb77c6c8c50fc1a9f87c12eac82b0e7b7c03dc1e7699533e/receipt.json",
+        "e2e_outputs": [
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/outputs/1ae395f73a680b141e50b719dc246a5136442c72f6f35c06ad1ba77d4da2d678/receipt.json",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/outputs/0d36327f6c12b12085ad1811f18a94855bfa4cd1ae7779634564b9a0c6852e92/retrieval.csv",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/outputs/0d36327f6c12b12085ad1811f18a94855bfa4cd1ae7779634564b9a0c6852e92/retrieval.png",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/outputs/0d36327f6c12b12085ad1811f18a94855bfa4cd1ae7779634564b9a0c6852e92/index.html"
+        ],
+        "e2e_run_manifest": [
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/experiments/bounded_original_observations/7c36be2d8aea5abdff49e40a24412dbf2d424a36833e90ea08d610845c557ee6/run_manifest.json",
+          "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/experiments/bounded_original_observations/7c36be2d8aea5abdff49e40a24412dbf2d424a36833e90ea08d610845c557ee6/resolved_config.yaml"
+        ]
+      },
+      "execution": [
+        {
+          "name": "e2e_observation_sources",
+          "seconds": 0.08,
+          "bytes": 222608,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "producer_python",
+          "seconds": 0.007,
+          "bytes": 95,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_inference_sources",
+          "seconds": 0.122,
+          "bytes": 555044,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "producer_config_file",
+          "seconds": 0,
+          "bytes": 1245,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_descriptor_config",
+          "seconds": 0.001,
+          "bytes": 369,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_descriptor_inputs",
+          "seconds": 0.169,
+          "bytes": 139312860,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_evaluation_sources",
+          "seconds": 0,
+          "bytes": 5405,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_training_sources",
+          "seconds": 0.125,
+          "bytes": 555468,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_descriptor_sources",
+          "seconds": 0.029,
+          "bytes": 60106,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_augmentation_sources",
+          "seconds": 0,
+          "bytes": 74892,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_retrieval_config",
+          "seconds": 0,
+          "bytes": 118,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_visualization_config",
+          "seconds": 0,
+          "bytes": 89,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_observation_config",
+          "seconds": 0.001,
+          "bytes": 346,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_prepared_inputs",
+          "seconds": 1.597,
+          "bytes": 222848053,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_inference_config",
+          "seconds": 0,
+          "bytes": 109,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "producer_output_root",
+          "seconds": 0,
+          "bytes": 104,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_augmentation_config",
+          "seconds": 0.001,
+          "bytes": 312,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_bank_inputs",
+          "seconds": 0,
+          "bytes": 68455003,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_training_config",
+          "seconds": 0,
+          "bytes": 402,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_observation_inputs",
+          "seconds": 1.625,
+          "bytes": 467365051,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_observations",
+          "seconds": 10.24,
+          "bytes": 63813,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_bank",
+          "seconds": 106.243,
+          "bytes": 6190942,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_prepared",
+          "seconds": 17.425,
+          "bytes": 173191067,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_descriptors",
+          "seconds": 3.75,
+          "bytes": 259152,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_checkpoint",
+          "seconds": 10.751,
+          "bytes": 7330899,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_embeddings",
+          "seconds": 6.944,
+          "bytes": 11570,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_retrieval",
+          "seconds": 0.246,
+          "bytes": 6730,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_outputs",
+          "seconds": 0.32,
+          "bytes": 49210,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "producer_config",
+          "seconds": 0.009,
+          "bytes": 942,
+          "error": null,
+          "warnings": null
+        },
+        {
+          "name": "e2e_run_manifest",
+          "seconds": 0.882,
+          "bytes": 40993,
+          "error": null,
+          "warnings": null
+        }
+      ]
+    },
+    "geographic": {
+      "manifest": [
+        {
+          "name": "producer_config_file",
+          "format": "file"
+        },
+        {
+          "name": "geographic_sources",
+          "format": "file"
+        },
+        {
+          "name": "producer_config",
+          "format": "rds"
+        },
+        {
+          "name": "geographic_inputs",
+          "format": "file"
+        },
+        {
+          "name": "geographic_observations",
+          "format": "file"
+        }
+      ],
+      "edges": [
+        {
+          "from": "geographic_inputs",
+          "to": "geographic_observations"
+        },
+        {
+          "from": "geographic_sources",
+          "to": "geographic_observations"
+        },
+        {
+          "from": "producer_config",
+          "to": "geographic_observations"
+        },
+        {
+          "from": "producer_config",
+          "to": "geographic_inputs"
+        },
+        {
+          "from": "producer_config_file",
+          "to": "producer_config"
+        }
+      ],
+      "target_count": 5,
+      "edge_count": 5,
+      "store": "/mnt/hdd002/dhnyu/fusedata/targets/fuse-canonical-geographic",
+      "artifacts": [
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/geographic/geographic/c3c49160169010cd833322e25fc4d881b4154f27d2e22e057b5230c962b109a3/receipt.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/geographic/geographic/c3c49160169010cd833322e25fc4d881b4154f27d2e22e057b5230c962b109a3/observations.rds"
+      ]
+    },
+    "inspector": {
+      "manifest": [
+        {
+          "name": "inspector_sources",
+          "format": "file"
+        },
+        {
+          "name": "inspector_config_file",
+          "format": "file"
+        },
+        {
+          "name": "inspector_config",
+          "format": "rds"
+        },
+        {
+          "name": "inspector_inputs",
+          "format": "file"
+        },
+        {
+          "name": "inspector_native_bundle",
+          "format": "file"
+        }
+      ],
+      "edges": [
+        {
+          "from": "inspector_config",
+          "to": "inspector_inputs"
+        },
+        {
+          "from": "inspector_config",
+          "to": "inspector_native_bundle"
+        },
+        {
+          "from": "inspector_config_file",
+          "to": "inspector_config"
+        },
+        {
+          "from": "inspector_inputs",
+          "to": "inspector_native_bundle"
+        },
+        {
+          "from": "inspector_sources",
+          "to": "inspector_native_bundle"
+        }
+      ],
+      "target_count": 5,
+      "edge_count": 5,
+      "store": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/native_inspector_store",
+      "artifacts": [
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/build_receipt.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/input_identity.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/index.html",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/compare.js",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/compare.css",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/shared_renderers.js",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_012.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_066.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_009.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_000.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_015.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_066.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_040.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_025.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_003.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_045.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_019.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_016.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_041.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_062.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_045.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_052.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_036.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_023.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_001.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_081.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_025.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_022.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_028.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_084.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_005.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_053.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_030.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_029.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_086.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_026.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_012.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_078.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_060.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_011.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_052.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_076.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_073.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_061.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_079.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_006.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_046.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_087.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_034.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_012.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_021.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_074.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_021.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_065.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_027.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_074.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_064.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_045.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_027.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_044.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_068.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_086.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_028.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_075.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_007.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_072.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_072.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_064.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_050.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_021.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_016.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_043.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_061.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_015.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_022.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_041.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_038.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_082.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_056.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_062.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_024.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_068.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_004.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_006.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_075.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_059.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_003.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_032.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_076.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_053.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_058.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_037.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_082.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_080.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_040.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_033.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_063.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_044.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_022.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_042.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_047.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_060.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_010.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_057.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_070.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_037.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_055.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_030.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_008.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_004.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_033.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_087.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_089.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_015.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_051.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_081.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_054.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_077.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_048.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_038.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_011.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_037.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_078.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_054.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_071.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_088.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_023.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_034.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_001.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_089.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_058.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_018.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_027.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_030.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_083.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_056.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_014.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_079.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_029.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_023.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_061.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_036.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_080.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_042.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_008.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_018.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_053.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_065.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_004.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_048.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_000.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_070.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_020.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_058.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_049.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_067.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_072.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_077.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_062.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_069.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_059.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_007.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_010.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_039.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_041.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_071.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_046.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_031.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_052.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_049.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_057.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_032.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/navigation.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_008.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_005.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_056.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_026.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_051.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_049.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_075.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_055.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_048.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_040.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_000.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_082.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_017.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_019.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_081.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_068.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_055.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_060.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_071.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_031.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_059.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_067.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_063.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_006.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_020.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_017.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_083.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_001.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_036.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_009.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_007.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_018.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_028.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_013.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_020.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_024.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_088.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_079.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_051.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_073.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_026.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_014.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_054.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_085.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_088.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_032.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_011.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_064.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_043.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_009.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_078.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_063.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_039.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_016.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_077.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_033.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_005.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_089.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_065.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_084.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_002.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_047.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_087.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_057.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_085.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_039.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_038.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_035.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_017.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_002.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_031.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_069.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_067.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_080.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_083.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_066.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_044.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_050.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_025.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_073.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_010.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_050.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_035.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_043.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_086.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_070.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_046.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_014.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_002.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_074.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_013.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_003.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_069.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_035.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_034.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_076.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_029.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/standard_085.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_019.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_024.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_084.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/nonlocal_013.bin",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_042.json",
+        "/mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1/native_inspector/827c1f71f19e10dab71074782c96670148fb828924c3c45567f9ac4f5d307f05/bundle/comparison_data/descriptors_047.json"
+      ]
+    }
+  },
+  "unit_tests": {
+    "python": 80,
+    "R_test_cases": 13,
+    "status": "PASS"
+  },
+  "new_bank_consumption": {
+    "status": "PASS",
+    "same_training_code": true,
+    "same_training_configuration": true,
+    "runs": [
+      {
+        "bank": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/bank/876ff4a89864dbb4bce7b38dbe73a011ddb41001f2eee9963407d366793493df/receipt.json",
+        "prepared": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/prepared_dataset/e73cd8ec209620e0a9e9740e4e0509203b9c62118c9286660e416a88680409f0/receipt.json",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/training/a42176cd9fadaa0aa9b554e0c6eb3dfea864a1725cc61a82fa4c25dcebb6ceb3/selected.json",
+        "bank_sha256": "61352d8bb517017d09018547eae4d06c25bb9947557ba2c2e8fdf477a845e918",
+        "consumed_training_scene_count": 32,
+        "consumed_training_views": 64,
+        "traced_payload_reads": 64,
+        "selected_sha256": "334a07d6bda463499d8cfeac613aa57c36a4e9c64aff33f75aed8daa3d7be4bb"
+      },
+      {
+        "bank": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/bank/bf22f24d4891e0889e6943c77a0028ba3720b4b1f800aca67b6e9f5881e6e13d/receipt.json",
+        "prepared": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/prepared_dataset/6f3f338be6430bda15feec582cf28090d745f808f3e6bb429688d3de53caeb7e/receipt.json",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/training/565f1e704a04f521297912b4146557492f1c8c60a829c0a4efbc33127b5f8e4e/selected.json",
+        "bank_sha256": "79b61423d905a14a14ec6ca0fb976e2ce690a4823d863645e99a13c5fc1dffdb",
+        "consumed_training_scene_count": 32,
+        "consumed_training_views": 64,
+        "traced_payload_reads": 64,
+        "selected_sha256": "f82c5e0d9219a05089f92ef838020f5155f1a1950b9f6057a08e0ee50d4f5e91"
+      }
+    ],
+    "training_tensor_pairs": 64,
+    "pairs_with_changed_tensor_values": 64,
+    "absolute_entity_count_difference_sum": 3340,
+    "checkpoint_parameter_max_abs_difference": 2.86102294921875e-06
+  },
+  "incremental": {
+    "no_change": {
+      "name": "no_change",
+      "static_outdated": [],
+      "executed": [],
+      "reused": [
+        "e2e_observation_sources",
+        "producer_python",
+        "e2e_inference_sources",
+        "producer_config_file",
+        "e2e_evaluation_sources",
+        "e2e_training_sources",
+        "e2e_descriptor_sources",
+        "e2e_augmentation_sources",
+        "producer_config",
+        "e2e_observation_config",
+        "producer_output_root",
+        "e2e_descriptor_config",
+        "e2e_inference_config",
+        "e2e_retrieval_config",
+        "e2e_visualization_config",
+        "e2e_augmentation_config",
+        "e2e_training_config",
+        "e2e_observation_inputs",
+        "e2e_prepared_inputs",
+        "e2e_descriptor_inputs",
+        "e2e_bank_inputs",
+        "e2e_observations",
+        "e2e_bank",
+        "e2e_descriptors",
+        "e2e_prepared",
+        "e2e_checkpoint",
+        "e2e_embeddings",
+        "e2e_retrieval",
+        "e2e_outputs"
+      ],
+      "wall_seconds": 1.8958,
+      "expected": [],
+      "unexpected": [],
+      "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/training/a42176cd9fadaa0aa9b554e0c6eb3dfea864a1725cc61a82fa4c25dcebb6ceb3/selected.json",
+      "prepared": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/prepared_dataset/e73cd8ec209620e0a9e9740e4e0509203b9c62118c9286660e416a88680409f0/receipt.json",
+      "bank": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/bank/876ff4a89864dbb4bce7b38dbe73a011ddb41001f2eee9963407d366793493df/receipt.json",
+      "status": "PASS"
+    },
+    "augmentation_change": {
+      "name": "augmentation_change",
+      "static_outdated": [
+        "producer_output_root",
+        "producer_config_file",
+        "e2e_descriptors",
+        "e2e_bank",
+        "e2e_descriptor_inputs",
+        "e2e_descriptor_config",
+        "e2e_observation_inputs",
+        "e2e_outputs",
+        "e2e_prepared_inputs",
+        "e2e_embeddings",
+        "e2e_training_config",
+        "e2e_visualization_config",
+        "e2e_observations",
+        "e2e_augmentation_config",
+        "producer_config",
+        "e2e_inference_config",
+        "e2e_retrieval",
+        "e2e_bank_inputs",
+        "e2e_observation_config",
+        "e2e_retrieval_config",
+        "e2e_checkpoint",
+        "e2e_prepared"
+      ],
+      "executed": [
+        "producer_config_file",
+        "producer_config",
+        "e2e_descriptor_config",
+        "e2e_retrieval_config",
+        "e2e_visualization_config",
+        "e2e_observation_config",
+        "e2e_inference_config",
+        "producer_output_root",
+        "e2e_augmentation_config",
+        "e2e_bank",
+        "e2e_prepared",
+        "e2e_training_config",
+        "e2e_checkpoint",
+        "e2e_embeddings",
+        "e2e_retrieval",
+        "e2e_outputs"
+      ],
+      "reused": [
+        "e2e_observation_sources",
+        "producer_python",
+        "e2e_inference_sources",
+        "e2e_evaluation_sources",
+        "e2e_training_sources",
+        "e2e_descriptor_sources",
+        "e2e_augmentation_sources",
+        "e2e_observation_inputs",
+        "e2e_prepared_inputs",
+        "e2e_descriptor_inputs",
+        "e2e_bank_inputs",
+        "e2e_observations",
+        "e2e_descriptors"
+      ],
+      "wall_seconds": 152.0581,
+      "expected": [
+        "e2e_bank",
+        "e2e_prepared",
+        "e2e_checkpoint"
+      ],
+      "unexpected": [
+        "e2e_descriptor_config",
+        "e2e_retrieval_config",
+        "e2e_visualization_config",
+        "e2e_observation_config",
+        "e2e_inference_config",
+        "producer_output_root",
+        "e2e_training_config"
+      ],
+      "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/training/565f1e704a04f521297912b4146557492f1c8c60a829c0a4efbc33127b5f8e4e/selected.json",
+      "prepared": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/prepared_dataset/6f3f338be6430bda15feec582cf28090d745f808f3e6bb429688d3de53caeb7e/receipt.json",
+      "bank": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/bank/bf22f24d4891e0889e6943c77a0028ba3720b4b1f800aca67b6e9f5881e6e13d/receipt.json",
+      "status": "PASS",
+      "initial_harness_status": "FAIL",
+      "selector_recomputations": [
+        "e2e_descriptor_config",
+        "e2e_retrieval_config",
+        "e2e_visualization_config",
+        "e2e_observation_config",
+        "e2e_inference_config",
+        "producer_output_root",
+        "e2e_training_config"
+      ],
+      "contract_note": "Config selectors re-execute to hash scoped values; original observations and geographic descriptors did not execute. Invalidation contract applies to payload calculation.",
+      "unexpected_payloads": []
+    },
+    "weak_no_change": {
+      "name": "weak_no_change",
+      "static_outdated": [],
+      "executed": [],
+      "reused": [
+        "e2e_observation_sources",
+        "producer_python",
+        "e2e_inference_sources",
+        "producer_config_file",
+        "e2e_evaluation_sources",
+        "e2e_training_sources",
+        "e2e_descriptor_sources",
+        "e2e_augmentation_sources",
+        "producer_config",
+        "e2e_observation_config",
+        "producer_output_root",
+        "e2e_descriptor_config",
+        "e2e_inference_config",
+        "e2e_retrieval_config",
+        "e2e_visualization_config",
+        "e2e_augmentation_config",
+        "e2e_training_config",
+        "e2e_observation_inputs",
+        "e2e_prepared_inputs",
+        "e2e_descriptor_inputs",
+        "e2e_bank_inputs",
+        "e2e_observations",
+        "e2e_bank",
+        "e2e_descriptors",
+        "e2e_prepared",
+        "e2e_checkpoint",
+        "e2e_embeddings",
+        "e2e_retrieval",
+        "e2e_outputs"
+      ],
+      "wall_seconds": 1.8783,
+      "expected": [],
+      "unexpected": [],
+      "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/training/565f1e704a04f521297912b4146557492f1c8c60a829c0a4efbc33127b5f8e4e/selected.json",
+      "prepared": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/prepared_dataset/6f3f338be6430bda15feec582cf28090d745f808f3e6bb429688d3de53caeb7e/receipt.json",
+      "bank": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/bank/bf22f24d4891e0889e6943c77a0028ba3720b4b1f800aca67b6e9f5881e6e13d/receipt.json",
+      "status": "PASS"
+    },
+    "palette_only": {
+      "name": "palette_only",
+      "static_outdated": [
+        "producer_output_root",
+        "producer_config_file",
+        "e2e_descriptors",
+        "e2e_bank",
+        "e2e_descriptor_inputs",
+        "e2e_descriptor_config",
+        "e2e_observation_inputs",
+        "e2e_outputs",
+        "e2e_prepared_inputs",
+        "e2e_embeddings",
+        "e2e_training_config",
+        "e2e_visualization_config",
+        "e2e_observations",
+        "e2e_augmentation_config",
+        "producer_config",
+        "e2e_inference_config",
+        "e2e_retrieval",
+        "e2e_bank_inputs",
+        "e2e_observation_config",
+        "e2e_retrieval_config",
+        "e2e_checkpoint",
+        "e2e_prepared"
+      ],
+      "executed": [
+        "producer_config_file",
+        "producer_config",
+        "e2e_descriptor_config",
+        "e2e_retrieval_config",
+        "e2e_visualization_config",
+        "e2e_observation_config",
+        "e2e_inference_config",
+        "producer_output_root",
+        "e2e_augmentation_config",
+        "e2e_training_config",
+        "e2e_outputs"
+      ],
+      "reused": [
+        "e2e_observation_sources",
+        "producer_python",
+        "e2e_inference_sources",
+        "e2e_evaluation_sources",
+        "e2e_training_sources",
+        "e2e_descriptor_sources",
+        "e2e_augmentation_sources",
+        "e2e_observation_inputs",
+        "e2e_prepared_inputs",
+        "e2e_descriptor_inputs",
+        "e2e_bank_inputs",
+        "e2e_observations",
+        "e2e_bank",
+        "e2e_descriptors",
+        "e2e_prepared",
+        "e2e_checkpoint",
+        "e2e_embeddings",
+        "e2e_retrieval"
+      ],
+      "wall_seconds": 4.3155,
+      "expected": "e2e_outputs",
+      "unexpected": [],
+      "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/training/565f1e704a04f521297912b4146557492f1c8c60a829c0a4efbc33127b5f8e4e/selected.json",
+      "prepared": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/prepared_dataset/6f3f338be6430bda15feec582cf28090d745f808f3e6bb429688d3de53caeb7e/receipt.json",
+      "bank": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/bank/bf22f24d4891e0889e6943c77a0028ba3720b4b1f800aca67b6e9f5881e6e13d/receipt.json",
+      "status": "PASS"
+    },
+    "temperature_only": {
+      "name": "temperature_only",
+      "static_outdated": [
+        "producer_output_root",
+        "producer_config_file",
+        "e2e_descriptors",
+        "e2e_bank",
+        "e2e_descriptor_inputs",
+        "e2e_descriptor_config",
+        "e2e_observation_inputs",
+        "e2e_outputs",
+        "e2e_prepared_inputs",
+        "e2e_embeddings",
+        "e2e_training_config",
+        "e2e_visualization_config",
+        "e2e_observations",
+        "e2e_augmentation_config",
+        "producer_config",
+        "e2e_inference_config",
+        "e2e_retrieval",
+        "e2e_bank_inputs",
+        "e2e_observation_config",
+        "e2e_retrieval_config",
+        "e2e_checkpoint",
+        "e2e_prepared"
+      ],
+      "executed": [
+        "producer_config_file",
+        "producer_config",
+        "e2e_descriptor_config",
+        "e2e_retrieval_config",
+        "e2e_visualization_config",
+        "e2e_observation_config",
+        "e2e_inference_config",
+        "producer_output_root",
+        "e2e_augmentation_config",
+        "e2e_training_config",
+        "e2e_checkpoint",
+        "e2e_embeddings",
+        "e2e_retrieval",
+        "e2e_outputs"
+      ],
+      "reused": [
+        "e2e_observation_sources",
+        "producer_python",
+        "e2e_inference_sources",
+        "e2e_evaluation_sources",
+        "e2e_training_sources",
+        "e2e_descriptor_sources",
+        "e2e_augmentation_sources",
+        "e2e_observation_inputs",
+        "e2e_prepared_inputs",
+        "e2e_descriptor_inputs",
+        "e2e_bank_inputs",
+        "e2e_observations",
+        "e2e_bank",
+        "e2e_descriptors",
+        "e2e_prepared"
+      ],
+      "wall_seconds": 25.3051,
+      "expected": "e2e_checkpoint",
+      "unexpected": [],
+      "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/training/08b496ef157a7dce2fa7d68a3e965aabdb99b7b713f0400f222363e2ed49e4e2/selected.json",
+      "prepared": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/prepared_dataset/6f3f338be6430bda15feec582cf28090d745f808f3e6bb429688d3de53caeb7e/receipt.json",
+      "bank": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/bank/bf22f24d4891e0889e6943c77a0028ba3720b4b1f800aca67b6e9f5881e6e13d/receipt.json",
+      "status": "PASS"
+    },
+    "missing_prepared": {
+      "name": "missing_prepared",
+      "static_outdated": [
+        "e2e_outputs",
+        "e2e_embeddings",
+        "e2e_retrieval",
+        "e2e_checkpoint",
+        "e2e_prepared"
+      ],
+      "executed": "e2e_prepared",
+      "reused": [
+        "e2e_observation_sources",
+        "producer_python",
+        "e2e_inference_sources",
+        "producer_config_file",
+        "e2e_evaluation_sources",
+        "e2e_training_sources",
+        "e2e_descriptor_sources",
+        "e2e_augmentation_sources",
+        "producer_config",
+        "e2e_observation_config",
+        "producer_output_root",
+        "e2e_descriptor_config",
+        "e2e_inference_config",
+        "e2e_retrieval_config",
+        "e2e_visualization_config",
+        "e2e_augmentation_config",
+        "e2e_training_config",
+        "e2e_observation_inputs",
+        "e2e_prepared_inputs",
+        "e2e_descriptor_inputs",
+        "e2e_bank_inputs",
+        "e2e_observations",
+        "e2e_bank",
+        "e2e_descriptors",
+        "e2e_checkpoint",
+        "e2e_embeddings",
+        "e2e_retrieval",
+        "e2e_outputs"
+      ],
+      "wall_seconds": 20.7898,
+      "expected": "e2e_prepared",
+      "unexpected": [],
+      "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/training/08b496ef157a7dce2fa7d68a3e965aabdb99b7b713f0400f222363e2ed49e4e2/selected.json",
+      "prepared": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/prepared_dataset/6f3f338be6430bda15feec582cf28090d745f808f3e6bb429688d3de53caeb7e/receipt.json",
+      "bank": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/main/bank/bf22f24d4891e0889e6943c77a0028ba3720b4b1f800aca67b6e9f5881e6e13d/receipt.json",
+      "status": "PASS"
+    }
+  },
+  "final_no_change": {
+    "status": "PASS",
+    "executed": [],
+    "reused": [
+      "e2e_observation_sources",
+      "producer_python",
+      "e2e_training_sources",
+      "e2e_augmentation_sources",
+      "e2e_inference_sources",
+      "e2e_evaluation_sources",
+      "e2e_descriptor_sources",
+      "producer_config_file",
+      "producer_config",
+      "e2e_observation_config",
+      "producer_output_root",
+      "e2e_visualization_config",
+      "e2e_training_config",
+      "e2e_descriptor_config",
+      "e2e_augmentation_config",
+      "e2e_inference_config",
+      "e2e_retrieval_config",
+      "e2e_observation_inputs",
+      "e2e_prepared_inputs",
+      "e2e_descriptor_inputs",
+      "e2e_bank_inputs",
+      "e2e_observations",
+      "e2e_bank",
+      "e2e_descriptors",
+      "e2e_prepared",
+      "e2e_checkpoint",
+      "e2e_embeddings",
+      "e2e_retrieval",
+      "e2e_outputs",
+      "e2e_run_manifest"
+    ],
+    "wall_seconds": 0.8093,
+    "outdated": [],
+    "initial_harness_note": "Excluded function metadata without execution timestamps; actual prior tar_make also logged zero builds"
+  },
+  "failure_propagation": {
+    "status": "PASS",
+    "expected_failed": "e2e_prepared",
+    "observed_failed": "e2e_prepared",
+    "downstream_training_executed": false,
+    "wall_seconds": 21.1262,
+    "error": "Error in tar_make():\n  Canonical Python stage failed: prepare\n  See https://books.ropensci.org/targets/debugging.html"
+  },
+  "geographic_regression": {
+    "status": "PASS",
+    "tolerance": 0,
+    "comparisons": {
+      "1_building": {
+        "rows": 321,
+        "fields": [
+          "split",
+          "entity_type",
+          "source_entity_id",
+          "local_entity_id",
+          "observation_contract_version",
+          "source_geometry_fingerprint",
+          "observed_geometry_fingerprint",
+          "source_geometry_wkb",
+          "scene_center_x_5186",
+          "scene_center_y_5186",
+          "observed_center_x_5186",
+          "observed_center_y_5186",
+          "relative_center_x_m",
+          "relative_center_y_m",
+          "source_coordinate_count",
+          "observed_coordinate_count",
+          "source_component_count",
+          "observed_component_count",
+          "source_hole_count",
+          "observed_hole_count",
+          "is_clipped",
+          "A9",
+          "A11",
+          "A14",
+          "A14_source_state",
+          "A14_is_unavailable",
+          "source_area_m2",
+          "observed_area_m2",
+          "observed_area_fraction",
+          "observed_gross_floor_area_m2",
+          "observed_geometry"
+        ],
+        "failed": [],
+        "exact": true
+      },
+      "1_road": {
+        "rows": 48,
+        "fields": [
+          "split",
+          "entity_type",
+          "source_entity_id",
+          "local_entity_id",
+          "observation_contract_version",
+          "source_geometry_fingerprint",
+          "observed_geometry_fingerprint",
+          "source_geometry_wkb",
+          "scene_center_x_5186",
+          "scene_center_y_5186",
+          "observed_center_x_5186",
+          "observed_center_y_5186",
+          "relative_center_x_m",
+          "relative_center_y_m",
+          "source_coordinate_count",
+          "observed_coordinate_count",
+          "source_component_count",
+          "observed_component_count",
+          "source_hole_count",
+          "observed_hole_count",
+          "is_clipped",
+          "LANES",
+          "ROAD_RANK",
+          "ROAD_TYPE",
+          "F_NODE",
+          "T_NODE",
+          "source_length_m",
+          "observed_length_m",
+          "observed_start_x_5186",
+          "observed_start_y_5186",
+          "observed_end_x_5186",
+          "observed_end_y_5186",
+          "observed_endpoint_count",
+          "source_f_node_endpoint_retained",
+          "source_t_node_endpoint_retained",
+          "observed_geometry"
+        ],
+        "failed": [],
+        "exact": true
+      },
+      "1_poi": {
+        "rows": 2576,
+        "fields": [
+          "split",
+          "entity_type",
+          "source_entity_id",
+          "local_entity_id",
+          "observation_contract_version",
+          "source_geometry_fingerprint",
+          "observed_geometry_fingerprint",
+          "source_geometry_wkb",
+          "scene_center_x_5186",
+          "scene_center_y_5186",
+          "observed_center_x_5186",
+          "observed_center_y_5186",
+          "relative_center_x_m",
+          "relative_center_y_m",
+          "source_coordinate_count",
+          "observed_coordinate_count",
+          "source_component_count",
+          "observed_component_count",
+          "source_hole_count",
+          "observed_hole_count",
+          "is_clipped",
+          "POI_CL_DC",
+          "CLASS_L1_CODE",
+          "CLASS_L1_LABEL",
+          "CLASS_L1_STATE",
+          "CLASS_L2_CODE",
+          "CLASS_L2_LABEL",
+          "CLASS_L2_STATE",
+          "CLASS_L3_CODE",
+          "CLASS_L3_LABEL",
+          "CLASS_L3_STATE",
+          "CLASS_L4_CODE",
+          "CLASS_L4_LABEL",
+          "CLASS_L4_STATE",
+          "CLASS_L5_CODE",
+          "CLASS_L5_LABEL",
+          "CLASS_L5_STATE",
+          "CLASS_L6_CODE",
+          "CLASS_L6_LABEL",
+          "CLASS_L6_STATE",
+          "observed_geometry"
+        ],
+        "failed": [],
+        "exact": true
+      },
+      "2_building": {
+        "rows": 699,
+        "fields": [
+          "split",
+          "entity_type",
+          "source_entity_id",
+          "local_entity_id",
+          "observation_contract_version",
+          "source_geometry_fingerprint",
+          "observed_geometry_fingerprint",
+          "source_geometry_wkb",
+          "scene_center_x_5186",
+          "scene_center_y_5186",
+          "observed_center_x_5186",
+          "observed_center_y_5186",
+          "relative_center_x_m",
+          "relative_center_y_m",
+          "source_coordinate_count",
+          "observed_coordinate_count",
+          "source_component_count",
+          "observed_component_count",
+          "source_hole_count",
+          "observed_hole_count",
+          "is_clipped",
+          "A9",
+          "A11",
+          "A14",
+          "A14_source_state",
+          "A14_is_unavailable",
+          "source_area_m2",
+          "observed_area_m2",
+          "observed_area_fraction",
+          "observed_gross_floor_area_m2",
+          "observed_geometry"
+        ],
+        "failed": [],
+        "exact": true
+      },
+      "2_road": {
+        "rows": 44,
+        "fields": [
+          "split",
+          "entity_type",
+          "source_entity_id",
+          "local_entity_id",
+          "observation_contract_version",
+          "source_geometry_fingerprint",
+          "observed_geometry_fingerprint",
+          "source_geometry_wkb",
+          "scene_center_x_5186",
+          "scene_center_y_5186",
+          "observed_center_x_5186",
+          "observed_center_y_5186",
+          "relative_center_x_m",
+          "relative_center_y_m",
+          "source_coordinate_count",
+          "observed_coordinate_count",
+          "source_component_count",
+          "observed_component_count",
+          "source_hole_count",
+          "observed_hole_count",
+          "is_clipped",
+          "LANES",
+          "ROAD_RANK",
+          "ROAD_TYPE",
+          "F_NODE",
+          "T_NODE",
+          "source_length_m",
+          "observed_length_m",
+          "observed_start_x_5186",
+          "observed_start_y_5186",
+          "observed_end_x_5186",
+          "observed_end_y_5186",
+          "observed_endpoint_count",
+          "source_f_node_endpoint_retained",
+          "source_t_node_endpoint_retained",
+          "observed_geometry"
+        ],
+        "failed": [],
+        "exact": true
+      },
+      "2_poi": {
+        "rows": 463,
+        "fields": [
+          "split",
+          "entity_type",
+          "source_entity_id",
+          "local_entity_id",
+          "observation_contract_version",
+          "source_geometry_fingerprint",
+          "observed_geometry_fingerprint",
+          "source_geometry_wkb",
+          "scene_center_x_5186",
+          "scene_center_y_5186",
+          "observed_center_x_5186",
+          "observed_center_y_5186",
+          "relative_center_x_m",
+          "relative_center_y_m",
+          "source_coordinate_count",
+          "observed_coordinate_count",
+          "source_component_count",
+          "observed_component_count",
+          "source_hole_count",
+          "observed_hole_count",
+          "is_clipped",
+          "POI_CL_DC",
+          "CLASS_L1_CODE",
+          "CLASS_L1_LABEL",
+          "CLASS_L1_STATE",
+          "CLASS_L2_CODE",
+          "CLASS_L2_LABEL",
+          "CLASS_L2_STATE",
+          "CLASS_L3_CODE",
+          "CLASS_L3_LABEL",
+          "CLASS_L3_STATE",
+          "CLASS_L4_CODE",
+          "CLASS_L4_LABEL",
+          "CLASS_L4_STATE",
+          "CLASS_L5_CODE",
+          "CLASS_L5_LABEL",
+          "CLASS_L5_STATE",
+          "CLASS_L6_CODE",
+          "CLASS_L6_LABEL",
+          "CLASS_L6_STATE",
+          "observed_geometry"
+        ],
+        "failed": [],
+        "exact": true
+      }
+    },
+    "scope": "two matched centers; entity IDs and original geographic observation columns; raster/relation checks separate"
+  },
+  "raster_regression": {
+    "status": "PASS",
+    "comparisons": [
+      {
+        "scene_id": "scn_060c28bf066585d039fd3585",
+        "field": "landcover_class_fraction",
+        "shape": [
+          22,
+          100,
+          100
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_060c28bf066585d039fd3585",
+        "field": "landcover_valid_support",
+        "shape": [
+          100,
+          100
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_060c28bf066585d039fd3585",
+        "field": "landcover_valid_mask",
+        "shape": [
+          100,
+          100
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_060c28bf066585d039fd3585",
+        "field": "dem_raw_mean",
+        "shape": [
+          17,
+          17
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_060c28bf066585d039fd3585",
+        "field": "dem_valid_support",
+        "shape": [
+          17,
+          17
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_060c28bf066585d039fd3585",
+        "field": "dem_valid_mask",
+        "shape": [
+          17,
+          17
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_00d74de8194efe078adf1383",
+        "field": "landcover_class_fraction",
+        "shape": [
+          22,
+          100,
+          100
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_00d74de8194efe078adf1383",
+        "field": "landcover_valid_support",
+        "shape": [
+          100,
+          100
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_00d74de8194efe078adf1383",
+        "field": "landcover_valid_mask",
+        "shape": [
+          100,
+          100
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_00d74de8194efe078adf1383",
+        "field": "dem_raw_mean",
+        "shape": [
+          17,
+          17
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_00d74de8194efe078adf1383",
+        "field": "dem_valid_support",
+        "shape": [
+          17,
+          17
+        ],
+        "exact": true
+      },
+      {
+        "scene_id": "scn_00d74de8194efe078adf1383",
+        "field": "dem_valid_mask",
+        "shape": [
+          17,
+          17
+        ],
+        "exact": true
+      }
+    ],
+    "tolerance": 0
+  },
+  "prepared_original_regression": [
+    {
+      "scene_id": "scn_00d74de8194efe078adf1383",
+      "original_tensor_exact": true
+    },
+    {
+      "scene_id": "scn_00dbf257dbbbdb1d96361b02",
+      "original_tensor_exact": true
+    },
+    {
+      "scene_id": "scn_010ac5dd9aac279157425fa1",
+      "original_tensor_exact": true
+    },
+    {
+      "scene_id": "scn_01c44009c9078d2665735fee",
+      "original_tensor_exact": true
+    },
+    {
+      "scene_id": "scn_017aae62b755551c708ffc9a",
+      "original_tensor_exact": true
+    },
+    {
+      "scene_id": "scn_01c846a10626f53b179a6b71",
+      "original_tensor_exact": true
+    }
+  ],
+  "descriptor_regression": {
+    "comparisons": 132,
+    "exact": 132,
+    "max_absolute_difference": 0.0,
+    "atol": 1e-12,
+    "rtol": 0
+  },
+  "final_training": {
+    "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/training/1bd71a720fb5d43f92ec031834136e93b1cf994c100e6ba755e04795d987671d/best.pt",
+    "sha256": "656149e40228db26c4b5ae274a3717d34f8b78bb34598624236ec0ed1e48dddf",
+    "history": [
+      {
+        "trace": [
+          {
+            "epoch": 1,
+            "batch_index": 0,
+            "update": 1,
+            "loss": 2.9022409915924072,
+            "learning_rate": 1.3157894736842106e-06,
+            "gradient_norm": 7.576540470123291,
+            "queue_count": 64
+          }
+        ],
+        "validation": {
+          "completed_epoch": 1,
+          "validation_retrieval_loss": 0.6900292038917542,
+          "mean_source_separation_margin": 0.17746023833751678,
+          "MRR": 1.0,
+          "HIT@1": 1.0,
+          "HIT@5": 1.0,
+          "HIT@10": 1.0,
+          "query_count": 12,
+          "gallery_count": 6
+        }
+      }
+    ],
+    "peak_vram_bytes": 1322399744,
+    "prepared_dataset": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared_dataset/72a41aef288f376de0f0b604c9cec438edd0f6bfdfdb5382669da90ae7494043/receipt.json"
+  },
+  "not_run": [
+    "E2E-B geographic bundle -> new P3 acceptance -> training-derived resources/vocabulary -> fixed queries -> prepared dataset -> training",
+    "complete-chain Fourier parameter, new sampling/split and raw-POI change tests",
+    "new-chain independent-process interruption/resume (Phase 2 accepted-cache exact resume reused)",
+    "new-dataset UMAP/PCA-Moran/variogram/Top-10-Random/MC1-MC8 regeneration",
+    "full 9000-query default thesis profile after configuration expansion",
+    "full isolated environment restore",
+    "browser/UI consumption test of native Inspector",
+    "full 9000-scene inference"
+  ],
+  "promotion": {
+    "ready": false,
+    "blockers": [
+      "new geographic dataset cannot yet feed accepted training resources/prepared adapter",
+      "current thesis analysis producers including eight final contrasts not integrated",
+      "remaining complete-chain invalidation tests not executed"
+    ],
+    "merge": false,
+    "push": false
+  },
+  "safety": {
+    "reduced": "94081aac4af8c3542cef9675dadc331fe77645d4",
+    "main": "88c3f19a259a2c095df23f9c1fd04b62b80af888",
+    "backup_branch": "94081aac4af8c3542cef9675dadc331fe77645d4",
+    "backup_tag": "94081aac4af8c3542cef9675dadc331fe77645d4",
+    "user_changes": "Preserved; only explicitly selected task files staged. README user edits kept out of index.",
+    "production_outputs": "Read-only inputs; new hash namespaces only",
+    "inspector_server": "Not controlled or restarted"
+  },
+  "model_only": {
+    "status": "PASS",
+    "model": "VM-semantic-context",
+    "expected_payloads": [
+      "e2e_checkpoint",
+      "e2e_embeddings",
+      "e2e_retrieval",
+      "e2e_outputs",
+      "e2e_run_manifest"
+    ],
+    "observed_payloads": [
+      "e2e_checkpoint",
+      "e2e_embeddings",
+      "e2e_retrieval",
+      "e2e_outputs",
+      "e2e_run_manifest"
+    ],
+    "executed": [
+      "producer_config_file",
+      "producer_config",
+      "e2e_visualization_config",
+      "producer_output_root",
+      "e2e_training_config",
+      "e2e_observation_config",
+      "e2e_inference_config",
+      "e2e_descriptor_config",
+      "e2e_augmentation_config",
+      "e2e_retrieval_config",
+      "e2e_checkpoint",
+      "e2e_embeddings",
+      "e2e_retrieval",
+      "e2e_outputs",
+      "e2e_run_manifest"
+    ],
+    "static_outdated": [
+      "producer_output_root",
+      "producer_config_file",
+      "e2e_descriptors",
+      "e2e_bank",
+      "e2e_descriptor_inputs",
+      "e2e_descriptor_config",
+      "e2e_observation_inputs",
+      "e2e_outputs",
+      "e2e_prepared_inputs",
+      "e2e_embeddings",
+      "e2e_run_manifest",
+      "e2e_training_config",
+      "e2e_visualization_config",
+      "e2e_observations",
+      "e2e_augmentation_config",
+      "producer_config",
+      "e2e_inference_config",
+      "e2e_retrieval",
+      "e2e_bank_inputs",
+      "e2e_observation_config",
+      "e2e_retrieval_config",
+      "e2e_checkpoint",
+      "e2e_prepared"
+    ],
+    "wall_seconds": 28.5206,
+    "checkpoint": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/training/5cd432ecf7b4164c13c7005b90763e774d13b9d86b2c3bf55f508909034a657b/selected.json",
+    "prepared": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase3/final/prepared_dataset/72a41aef288f376de0f0b604c9cec438edd0f6bfdfdb5382669da90ae7494043/receipt.json",
+    "original_bank_reused": true
+  },
+  "native_inspector": {
+    "status": "PASS",
+    "native_ranking_rows_decoded": 1800000,
+    "record_bytes": 24,
+    "models": 10,
+    "queries": 9000,
+    "server_started": false,
+    "browser_test": "NOT RUN",
+    "schema": "existing Composite C ten-model native ranking bundle"
+  },
+  "documentation_commit": "Resolve with git log -1 -- docs/refactoring/phase3_results.json",
+  "report": "reports/20261209_1654_phase3_connected_pipeline.md"
+}

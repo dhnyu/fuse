@@ -1,3 +1,5 @@
+Latest Phase 3 status: **PARTIAL; main promotion blocked**. See [Phase 3 execution report](../../reports/20261209_1654_phase3_connected_pipeline.md) and [machine-readable evidence](phase3_results.json). The content below records the earlier Phase 2 scope.
+
 # Phase 2 final status
 
 **PARTIAL**. Actual raw-road, P4 bank, fresh/resume DDP, evaluation inference, retrieval, descriptor and diagnostic output producers were executed. Full multimodal raw-to-prepared-to-training and native thesis/Inspector analysis remain unconnected.

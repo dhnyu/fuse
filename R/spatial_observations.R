@@ -393,44 +393,7 @@ p2_build_topology_shard <- function(s02_observation_plan, vector_shard, tracked_
   node_positions <- read_relation_node_positions(road_path, c(roads$F_NODE, roads$T_NODE))
   dataset_id <- paste0("top_", substr(p0_scientific_sha256(list(original_observation_id = branch$original_observation_id,
     road_source = branch$sources$road[c("source_artifact_id", "sha256")], topology = spec_cfg$config$topology, implementation_hash = spec_cfg$implementation_hash)), 1L, 24L))
-  if (nrow(roads)) {
-    rows <- data.table::rbindlist(lapply(seq_len(nrow(roads)), function(i) {
-      road <- roads[i, ]; ids <- c(as.character(road$F_NODE), as.character(road$T_NODE)); positions <- node_positions[match(ids, node_id)]
-      geometry <- sf::st_geometry(road)[[1L]]; observed_wkb <- geometry_wkb(sf::st_sfc(geometry, crs = 5186L))[[1L]]
-      mapping <- vapply(seq_along(ids), function(j) p2_observed_vertex_index(geometry, positions$x[[j]], positions$y[[j]], spec_cfg$config$topology$vertex_tolerance_m), integer(1L))
-      retained <- c(as.logical(road$source_f_node_endpoint_retained), as.logical(road$source_t_node_endpoint_retained))
-      data.table::data.table(scene_id = road$scene_id, road_id = road$source_entity_id, road_local_entity_id = as.integer(road$local_entity_id),
-        source_road_link_id = road$source_entity_id, road_type = road$ROAD_TYPE, road_hierarchy = road$ROAD_RANK,
-        source_node_ids = paste(ids, collapse = "|"), source_node_offsets = "0|2", source_node_offset_start = 0L, source_node_offset_end = 2L,
-        source_node_position = 0:1, source_node_id = ids, source_node_order = c("F", "T"), source_node_x_5186 = positions$x, source_node_y_5186 = positions$y,
-        source_node_vertex_index = 0:1, observed_geometry_vertex_index = mapping, endpoint_internal_flag = "terminal",
-        retained_visible_flag = retained, clipping_induced_endpoint_flag = !retained, chain_length = 2L,
-        source_geometry_wkb = road$source_geometry_wkb, observed_geometry_wkb = list(observed_wkb, observed_wkb),
-        topology_provenance = "seoul_R.gpkg:links(F_NODE,T_NODE)+nodes(NODE_ID)", source_identity_hash = branch$sources$road$sha256,
-        topology_dataset_id = dataset_id, branch_id = branch$branch_id)
-    }), use.names = TRUE)
-    offsets <- unique(rows[, .(scene_id, road_local_entity_id, chain_length)])[order(scene_id, road_local_entity_id)]
-    offsets[, source_node_offset_start := cumsum(data.table::shift(chain_length, fill = 0L)), by = scene_id]
-    offsets[, source_node_offset_end := source_node_offset_start + chain_length]
-    rows[, c("source_node_offset_start", "source_node_offset_end") := NULL]
-    rows <- merge(
-      rows,
-      offsets[, .(scene_id, road_local_entity_id, source_node_offset_start, source_node_offset_end)],
-      by = c("scene_id", "road_local_entity_id"),
-      all.x = TRUE,
-      sort = FALSE
-    )
-    rows[, source_node_offsets := paste(source_node_offset_start, source_node_offset_end, sep = "|")]
-    data.table::setorder(rows, scene_id, road_local_entity_id, source_node_position)
-  } else {
-    rows <- data.table::data.table(scene_id = character(), road_id = character(), road_local_entity_id = integer(), source_road_link_id = character(),
-      road_type = character(), road_hierarchy = character(), source_node_ids = character(), source_node_offsets = character(), source_node_offset_start = integer(),
-      source_node_offset_end = integer(), source_node_position = integer(), source_node_id = character(), source_node_order = character(), source_node_x_5186 = numeric(),
-      source_node_y_5186 = numeric(), source_node_vertex_index = integer(), observed_geometry_vertex_index = integer(), endpoint_internal_flag = character(),
-      retained_visible_flag = logical(), clipping_induced_endpoint_flag = logical(), chain_length = integer(), source_geometry_wkb = list(), observed_geometry_wkb = list(),
-      topology_provenance = character(), source_identity_hash = character(), topology_dataset_id = character(), branch_id = character())
-  }
-  p2_validate_topology_table(rows)
+  rows <- p2_topology_rows(roads,node_positions,branch,dataset_id,spec_cfg)
   final_dir <- output_directory %||% file.path(spec_cfg$config$publication_root, branch$original_observation_id, branch$scope, "topology", "branches", branch$branch_id)
   p1_publish_immutable_bundle(final_dir, c("source_topology.parquet", "topology_manifest.json", "topology_qc.json"), function(stage) {
     parquet <- file.path(stage, "source_topology.parquet"); arrow::write_parquet(rows, parquet, compression = "zstd")
@@ -627,4 +590,47 @@ p2_build_base_spatial_acceptance <- function(membership_plan, membership_accepta
       invariants = invariants, artifact_checksums = artifact_records, scientific_hash = hash)
     path <- write_json_file(value, file.path(stage, names_out[[1L]])); validate_json_schema_file(path, p2$schemas[["aggregate_acceptance"]])
   })
+}
+
+# Shared unchanged P2 source-node-chain construction; dissertation 3.2 / Appendix A.
+p2_topology_rows <- function(roads,node_positions,branch,dataset_id,spec_cfg) {
+  if (nrow(roads)) {
+    rows <- data.table::rbindlist(lapply(seq_len(nrow(roads)), function(i) {
+      road <- roads[i, ]; ids <- c(as.character(road$F_NODE), as.character(road$T_NODE)); positions <- node_positions[match(ids, node_id)]
+      geometry <- sf::st_geometry(road)[[1L]]; observed_wkb <- geometry_wkb(sf::st_sfc(geometry, crs = 5186L))[[1L]]
+      mapping <- vapply(seq_along(ids), function(j) p2_observed_vertex_index(geometry, positions$x[[j]], positions$y[[j]], spec_cfg$config$topology$vertex_tolerance_m), integer(1L))
+      retained <- c(as.logical(road$source_f_node_endpoint_retained), as.logical(road$source_t_node_endpoint_retained))
+      data.table::data.table(scene_id = road$scene_id, road_id = road$source_entity_id, road_local_entity_id = as.integer(road$local_entity_id),
+        source_road_link_id = road$source_entity_id, road_type = road$ROAD_TYPE, road_hierarchy = road$ROAD_RANK,
+        source_node_ids = paste(ids, collapse = "|"), source_node_offsets = "0|2", source_node_offset_start = 0L, source_node_offset_end = 2L,
+        source_node_position = 0:1, source_node_id = ids, source_node_order = c("F", "T"), source_node_x_5186 = positions$x, source_node_y_5186 = positions$y,
+        source_node_vertex_index = 0:1, observed_geometry_vertex_index = mapping, endpoint_internal_flag = "terminal",
+        retained_visible_flag = retained, clipping_induced_endpoint_flag = !retained, chain_length = 2L,
+        source_geometry_wkb = road$source_geometry_wkb, observed_geometry_wkb = list(observed_wkb, observed_wkb),
+        topology_provenance = "seoul_R.gpkg:links(F_NODE,T_NODE)+nodes(NODE_ID)", source_identity_hash = branch$sources$road$sha256,
+        topology_dataset_id = dataset_id, branch_id = branch$branch_id)
+    }), use.names = TRUE)
+    offsets <- unique(rows[, .(scene_id, road_local_entity_id, chain_length)])[order(scene_id, road_local_entity_id)]
+    offsets[, source_node_offset_start := cumsum(data.table::shift(chain_length, fill = 0L)), by = scene_id]
+    offsets[, source_node_offset_end := source_node_offset_start + chain_length]
+    rows[, c("source_node_offset_start", "source_node_offset_end") := NULL]
+    rows <- merge(
+      rows,
+      offsets[, .(scene_id, road_local_entity_id, source_node_offset_start, source_node_offset_end)],
+      by = c("scene_id", "road_local_entity_id"),
+      all.x = TRUE,
+      sort = FALSE
+    )
+    rows[, source_node_offsets := paste(source_node_offset_start, source_node_offset_end, sep = "|")]
+    data.table::setorder(rows, scene_id, road_local_entity_id, source_node_position)
+  } else {
+    rows <- data.table::data.table(scene_id = character(), road_id = character(), road_local_entity_id = integer(), source_road_link_id = character(),
+      road_type = character(), road_hierarchy = character(), source_node_ids = character(), source_node_offsets = character(), source_node_offset_start = integer(),
+      source_node_offset_end = integer(), source_node_position = integer(), source_node_id = character(), source_node_order = character(), source_node_x_5186 = numeric(),
+      source_node_y_5186 = numeric(), source_node_vertex_index = integer(), observed_geometry_vertex_index = integer(), endpoint_internal_flag = character(),
+      retained_visible_flag = logical(), clipping_induced_endpoint_flag = logical(), chain_length = integer(), source_geometry_wkb = list(), observed_geometry_wkb = list(),
+      topology_provenance = character(), source_identity_hash = character(), topology_dataset_id = character(), branch_id = character())
+  }
+  p2_validate_topology_table(rows)
+  rows
 }

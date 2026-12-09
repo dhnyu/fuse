@@ -3,7 +3,7 @@ import copy,json,os,signal,subprocess,sys
 from pathlib import Path
 from canonical_identity import identity,sha,publish
 
-SUPPORTED={'model','seed','peak_learning_rate','temperature','negative_exclusion_m','ema','queue_capacity','epochs','updates_per_epoch','validation_scenes','patience','nccl_p2p_disable','stop_after_epoch','mask_probability','timeout_seconds','validation_interval'}
+SUPPORTED={'model','seed','peak_learning_rate','temperature','negative_exclusion_m','ema','queue_capacity','epochs','updates_per_epoch','validation_scenes','patience','nccl_p2p_disable','stop_after_epoch','mask_probability','timeout_seconds','validation_interval','warmup_epochs','global_batch_size','world_size','per_rank_batch_size'}
 
 
 def training_binding(request):
@@ -13,9 +13,11 @@ def training_binding(request):
     unknown=set(cfg)-SUPPORTED
     if unknown:raise ValueError('Unsupported training configuration: '+str(sorted(unknown)))
     if cfg['model'] not in __import__('ablation10_models').NAMES:raise ValueError('Unknown model')
-    if min(cfg['epochs'],cfg['updates_per_epoch'],cfg['validation_scenes'],cfg['queue_capacity'])<1 or cfg['updates_per_epoch']>76:raise ValueError('Invalid training budget')
+    if min(cfg['epochs'],cfg['updates_per_epoch'],cfg['validation_scenes'],cfg['queue_capacity'])<1:raise ValueError('Invalid training budget')
     if cfg['validation_scenes']<2:raise ValueError('Validation requires at least two distinct gallery scenes')
     if cfg['temperature']<=0 or cfg['negative_exclusion_m']<0 or not 0<=cfg['ema']<=1 or cfg.get('validation_interval',5)<1:raise ValueError('Invalid training hyperparameter')
+    for key,value in [('global_batch_size',32),('world_size',2),('per_rank_batch_size',16)]:
+        if cfg.get(key,value)!=value:raise ValueError('Supported DDP requires batch32/world2/rank16')
     cfg.pop('stop_after_epoch',None)
     cfg.pop('timeout_seconds',None)
     cache=Path(config()['prepared_cache'])
@@ -23,11 +25,15 @@ def training_binding(request):
     if prepared:
         from canonical_prepared import FreshPreparedData
         data=FreshPreparedData(prepared)
-        if cfg['updates_per_epoch'] > len(data.training_scenes)//32:raise ValueError('Update budget exceeds fresh dataset groups')
+        if cfg['updates_per_epoch'] > (len(data.training_scenes)+31)//32:raise ValueError('Update budget exceeds fresh dataset groups')
         inputs={prepared:sha(prepared)}
     else:inputs={str(cache/p):sha(cache/p) for p in ('acceptance.json','production_cache_manifest.json','canonical_cache_plan.json')}
-    routed=parameters(cfg['model'])[0]
-    return dict(prepared_dataset=prepared,schema=3,training=cfg,effective_model=routed['model'],effective_training=routed['training'],prepared=inputs,sources=request.get('implementation'),environment=dict(python=sys.version,torch=md.version('torch'),numpy=md.version('numpy'),cuda=__import__('torch').version.cuda,visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES','all')))
+    routed=copy.deepcopy(parameters(cfg['model'])[0]);schedule=dict(steps_per_epoch=76,maximum_epochs=200,warmup_epochs=10)
+    if prepared and data.result.get('dataset_release'):
+        schedule=dict(steps_per_epoch=(len(data.training_scenes)+31)//32,maximum_epochs=cfg['epochs'],warmup_epochs=cfg.get('warmup_epochs',10))
+        routed['model']['model']['geometry'].update(data.result.get('geometry_config',dict(normalization_length_m=data.result['geometry_normalization_m'])))
+        if schedule['warmup_epochs']>schedule['maximum_epochs']:raise ValueError('Specify a valid warmup for the new dataset schedule')
+    return dict(scheduler=schedule,prepared_dataset=prepared,schema=4,training=cfg,effective_model=routed['model'],effective_training=routed['training'],prepared=inputs,sources=request.get('implementation'),environment=dict(python=sys.version,torch=md.version('torch'),numpy=md.version('numpy'),cuda=__import__('torch').version.cuda,visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES','all')))
 
 
 def train(request):
@@ -71,7 +77,19 @@ def train(request):
 
 def load_training_values(cfg, prepared=None):
     import ablation10_runtime as rt
-    v=rt.load_values(cfg['model'],verify_payloads=True);v['config']=copy.deepcopy(v['config'])
+    new=None
+    if prepared:
+        new=json.loads(Path(prepared).read_text())['result']
+    if new and new.get('dataset_release'):
+        from canonical_dataset import verify_receipt
+        from model_data import build_vocabulary,validate_vocabulary_contract
+        from training_runtime_inputs import SceneCenterIndex
+        res=verify_receipt(new['resources'])['result'];r=copy.deepcopy(rt.parameters(cfg['model'])[0]);r['model']['model']['geometry'].update(new.get('geometry_config',dict(normalization_length_m=new['geometry_normalization_m'])))
+        vocab=build_vocabulary(res['categories']);release=verify_receipt(new['dataset_release'])['result']
+        centers={r['scene_id']:(*r['center'],r['split']) for r in new['centers']}
+        v=dict(config=r['training'],model_config=r['model'],family=cfg['model'],vocabulary=vocab,vocabulary_sizes=validate_vocabulary_contract(vocab),geometry_cache=True if cfg['model'] not in ('VM-semantic','VM-semantic-context','RM') else None,scene_centers=SceneCenterIndex(centers,scene_index_id=release['dataset_id'],scene_acceptance_id=sha(new['dataset_release']),p3_cache_id=release['dataset_id']))
+    else:v=rt.load_values(cfg['model'],verify_payloads=True)
+    v['config']=copy.deepcopy(v['config'])
     if prepared:
         from canonical_prepared import FreshPreparedData
         v['data']=FreshPreparedData(prepared)
@@ -100,14 +118,14 @@ def worker(root):
     try:
         model=MomentumModel(v['model_config'],v['vocabulary_sizes'],cfg['model']).to(device)
         optimizer=torch.optim.AdamW(model.online.parameters(),lr=cfg['peak_learning_rate'],weight_decay=v['config']['optimizer']['weight_decay'],betas=tuple(v['config']['optimizer']['betas']),eps=v['config']['optimizer']['eps'])
-        scheduler=ExactScheduler(optimizer,cfg['peak_learning_rate']);queue=empty_queue(device,cfg['queue_capacity'],256)
+        scheduler=ExactScheduler(optimizer,cfg['peak_learning_rate'],**binding.get('scheduler',{}));queue=empty_queue(device,cfg['queue_capacity'],256)
         start=1;history=[];best=None;wait=0
         state=root/f'rank{rank}.pt'
         if request['mode']=='resume':
             cp=torch.load(state,map_location='cpu',weights_only=False)
             if cp['binding']!=binding:raise ValueError('Resume identity mismatch')
             model.online.load_state_dict(cp['online']);model.target.load_state_dict(cp['target']);optimizer.load_state_dict(cp['optimizer'])
-            scheduler=ExactScheduler(optimizer,cfg['peak_learning_rate'],cp['update']);queue=to_device(cp['queue'],device)
+            scheduler=ExactScheduler(optimizer,cfg['peak_learning_rate'],cp['update'],**binding.get('scheduler',{}));scheduler.load_state_dict(cp.get('scheduler_state',dict(peak=cfg['peak_learning_rate'],completed_updates=cp['update'])));queue=to_device(cp['queue'],device)
             rt.restore_rng(cp['rng']);start=cp['epoch']+1;history=cp['history'];best=cp['best'];wait=cp['wait']
         ddp=DDP(model.online,device_ids=[rank],find_unused_parameters=False,bucket_cap_mb=50)
         for epoch in range(start,cfg['epochs']+1):
@@ -123,7 +141,7 @@ def worker(root):
                     if rank==0:
                         temp=root/'best.stage.pt';torch.save(dict(online_model=model.online.state_dict(),model=cfg['model'],binding=binding),temp);temp.replace(root/'best.pt')
             else:history.append(dict(trace=trace,validation=None))
-            cp=dict(binding=binding,online=model.online.state_dict(),target=model.target.state_dict(),optimizer=optimizer.state_dict(),queue=queue,rng=rt.rng(),update=scheduler.completed_updates,epoch=epoch,history=history,best=best,wait=wait)
+            cp=dict(binding=binding,online=model.online.state_dict(),target=model.target.state_dict(),optimizer=optimizer.state_dict(),scheduler_state=scheduler.state_dict(),queue=queue,rng=rt.rng(),update=scheduler.completed_updates,epoch=epoch,history=history,best=best,wait=wait)
             temp=root/f'rank{rank}.stage.pt';torch.save(cp,temp);temp.replace(state)
             digests=[None]*2;dist.all_gather_object(digests,state_content_digest(queue));assert digests[0]==digests[1]
             if binding.get('prepared_dataset'):

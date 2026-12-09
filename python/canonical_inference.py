@@ -89,8 +89,10 @@ def infer(request):
         if inference['split']=='evaluation' and fresh:
             from ablation10_models import original_batch
             ids=v['data'].result['evaluation_ids'][:inference['scenes']]
-            obs=json.loads(Path(v['data'].result['observations']).read_text())
-            centers={r['scene_id']:r['center'] for r in obs['result']['records']}
+            if v['data'].result.get('dataset_release'):centers={r['scene_id']:r['center'] for r in v['data'].result['centers']}
+            else:
+                obs=json.loads(Path(v['data'].result['observations']).read_text())
+                centers={r['scene_id']:r['center'] for r in obs['result']['records']}
         elif inference['split']=='evaluation':
             import yaml,pandas as pd
             from ablation10_models import original_batch
@@ -121,7 +123,7 @@ def infer(request):
             z=model(to_device(encoder_input(batch,cfg['model']),device),geom)['scene_embedding']
             z=torch.nn.functional.normalize(z,dim=1).cpu().numpy()[0]
             if not np.isfinite(z).all():raise ValueError('Nonfinite embedding')
-            xy=batch['scene_center_5186'][0].tolist();rows.append(dict(scene_id=sid,center_x=xy[0],center_y=xy[1]));vectors.append(z)
+            xy=centers[sid] if fresh and inference['split']=='evaluation' else batch['scene_center_5186'][0].tolist();rows.append(dict(scene_id=sid,center_x=xy[0],center_y=xy[1]));vectors.append(z)
     x=np.stack(vectors)
     order=np.argsort([r['scene_id'] for r in rows]);x=x[order];rows=[rows[i] for i in order]
     stage=root/'embeddings.stage.npy';np.save(stage,x)

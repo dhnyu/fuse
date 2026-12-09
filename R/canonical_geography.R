@@ -3,7 +3,7 @@
 # Output is a geographic observation bundle, not yet a formal P3 acceptance.
 producer_geography_sources <- function() {
  c('R/canonical_geography.R','R/config_paths.R','R/contracts.R','R/io_spatial.R','config/research_paths.yml',membership_contract_paths(),'R/spatial_membership.R','R/vector_observations.R',
-   'R/raster_observations.R','R/spatial_relations.R','R/scene_index_support.R',
+   'R/raster_observations.R','R/spatial_relations.R','R/spatial_observations.R','config/p2_base_spatial.yml','R/scene_index_support.R',
    observation_contract_paths(),raster_observation_contract_paths(),relation_contract_paths())
 }
 producer_geography_inputs <- function(config) {
@@ -35,7 +35,7 @@ producer_geography <- function(config,inputs,sources) {
  records <- lapply(centers,function(c) {
    stopifnot(setequal(names(c),c('center_x','center_y','split')))
    stopifnot(c$split %in% c('training','validation','evaluation'),is.finite(c$center_x),is.finite(c$center_y))
-   id <- short_hash_id('pilot_scene_',list(center=c(c$center_x,c$center_y),width=config$width_m,split=c$split,dataset=config$dataset_id))
+   id <- short_hash_id('pilot_scene_',list(center=c(c$center_x,c$center_y),width=config$width_m,dataset=config$dataset_id))
    list(scene_id=id,scene_footprint_id=paste0(id,'_footprint'),split=c$split,xmin=c$center_x-config$width_m/2,
         xmax=c$center_x+config$width_m/2,ymin=c$center_y-config$width_m/2,ymax=c$center_y+config$width_m/2)
  })
@@ -77,13 +77,14 @@ producer_geography <- function(config,inputs,sources) {
  nodes <- read_relation_node_positions(paths$inputs$road,node_ids)
  relations <- lapply(records,function(scene)build_scene_relations(relation_scene_sf(entities[scene_id==scene$scene_id]),nodes,scene,spec,key,relc)$edges)
  edges <- data.table::rbindlist(relations)
+ topology <- p2_topology_rows(sf_observed$road,nodes,list(sources=list(road=list(sha256=manifest$outputs$road$sha256)),branch_id=key),key,list(config=yaml::read_yaml('config/p2_base_spatial.yml')))
  counts <- members[,.N,by=.(scene_id,entity_type)]
  stopifnot(!anyDuplicated(members[,.(scene_id,local_entity_id)]),all(c('B','R','P') %in% members$entity_type),
            nrow(context)==nrow(members),all(vapply(landcover,function(x)identical(dim(x$composition),c(22L,100L,100L)),logical(1))))
  # Persist numeric arrays/grid bounds only, never live terra external pointers.
  for (i in seq_along(landcover)) {landcover[[i]]$target <- NULL;elevation[[i]]$target <- NULL}
  payload <- list(binding=binding,scenes=scenes,scene_records=records,membership=members,observed=observed,
-                 object_environment=context,relations=edges,landcover=landcover,dem=elevation,
+                 object_environment=context,relations=edges,topology=topology,landcover=landcover,dem=elevation,
                  scope='preprocessed-source execution; geographic observations; no prepared/training acceptance')
  stage <- file.path(root,'observations.stage.rds');saveRDS(payload,stage)
  stopifnot(nrow(readRDS(stage)$membership)==nrow(members));stopifnot(file.rename(stage,final))
@@ -94,3 +95,4 @@ producer_geography <- function(config,inputs,sources) {
  write_json_file(qc,paste0(receipt,'.stage'));stopifnot(file.rename(paste0(receipt,'.stage'),receipt))
  c(receipt,final)
 }
+

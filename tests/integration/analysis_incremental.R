@@ -1,0 +1,10 @@
+library(targets)
+root<-'/mnt/hdd002/dhnyu/fusedata/refactoring/phase4';store<-file.path(root,'analysis_store')
+base<-normalizePath('config/analysis.yml');Sys.setenv(FUSE_PROFILE='analysis',FUSE_PRODUCER_CONFIG=base)
+before<-tar_meta(store=store,fields=c(name,time));cfg<-yaml::read_yaml(base);cfg$visualization$palette<-'plasma'
+path<-file.path(root,'palette.yml');yaml::write_yaml(cfg,path);Sys.setenv(FUSE_PRODUCER_CONFIG=path);started<-Sys.time();tar_make(store=store)
+after<-tar_meta(store=store,fields=c(name,time));executed<-intersect(after$name[which(after$time!=before$time[match(after$name,before$name)])],tar_manifest()$name)
+payload<-intersect(executed,c('analysis_inputs','analysis_rankings','analysis_random','analysis_Q','analysis_MC','analysis_umap','analysis_spatial','analysis_variogram','analysis_figures'))
+stopifnot(identical(payload,'analysis_figures'))
+jsonlite::write_json(list(status='PASS',expected='analysis_figures',observed_payloads=payload,executed=executed,seconds=as.numeric(difftime(Sys.time(),started,units='secs'))),file.path(root,'analysis_incremental.json'),auto_unbox=TRUE,pretty=TRUE)
+Sys.setenv(FUSE_PRODUCER_CONFIG=base);tar_make(store=store)

@@ -1,20 +1,11 @@
-test_that("evaluation target graph is closed and downstream/training-free", {
-  script <- readLines(file.path(fuse_test_root, "targets/s11_evaluation.R"), warn = FALSE)
-  names <- paste(script, collapse = "\n")
-  expect_true(grepl("s11_evaluation_input_cache", names, fixed = TRUE))
-  expect_true(grepl("s11_evaluation_geometry_cache", names, fixed = TRUE))
-  expect_true(grepl("s11_evaluation_acceptance", names, fixed = TRUE))
-  expect_false(grepl("s10_retrieval|s09_training|optimizer|checkpoint", names, ignore.case = TRUE))
-})
-
-test_that("evaluation entrypoint manifest and validation remain direct", {
-  skip_if_not_installed("targets")
-  root <- normalizePath(file.path("..", ".."), mustWork = TRUE)
-  old <- getwd(); on.exit(setwd(old), add = TRUE); setwd(root)
-  manifest <- targets::tar_manifest(
-    script = "_targets_evaluation.R",
-    fields = c("name", "command")
-  )
-  expect_length(manifest$name, 5L)
-  expect_silent(targets::tar_validate(script = "_targets_evaluation.R"))
+test_that("canonical analysis is downstream and training-free", {
+ root<-fuse_test_root;old<-getwd();on.exit(setwd(old),add=TRUE);setwd(root)
+ previous<-Sys.getenv(c('FUSE_PROFILE','FUSE_PRODUCER_CONFIG'),unset=NA_character_)
+ on.exit({for(k in names(previous))if(is.na(previous[[k]]))Sys.unsetenv(k) else do.call(Sys.setenv,setNames(list(previous[[k]]),k))},add=TRUE)
+ Sys.setenv(FUSE_PROFILE='analysis',FUSE_PRODUCER_CONFIG='config/analysis.yml')
+ manifest<-targets::tar_manifest(fields=c(name,command))
+ expect_true(all(c('analysis_Q','analysis_MC','analysis_umap','analysis_variogram','analysis_spatial') %in% manifest$name))
+ expect_false(any(grepl('training|checkpoint|smoke',manifest$name)))
+ expect_silent(targets::tar_validate())
+ expect_false(file.exists('_targets_evaluation.R'))
 })

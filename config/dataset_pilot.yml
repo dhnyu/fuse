@@ -1,0 +1,154 @@
+schema_version: 1
+experiment_id: new_dataset_500m_smoke
+output_root: /mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m
+dataset:
+  dataset_id: seoul_explicit_shifted_centers_v1
+  width_m: 500
+  crs: 5186
+  study_area: Seoul verified preprocessed sources
+  centers:
+  - center_x: 194205.7622628217
+    center_y: 547884.6670136335
+    split: training
+  - center_x: 197672.38773589622
+    center_y: 544690.7540011471
+    split: training
+  - center_x: 199434.831
+    center_y: 549622.304
+    split: training
+  - center_x: 205135.52036870242
+    center_y: 565229.362506126
+    split: training
+  - center_x: 201686.39968763528
+    center_y: 547767.6314001981
+    split: training
+  - center_x: 206895.39682208022
+    center_y: 538959.5831823365
+    split: training
+  - center_x: 195473.09054404343
+    center_y: 539402.9832112398
+    split: training
+  - center_x: 193139.09038542752
+    center_y: 539265.2165257776
+    split: training
+  - center_x: 210027.39511191362
+    center_y: 556122.4900711502
+    split: training
+  - center_x: 212607.9869063784
+    center_y: 547152.4563937972
+    split: training
+  - center_x: 196021.19921141083
+    center_y: 541025.8087605864
+    split: training
+  - center_x: 185377.39687835297
+    center_y: 542451.4257438685
+    split: training
+  - center_x: 197949.09347515446
+    center_y: 547274.8810359333
+    split: training
+  - center_x: 209337.15986654809
+    center_y: 542595.1112638742
+    split: training
+  - center_x: 191998.81142184537
+    center_y: 549353.2105237823
+    split: training
+  - center_x: 209444.74089608312
+    center_y: 540924.2267292924
+    split: training
+  - center_x: 207948.58000000002
+    center_y: 547666.784
+    split: training
+  - center_x: 211659.33155716606
+    center_y: 541572.9276198827
+    split: training
+  - center_x: 197009.30313828174
+    center_y: 543728.3174060364
+    split: training
+  - center_x: 202713.73549155632
+    center_y: 559100.7360647859
+    split: training
+  - center_x: 182404.895
+    center_y: 554033.407
+    split: training
+  - center_x: 194743.77328917696
+    center_y: 556607.7213273314
+    split: training
+  - center_x: 193874.274
+    center_y: 560596.952
+    split: training
+  - center_x: 195561.26365694
+    center_y: 540637.1242096963
+    split: training
+  - center_x: 194200.14606872346
+    center_y: 547255.501473843
+    split: training
+  - center_x: 192881.916
+    center_y: 559091.089
+    split: training
+  - center_x: 186241.59447890727
+    center_y: 550226.875619097
+    split: training
+  - center_x: 182921.036
+    center_y: 551035.039
+    split: training
+  - center_x: 205335.73424398957
+    center_y: 559501.1382474836
+    split: training
+  - center_x: 182683.7200366159
+    center_y: 552641.3684494342
+    split: training
+  - center_x: 203981.54781425005
+    center_y: 554510.885536954
+    split: training
+  - center_x: 186451.497
+    center_y: 545551.755
+    split: training
+  - center_x: 206025.4852753439
+    center_y: 556980.2365545667
+    split: validation
+  - center_x: 206974.34283187182
+    center_y: 543351.7960845912
+    split: validation
+  - center_x: 209513.68397162954
+    center_y: 556271.8293074933
+    split: evaluation
+  - center_x: 186424.90600000002
+    center_y: 550553.491
+    split: evaluation
+  - center_x: 208430.146
+    center_y: 551170.742
+    split: evaluation
+  sampling:
+    strategy: explicit_centers
+    seed: 20261209
+  geometry_normalization_m: 500
+  vocabulary_policy: fixed_thesis_domain_hard_oov
+augmentation:
+  profile: main_1.0x
+  views: 2
+training:
+  model: VM-semantic
+  seed: 555331312
+  peak_learning_rate: 0.001
+  temperature: 0.1
+  negative_exclusion_m: 750
+  ema: 0.999
+  queue_capacity: 8192
+  epochs: 2
+  updates_per_epoch: 1
+  validation_scenes: 2
+  patience: 4
+  nccl_p2p_disable: true
+  stop_after_epoch: null
+  validation_interval: 1
+  timeout_seconds: 600
+  warmup_epochs: 1
+inference:
+  split: evaluation
+  scenes: 3
+retrieval:
+  nonlocal_m: 0
+  top_k: 2
+  query_count: 3
+visualization:
+  palette: viridis

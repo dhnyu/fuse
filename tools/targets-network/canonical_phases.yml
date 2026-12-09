@@ -5,4 +5,4 @@ phases:
   - {id: Canonical, label: Canonical research pipeline, color: '#0369A1'}
 exact: {}
 rules:
-  - {phase: Canonical, pattern: '^(thesis_|producer_|e2e_|geographic_|inspector_)', future: false}
+  - {phase: Canonical, pattern: '^(thesis_|producer_|e2e_|geographic_|inspector_|dataset_|analysis_)', future: false}

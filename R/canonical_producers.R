@@ -1,6 +1,11 @@
 # Thesis 3.1–3.2: bounded raw-source pilot using accepted source converters.
 producer_settings <- function(path) {
   x <- yaml::read_yaml(path)
+  if (!is.null(x$dataset)) {
+    stopifnot(x$schema_version==1,x$dataset$width_m %in% c(250,500),x$dataset$crs==5186)
+    if(length(setdiff(names(x),c('schema_version','experiment_id','output_root','dataset','augmentation','training','inference','retrieval','visualization'))))stop('Unknown release configuration')
+    return(x)
+  }
   if (!is.null(x$dataset_id)) {
     stopifnot(setequal(names(x),c('dataset_id','output_root','width_m','centers')),x$width_m %in% c(250,500))
     return(x)

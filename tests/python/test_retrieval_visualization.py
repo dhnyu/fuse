@@ -183,13 +183,11 @@ def test_s11_number_only_seed_and_blocked_contract():
 
 
 def test_stage_isolation_and_no_stale_evaluation_target_names():
-    text=(ROOT/'_targets_evaluation.R').read_text()+(ROOT/'targets/s11_evaluation.R').read_text()
-    assert 's10_evaluation' not in text and 's11_evaluation_acceptance' in text
-    assert 's10_retrieval' not in text
-    stage=(ROOT/'targets/s10_retrieval_visualization.R').read_text()
-    assert 's09_training' not in stage and 's11_evaluation' not in stage
-    assert len(OFAT)==11 and len(COMPARISON)==17
-    assert not (ROOT/'targets/s10_evaluation.R').exists()
+    text=(ROOT/'targets/canonical_analysis.R').read_text()
+    assert 'analysis_MC' in text and 'analysis_Q' in text
+    assert 'dataset_checkpoint' not in text and 'thesis_training_smoke' not in text
+    assert not (ROOT/'_targets_evaluation.R').exists()
+    assert len(OFAT)==11 and len(COMPARISON)==17  # preserved legacy registry, not the canonical ten
 
 
 @pytest.fixture

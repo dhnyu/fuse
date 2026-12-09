@@ -31,7 +31,7 @@ canonical_run <- function(stage, request, python) {
   path <- readLines(response, warn=FALSE)
   stopifnot(length(path)==1L, file.exists(path), file.info(path)$size > 0)
   receipt <- jsonlite::read_json(path)
-  payloads <- switch(stage,prepare=vapply(receipt$result$files,function(x)x$path,character(1)),bank=vapply(receipt$result$files,function(x)x$path,character(1)),train=receipt$checkpoint,smoke=receipt$checkpoint,infer=c(receipt$result$embeddings,receipt$result$scene_ids),outputs=vapply(receipt$result$files,function(x)x$path,character(1)),character())
+  payloads <- switch(stage,accept=vapply(receipt$result$files,function(x)x$path,character(1)),resources=vapply(receipt$result$files,function(x)x$path,character(1)),augment=vapply(receipt$result$files,function(x)x$path,character(1)),queries=vapply(receipt$result$files,function(x)x$path,character(1)),prepare_release=vapply(receipt$result$files,function(x)x$path,character(1)),prepare=vapply(receipt$result$files,function(x)x$path,character(1)),bank=vapply(receipt$result$files,function(x)x$path,character(1)),train=receipt$checkpoint,smoke=receipt$checkpoint,infer=c(receipt$result$embeddings,receipt$result$scene_ids),outputs=vapply(receipt$result$files,function(x)x$path,character(1)),if(!is.null(receipt$result$files))vapply(receipt$result$files,function(x)x$path,character(1)) else character())
   stopifnot(all(file.exists(payloads)))
   c(path,payloads)
 }

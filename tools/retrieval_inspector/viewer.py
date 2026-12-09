@@ -36,6 +36,8 @@ def pages(query_path, model_path, ranking_paths, render_path, output):
     publish_bytes(output / "style.css", style)
     result = [str(output / "app.js"), str(output / "style.css")]
     links = []
+    threshold=queries['body'].get('nonlocal_minimum_m',2000)
+    nonlocal_label='Non-local ≥ 2 km' if threshold==2000 else f'Non-local ≥ {threshold:g} m'
     for query in queries["body"]["rows"]:
         qid = query["scene_id"]
         filename = f'query_{query["query_index"]:02d}.html'
@@ -44,7 +46,7 @@ def pages(query_path, model_path, ranking_paths, render_path, output):
                   '<title>S10 Retrieval Visualization</title><link rel="stylesheet" href="style.css">',
                   '<main><a href="index.html">All queries</a><h1>S10 Retrieval Visualization</h1>',
                   '<p>Qualitative inspection only. No model selection or changes to S09 or S11.</p>',
-                  '<label>Retrieval mode <select id="mode"><option value="standard">Standard</option><option value="nonlocal">Non-local ≥ 2 km</option></select></label>',
+                  f'<label>Retrieval mode <select id="mode"><option value="standard">Standard</option><option value="nonlocal">{nonlocal_label}</option></select></label>',
                   '<section class="query"><h2>Query ' + html.escape(qid) + '</h2>' + image(qid) + '</section>']
         group = None
         for model in models["body"]["models"]:

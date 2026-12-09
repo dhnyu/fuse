@@ -120,11 +120,13 @@ def training_learning_rate(update: int, peak: float, maximum_epochs: int = 200,
 
 
 class ExactScheduler:
-    def __init__(self, optimizer: torch.optim.Optimizer, peak: float, completed_updates: int = 0) -> None:
+    def __init__(self, optimizer: torch.optim.Optimizer, peak: float, completed_updates: int = 0, *, steps_per_epoch: int = 76, maximum_epochs: int = 200, warmup_epochs: int = 10) -> None:
         self.optimizer, self.peak, self.completed_updates = optimizer, float(peak), int(completed_updates)
+        if min(steps_per_epoch,maximum_epochs,warmup_epochs)<1:raise ValueError("Invalid schedule dimensions")
+        self.schedule=dict(steps_per_epoch=steps_per_epoch,maximum_epochs=maximum_epochs,warmup_epochs=warmup_epochs)
 
     def set_for_next_update(self) -> float:
-        value = training_learning_rate(self.completed_updates + 1, self.peak)
+        value = training_learning_rate(self.completed_updates + 1, self.peak, **self.schedule)
         for group in self.optimizer.param_groups:
             group["lr"] = value
         return value
@@ -133,9 +135,10 @@ class ExactScheduler:
         self.completed_updates += 1
 
     def state_dict(self) -> dict[str, Any]:
-        return {"completed_updates": self.completed_updates, "peak": self.peak}
+        return {"completed_updates": self.completed_updates, "peak": self.peak, "schedule": self.schedule}
 
     def load_state_dict(self, state: dict[str, Any]) -> None:
+        if "schedule" in state and state["schedule"]!=self.schedule:raise ValueError("scheduler dimensions mismatch")
         if float(state["peak"]) != self.peak:
             raise ValueError("scheduler peak mismatch")
         self.completed_updates = int(state["completed_updates"])

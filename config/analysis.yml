@@ -1,0 +1,42 @@
+schema_version: 1
+mode: thesis
+output_root: /mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis
+study_root: /mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119
+descriptor_root: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/descriptor_acceptance/accepted
+references:
+  q_root: /mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/dissertation_section_4_4/descriptor_comparison_v2/20261122_231401
+  umap_root: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/retrieval_publication/representation_analysis_fm_refresh/20261122_014105
+  spatial_root: /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/representation_analysis_supplementary/20261122_123750
+retrieval:
+  nonlocal_m: 2000
+  top_k: 10
+umap:
+  n_components: 2
+  n_neighbors: 30
+  min_dist: 0.1
+  metric: cosine
+  random_state: 20260904
+  transform_seed: 20260904
+  n_jobs: 1
+  init: spectral
+  low_memory: true
+  n_epochs: null
+spatial:
+  neighbors: [4, 8, 16]
+  components: 5
+  permutations: 999
+  seed: 20261122
+variogram:
+  edges_m: [0, 250, 500, 750, 1000, 2000, 3000, 5000, 10000, 20000, 30000]
+contrasts:
+  - [MC1, VM-all, VM-all-context]
+  - [MC2, VM-geographic, VM-geographic-context]
+  - [MC3, VM-semantic, VM-semantic-context]
+  - [MC4, VM-all-context, vm_all_semantic_context]
+  - [MC5, FM, fm_semantic_context]
+  - [MC6, VM-semantic-context, vm_all_semantic_context]
+  - [MC7, vm_all_semantic_context, fm_semantic_context]
+  - [MC8, VM-all-context, FM]
+visualization:
+  palette: viridis
+  contrast_palette: RdBu_r

@@ -1,0 +1,934 @@
+{
+  "status": "PASS WITH CONDITIONS",
+  "created": "2026-12-09T17:59:55.997376+09:00",
+  "start_commit": "6bfeb4d059ad094298acc1c5f71345042d7518ad",
+  "implementation_commit": "ba43b30e2c5de519fdb77249fae4ea0794509592",
+  "scientific_reference": {
+    "repository": "/members/dhnyu/dhnyu-masters-dissertation",
+    "commit": "886bc412db8f4046bcc3e4b912e4e4d6f3e7144c"
+  },
+  "gates": {
+    "research_and_user_preservation": "PASS",
+    "thesis_500m_configuration": "PASS",
+    "new_dataset_training": "PASS",
+    "new_bank_consumption": "PASS",
+    "training_only_and_validation_lineage": "PASS",
+    "identity_isolation": "PASS",
+    "current_analysis_MC1_MC8": "PASS",
+    "legacy_compatibility": "PASS",
+    "canonical_entrypoint": "PASS",
+    "historical_cleanup": "PASS",
+    "E2E_and_incremental": "PASS",
+    "no_severe_scientific_inconsistency": "PASS"
+  },
+  "releases": {
+    "500m": {
+      "store": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m_store",
+      "artifacts": {
+        "dataset_geography": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/geographic/af49968cfc011bec634a5d9ad8f3272e392742d7f19ac2e58d98fdf93225f164/receipt.json",
+          "sha256": "91a9a717f5406e77d26c9ed9d033588c7d9b9e9013a52740a80baec05509dadb"
+        },
+        "dataset_export": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/geographic/af49968cfc011bec634a5d9ad8f3272e392742d7f19ac2e58d98fdf93225f164/p3_members/a467673405252e004d7446b0da68a76020622ed4f4b212a35f3d19c2dba37bb0/export.json",
+          "sha256": "15dd334a21e8d921bfe7882cd3ab7ab7a144f9b4c17e2835ef2f596b62e6f921"
+        },
+        "dataset_acceptance": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/dataset_acceptance/74e13cdb0be02fd37349fab465487284a92f40fd7be9a8ff4aca2c619ce6a3ad/receipt.json",
+          "sha256": "ae7bae3da1a87847f4dafc710d472ffea9d62669a0e7995f596265fa2950cf2a"
+        },
+        "dataset_resources": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/training_resources/268c62a233706e745832829fea24f78b94d62d38f6d73d3cc49612bbd689f730/receipt.json",
+          "sha256": "b072a840f91592e2b7c45177b30708ce74ee2883ef84ac4920a05f693ac069e8"
+        },
+        "dataset_bank": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/release_bank/abb79d2f965e01471727d1638f6495a336f5008eb17978b69d4184798896d5f4/receipt.json",
+          "sha256": "72b384110d5d0f2a79bd4db38dc76fac350eb6851d5dc30810db3ca658cb00c3"
+        },
+        "dataset_queries": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/release_queries/020dad62433a91cd78d4488f97bf19d490182ca5b3908a080e3b8c823ccba249/receipt.json",
+          "sha256": "3ae5c69b96c81b90f47234701d1ffb506ee5c47a71369285b78ea56b4acb6cb0"
+        },
+        "dataset_prepared": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/prepared_dataset/5e04d819264d904a794d57a129a0efc079fb29c3d9fb1f13639be970fec75c37/receipt.json",
+          "sha256": "aed12be11c5becacb4372ea48005aa3afe66183d4f991e9fa0fcb2276f76a9ef"
+        },
+        "dataset_checkpoint": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/training/8e270470d6f4bcf344eda33fd731797c0b838d0546a862eb42649c570005ed6d/selected.json",
+          "sha256": "4e7f9b5ad9e7e9f7bd8118a3021462555a5782f4532f04bd5d6a47f0c00b073e"
+        },
+        "dataset_embeddings": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/fresh_embeddings/5e4b008655aabd85b7f55250cd7cb402b1271cd9898f5473f195412846d3c566/receipt.json",
+          "sha256": "1f1ff12956c1eb6b4f9dd38745e9b1bbacd3631490bfb05a8522038fbddef330"
+        },
+        "dataset_descriptors": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/release_descriptors/752b3cc1a38b710aebdbed8fee6fc27776a972db39658d6617792f5d014af130/descriptors.json",
+          "sha256": "c0ed2cc82b4562ea5b4daa3a13351cf4c10ba56596e9f9429c84fbe3afa3ffde"
+        },
+        "dataset_retrieval": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/retrieval/e87d1e9f33550338facaa7ad4afddf8341016b2c865a80903b034876e3a12270/receipt.json",
+          "sha256": "f77d684f15d72f372c68745f15ce1d242be08895b92926f09242cbd3b3d1e707"
+        },
+        "dataset_inspector": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/500m/inspector_bundle/a620e1cd79e76dc18aec11701050601de6fb49dd29e1e02636ad43eaa1853404/receipt.json",
+          "sha256": "15ee9376abe03c5bae67eb2478f819d94d68152f0ce8957b755e75504ce359ee"
+        }
+      },
+      "targets": 34,
+      "edges": 75,
+      "outdated": [],
+      "training": {
+        "model": "VM-semantic",
+        "scheduler": {
+          "steps_per_epoch": 1,
+          "maximum_epochs": 2,
+          "warmup_epochs": 1
+        },
+        "selected_sha256": "c67e1f02f15b6e2873865816e51253e9241def49fccb2dcb3dbcd47dbe9cd00d",
+        "peak_VRAM_bytes": 373699584,
+        "legacy": false,
+        "epochs": 2
+      }
+    },
+    "250m": {
+      "store": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m_store",
+      "artifacts": {
+        "dataset_geography": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/geographic/184ee23c966717f7b6d2ff3b329734cc94e0900d6f988287bd199934305eb214/receipt.json",
+          "sha256": "0601859c255a177817f0a9e4c1eb80bf6dcc76a05ebae9cb1f44f6e59a0383a9"
+        },
+        "dataset_export": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/geographic/184ee23c966717f7b6d2ff3b329734cc94e0900d6f988287bd199934305eb214/p3_members/249e70f69154c957757c0f8f169383d308f6c0232e6e39ba9e4e97c4f34065e5/export.json",
+          "sha256": "7f76d13ba39b5415b5f26d64146873c4f2aa5533eb5cb85b93b04bed3a3da27f"
+        },
+        "dataset_acceptance": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/dataset_acceptance/18235084be50fa2f59df57ff3de64b8e9339730e8e3951c81c6e3c10e4a6693b/receipt.json",
+          "sha256": "da177b47f2f7b652ed833baa85ca541215eda1ad134c6b6d7a7d129bdfb34715"
+        },
+        "dataset_resources": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/training_resources/f291ee4ace0c4cb2aa33dcd92559d92c14c91ec87e6db430b34658ff06b57689/receipt.json",
+          "sha256": "44089f0c28b0d5e566dd30648bd434b6d2128526f905127012cbdb1d035e3d4d"
+        },
+        "dataset_bank": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/release_bank/0abdc1681564847a45fc4cff767e45a7efb7de21918b3dc03fc8b34a7be76dd5/receipt.json",
+          "sha256": "7ee769f476bd827e3de80dd35b71163565c94bfe9b8af4f7ec32e351d5c3ae7c"
+        },
+        "dataset_queries": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/release_queries/4a7655c25528b54c04f4aeff1299fd0fa0b232c2d796a49aa59ad83b00144602/receipt.json",
+          "sha256": "918b37bf6567f226be25040ae4ad993b206974bb4fd04e85a0fc06e8230b5d5b"
+        },
+        "dataset_prepared": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/prepared_dataset/a75abadb490ad70864e1479fbab5d0c53dd44cab041aeb5d729dca2df9222b9e/receipt.json",
+          "sha256": "e33ad1f1c8d84be29914c393bb76c996b4129aeebb6d68ecb7c5cb896c041444"
+        },
+        "dataset_checkpoint": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/training/7d2630a8eb8b7cf836e9d189cd977d0c08459080b8f7035030150f3880fbc5a4/selected.json",
+          "sha256": "a93ed85973e0064ba857c9c3d7626a7c15ea95440f578c0b09684d21a0eb9022"
+        },
+        "dataset_embeddings": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/fresh_embeddings/16e2356523418a2c17fa1dcc702d286cbc49418f8162238b8c01d7e1110b7605/receipt.json",
+          "sha256": "a9f059b7dde88909a5138714733b5fef10983bc00b75813fb66136fa41e44318"
+        },
+        "dataset_descriptors": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/release_descriptors/34315f140d4214525fc5e0f0664e4314a48bc94e5277bdc034acef35c7733c24/descriptors.json",
+          "sha256": "430e8c24de0cc71059156fdc39785489b0c4d946a562c93caad21a1a43698f7e"
+        },
+        "dataset_retrieval": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/retrieval/bb0f688279a43ffb3c2b4ce19ae82d80242ffe0b14f469246424a95166b00837/receipt.json",
+          "sha256": "d678b67e70363c496009ea983b8dd53bd0a5ab596114130264bb13e981a34843"
+        },
+        "dataset_inspector": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/inspector_bundle/e6711eaa25967cf6f8e0a2b11c20b80601c4551bd1ffe6ee72837079de5e1022/receipt.json",
+          "sha256": "40abedc6e043e4f8de1086d8926ae0d6a7fde57a2a6950e5e91f1de6f2133d20"
+        }
+      },
+      "targets": 34,
+      "edges": 75,
+      "outdated": [],
+      "training": {
+        "model": "VM-semantic",
+        "scheduler": {
+          "steps_per_epoch": 1,
+          "maximum_epochs": 2,
+          "warmup_epochs": 1
+        },
+        "selected_sha256": "738e634a67f9214d945e05ed67e1ae1024de006c7680f4a17373bfb94704b11b",
+        "peak_VRAM_bytes": 164603904,
+        "legacy": false,
+        "epochs": 2
+      }
+    },
+    "split": {
+      "store": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/split_store",
+      "artifacts": {
+        "dataset_geography": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/split/geographic/7b872e60423268e179fac8f167112051e57f53563b437560ab458fd859545873/receipt.json",
+          "sha256": "bbddbc3b86f85886fb784336aceec0f34bdb0578c2932d679f65ceaa01d93de7"
+        },
+        "dataset_export": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/split/geographic/7b872e60423268e179fac8f167112051e57f53563b437560ab458fd859545873/p3_members/9d976a3aed7f6b290b25e9378a38e4e12457de31b947369bdd1c844f1c2b8d43/export.json",
+          "sha256": "e9db4828b672000c7f4dbb6c4d80f1dd40f21726acab902e88ed544b6c5caa94"
+        },
+        "dataset_acceptance": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/split/dataset_acceptance/9eaddc846b40578f3c5f9ef74ad78679c5b4716496004560444b96cc0575702a/receipt.json",
+          "sha256": "1c394fc6cc82fc6a21bc0be2b1e3b11437ea91256fd502763173d93c1e6103db"
+        },
+        "dataset_resources": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/split/training_resources/fd863e763bcf232e36a71bc216fee0f258ba46c71e40c273e58327aa93ac964e/receipt.json",
+          "sha256": "1764d1fb532176ca77b120f5705f0a9ef6c0f33184dd1b4915e4441968e6df23"
+        },
+        "dataset_queries": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/split/release_queries/675b38d8458c35628fb55c7f258386164ecf61985614b0fc61fcde11e163c00c/receipt.json",
+          "sha256": "7374371be98df59468a2c3d32add7de9265755cd7f422af2c990c8d23e2855a5"
+        },
+        "dataset_descriptors": {
+          "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/split/release_descriptors/2af8188cc1806a5746ebf953c5c45e69913054d36bf728a93544e5ad09b980cc/descriptors.json",
+          "sha256": "c7457a5e3c0c408efd3f3951f194281aed6dfcdd8c9b1c7dbf66948df3a48f16"
+        }
+      },
+      "targets": 34,
+      "edges": 75,
+      "outdated": [
+        "dataset_embeddings",
+        "dataset_inspector",
+        "dataset_evaluation_sources",
+        "dataset_training_sources",
+        "dataset_visualization_config",
+        "dataset_retrieval_config",
+        "dataset_augmentation_config",
+        "dataset_bank",
+        "dataset_inspector_sources",
+        "dataset_inference_sources",
+        "dataset_retrieval",
+        "dataset_checkpoint",
+        "dataset_prepared",
+        "dataset_inference_config",
+        "dataset_training_config",
+        "dataset_outputs"
+      ]
+    }
+  },
+  "analysis": {
+    "analysis_inputs": {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis/analysis_inputs/7c13d38e8e74d63229797a6c38df5ac1ca44dd7c085bb832f9dc601fd8bfe99b/receipt.json",
+      "sha256": "c6902cad79855b5c10443edbbc1d7f70765a4e0134a930e6a583830d596dc2f4",
+      "metrics": {}
+    },
+    "analysis_rankings": {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis/rankings/0300ff2db3385f632c7c68d1fe7dde45c73ffba803dd134f92646056e9c97daa/receipt.json",
+      "sha256": "d8a22b19a3d020fbd82ae433da56a3bdc70573279dcdac5300e56c54b1523ed3",
+      "metrics": {}
+    },
+    "analysis_random": {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis/random_expectation/ff617c756a9fed4ce33f36eb72cb17bedd82011bd97c2a321f4cafbb40295862/receipt.json",
+      "sha256": "0423c12247ad4fe1103f1718f669bf501f03b35c74b204412f68754c8fdf81c8",
+      "metrics": {}
+    },
+    "analysis_Q": {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis/descriptor_Q/56286fd56e8fc1d1f1ada77b4a41564a5038ba722d13a2ed4c66eacd2111699f/receipt.json",
+      "sha256": "71eb4d9c61e4d40b697f2b0e4ffd47499618a89167daee6c4946795318164bf2",
+      "metrics": {
+        "max_median_Q_error": 5.551115123125783e-16
+      }
+    },
+    "analysis_MC": {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis/contrasts/603625c4223b4c61db96cf70501e2efbd18d93c052226ac8d04dc106da080af1/receipt.json",
+      "sha256": "7f60ec6e2faded7bbda8460a77223a7683e88be5ac5c8b3067542665b80e8ec2",
+      "metrics": {
+        "comparisons": 176,
+        "max_median_delta_error": 2.0729945537922845e-16
+      }
+    },
+    "analysis_umap": {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis/umap/3734245c0e49e934480bd5a299119fe3174b400ae7c3d1cdf1b61c6919d1c41d/receipt.json",
+      "sha256": "5731d53039404fbca30ce8f3d9175f56f25b458391bf316bc825d009f2186be3",
+      "metrics": {
+        "reference_exact": true
+      }
+    },
+    "analysis_spatial": {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis/spatial/6bf47610ed46ee5f464df91f0c3685c27acce2c76836d5aa7d28d5771a422367/receipt.json",
+      "sha256": "45603269a0b0c96712728c5d8237a4608c5d639cf7156aa97aea04b23e78dda5",
+      "metrics": {
+        "max_moran_error": 5.551115123125783e-17
+      }
+    },
+    "analysis_variogram": {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis/variogram/bac47badb23b39da32ad409f62cd5d25ad08097c9fcfd33b0767b60deb4b63af/receipt.json",
+      "sha256": "6ed2dab65224e194499ed60673431722acb865323e9ff842464cb06c755421b4",
+      "metrics": {
+        "pairs": 40495500,
+        "max_mean_error": 1.1102230246251565e-16
+      }
+    },
+    "analysis_figures": {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/thesis_analysis/research_outputs/b02c2d1b599146b3b734490971ac3a305966a4e60e66eb51a6186de41efaf3fd/receipt.json",
+      "sha256": "307288a2716a0a7a7863943228bab63b679593c35b4a9f3f6c91d966b012b6e1",
+      "metrics": {}
+    }
+  },
+  "analysis_scope": {
+    "models": 10,
+    "queries": 9000,
+    "descriptors": 22,
+    "paired_contrasts": 8,
+    "paired_contrast_descriptor_rows": 176,
+    "variogram_unordered_pairs": 40495500,
+    "approved_thesis_SVG": "verified reuse; numeric summaries freshly rendered"
+  },
+  "release_QC": {
+    "500m": {
+      "status": "PASS",
+      "scene_count": 37,
+      "splits": {
+        "training": 32,
+        "validation": 2,
+        "evaluation": 3
+      },
+      "training_only_refit_exact": true,
+      "training_resource_sha256": "7f569009eba1e1dd73f94f81bcdd363537e97daec7a733dd473e9c214f074cb9",
+      "width_m": 500,
+      "window_area_m2": 250000,
+      "landcover_cell_area_m2": 25.0,
+      "geometry_normalization_m": 500,
+      "validation_queries": 4,
+      "overlap_pairs": {
+        "training_validation": 0,
+        "evaluation_training": 1,
+        "evaluation_validation": 0
+      },
+      "spatial_independence_claimed": false
+    },
+    "250m": {
+      "status": "PASS",
+      "scene_count": 37,
+      "splits": {
+        "training": 32,
+        "validation": 2,
+        "evaluation": 3
+      },
+      "training_only_refit_exact": true,
+      "training_resource_sha256": "ab806b54c66d5cf1900d99d49f0cab82056380809cec21edd54701b66d53976d",
+      "width_m": 250,
+      "window_area_m2": 62500,
+      "landcover_cell_area_m2": 6.25,
+      "geometry_normalization_m": 250,
+      "validation_queries": 4,
+      "overlap_pairs": {
+        "training_validation": 0,
+        "evaluation_training": 0,
+        "evaluation_validation": 0
+      },
+      "spatial_independence_claimed": false
+    },
+    "split": {
+      "status": "PASS",
+      "scene_count": 37,
+      "splits": {
+        "training": 32,
+        "validation": 2,
+        "evaluation": 3
+      },
+      "training_only_refit_exact": true,
+      "training_resource_sha256": "72b82166a2118c7e9e991609aac61900451225bc03670ef0ed6e40513c3e620e",
+      "width_m": 250,
+      "window_area_m2": 62500,
+      "landcover_cell_area_m2": 6.25,
+      "geometry_normalization_m": 250,
+      "validation_queries": 4,
+      "overlap_pairs": {
+        "training_validation": 0,
+        "evaluation_training": 0,
+        "evaluation_validation": 0
+      },
+      "spatial_independence_claimed": false
+    },
+    "split_change": {
+      "status": "PASS",
+      "same_scene_ids": true,
+      "changed_training_population": true,
+      "changed_training_statistics": true
+    }
+  },
+  "incremental": {
+    "no_change": {
+      "status": "PASS",
+      "expected_payloads": [],
+      "observed_payloads": [],
+      "executed": [],
+      "outdated": [],
+      "wall_seconds": 2.6298,
+      "expected_error": false,
+      "error": {}
+    },
+    "missing_prepared": {
+      "status": "PASS",
+      "expected_payloads": "dataset_prepared",
+      "observed_payloads": "dataset_prepared",
+      "executed": "dataset_prepared",
+      "outdated": [
+        "dataset_embeddings",
+        "dataset_inspector",
+        "dataset_retrieval",
+        "dataset_checkpoint",
+        "dataset_prepared",
+        "dataset_outputs"
+      ],
+      "wall_seconds": 7.2626,
+      "expected_error": false,
+      "error": {}
+    },
+    "failure_propagation": {
+      "status": "PASS",
+      "expected_payloads": [],
+      "observed_payloads": "dataset_checkpoint",
+      "executed": [
+        "dataset_config_file",
+        "dataset_config",
+        "dataset_release_config",
+        "dataset_visualization_config",
+        "dataset_inference_config",
+        "dataset_augmentation_config",
+        "dataset_retrieval_config",
+        "dataset_output_root",
+        "dataset_geo_config",
+        "dataset_training_config",
+        "dataset_checkpoint"
+      ],
+      "outdated": [
+        "dataset_embeddings",
+        "dataset_inspector",
+        "dataset_resources",
+        "dataset_geography",
+        "dataset_geo_inputs",
+        "dataset_visualization_config",
+        "dataset_geo_config",
+        "dataset_config_file",
+        "dataset_retrieval_config",
+        "dataset_output_root",
+        "dataset_acceptance",
+        "dataset_augmentation_config",
+        "dataset_bank",
+        "dataset_retrieval",
+        "dataset_checkpoint",
+        "dataset_prepared",
+        "dataset_config",
+        "dataset_inference_config",
+        "dataset_training_config",
+        "dataset_outputs",
+        "dataset_queries",
+        "dataset_export",
+        "dataset_descriptors",
+        "dataset_release_config"
+      ],
+      "wall_seconds": 7.6223,
+      "expected_error": true,
+      "error": "Error in tar_make():\n  Canonical Python stage failed: train; logs/20261209_1756_train_3ed683e05af8b.log\nTraceback (most recent call last):\n  File \"/members/dhnyu/fuse/python/canonical_pipeline.py\", line 9, in <module>\n    result=getattr(importlib.import_module(modules[a.stage]),a.stage)(json.loads(Path(a.request).read_text()))\n  File \"/members/dhnyu/fuse/python/canonical_training.py\", line 42, in train\n    binding=training_binding(request);cfg=request['config']['training']\n  File \"/members/dhnyu/fuse/python/canonical_training.py\", line 35, in training_binding\n    if schedule['warmup_epochs']>schedule['maximum_epochs']:raise ValueError('Specify a valid warmup for the new dataset schedule')\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Specify a valid warmup for the new dataset schedule\n  See https://books.ropensci.org/targets/debugging.html"
+    },
+    "failure_recovery": {
+      "status": "PASS",
+      "expected_payloads": "dataset_checkpoint",
+      "observed_payloads": "dataset_checkpoint",
+      "executed": [
+        "dataset_config_file",
+        "dataset_config",
+        "dataset_release_config",
+        "dataset_visualization_config",
+        "dataset_inference_config",
+        "dataset_augmentation_config",
+        "dataset_retrieval_config",
+        "dataset_output_root",
+        "dataset_geo_config",
+        "dataset_training_config",
+        "dataset_checkpoint"
+      ],
+      "outdated": [
+        "dataset_embeddings",
+        "dataset_inspector",
+        "dataset_resources",
+        "dataset_geography",
+        "dataset_geo_inputs",
+        "dataset_visualization_config",
+        "dataset_geo_config",
+        "dataset_config_file",
+        "dataset_retrieval_config",
+        "dataset_output_root",
+        "dataset_acceptance",
+        "dataset_augmentation_config",
+        "dataset_bank",
+        "dataset_retrieval",
+        "dataset_checkpoint",
+        "dataset_prepared",
+        "dataset_config",
+        "dataset_inference_config",
+        "dataset_training_config",
+        "dataset_outputs",
+        "dataset_queries",
+        "dataset_export",
+        "dataset_descriptors",
+        "dataset_release_config"
+      ],
+      "wall_seconds": 7.6727,
+      "expected_error": false,
+      "error": {}
+    },
+    "final_no_change": {
+      "status": "PASS",
+      "expected_payloads": [],
+      "observed_payloads": [],
+      "executed": [],
+      "outdated": [],
+      "wall_seconds": 2.5773,
+      "expected_error": false,
+      "error": {}
+    }
+  },
+  "fourier": {
+    "status": "PASS",
+    "changed": "minimum_radial_frequency 1 -> 1.1",
+    "executed": [
+      "dataset_config_file",
+      "dataset_config",
+      "dataset_release_config",
+      "dataset_visualization_config",
+      "dataset_inference_config",
+      "dataset_augmentation_config",
+      "dataset_retrieval_config",
+      "dataset_output_root",
+      "dataset_geo_config",
+      "dataset_acceptance",
+      "dataset_resources",
+      "dataset_queries",
+      "dataset_training_config",
+      "dataset_bank",
+      "dataset_prepared",
+      "dataset_checkpoint",
+      "dataset_embeddings",
+      "dataset_retrieval",
+      "dataset_outputs",
+      "dataset_inspector"
+    ],
+    "reused": [
+      "dataset_training_sources",
+      "dataset_inference_sources",
+      "dataset_python",
+      "dataset_descriptor_sources",
+      "dataset_taxonomy",
+      "dataset_sources",
+      "dataset_export_sources",
+      "dataset_geo_sources",
+      "dataset_inspector_sources",
+      "dataset_evaluation_sources",
+      "dataset_geo_inputs",
+      "dataset_geography",
+      "dataset_descriptors",
+      "dataset_export"
+    ],
+    "old_selected": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/training/5d4b8cffaf0b7e1038d2ff946d40aad156cff0c068a7c5ef2f7a158e3f53c5c8/selected.json",
+    "new_selected": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/250m/training/12b4579de508d8f509bc394e5c2f61edc6c063d288be71c1f4f4692ebca2be40/selected.json",
+    "seconds": 35.6823
+  },
+  "analysis_palette": {
+    "status": "PASS",
+    "expected": "analysis_figures",
+    "observed_payloads": "analysis_figures",
+    "executed": [
+      "analysis_config_file",
+      "analysis_config",
+      "analysis_input_config",
+      "analysis_spatial_config",
+      "analysis_variogram_config",
+      "analysis_reference_validation",
+      "analysis_umap_config",
+      "analysis_contrast_config",
+      "analysis_reference_config",
+      "analysis_output_root",
+      "analysis_retrieval_config",
+      "analysis_visualization_config",
+      "analysis_figures"
+    ],
+    "seconds": 4.7464
+  },
+  "analysis_bins": {
+    "status": "PASS",
+    "scope": "3 actual fresh-release embeddings; production variogram kernel in isolated test DAG",
+    "expected": [
+      "bins_file",
+      "bins",
+      "variogram"
+    ],
+    "executed": [
+      "bins_file",
+      "bins",
+      "variogram"
+    ],
+    "seconds": 0.9579
+  },
+  "analysis_no_change": {
+    "status": "PASS",
+    "completed": 0,
+    "seconds": 0.9618
+  },
+  "resume": {
+    "status": "PASS",
+    "checks": [
+      {
+        "rank": 0,
+        "state": "online",
+        "exact": true
+      },
+      {
+        "rank": 0,
+        "state": "target",
+        "exact": true
+      },
+      {
+        "rank": 0,
+        "state": "optimizer",
+        "exact": true
+      },
+      {
+        "rank": 0,
+        "state": "scheduler_state",
+        "exact": true
+      },
+      {
+        "rank": 0,
+        "state": "queue",
+        "exact": true
+      },
+      {
+        "rank": 0,
+        "state": "rng",
+        "exact": true
+      },
+      {
+        "rank": 0,
+        "state": "update",
+        "exact": true
+      },
+      {
+        "rank": 0,
+        "state": "epoch",
+        "exact": true
+      },
+      {
+        "rank": 0,
+        "state": "wait",
+        "exact": true
+      },
+      {
+        "rank": 1,
+        "state": "online",
+        "exact": true
+      },
+      {
+        "rank": 1,
+        "state": "target",
+        "exact": true
+      },
+      {
+        "rank": 1,
+        "state": "optimizer",
+        "exact": true
+      },
+      {
+        "rank": 1,
+        "state": "scheduler_state",
+        "exact": true
+      },
+      {
+        "rank": 1,
+        "state": "queue",
+        "exact": true
+      },
+      {
+        "rank": 1,
+        "state": "rng",
+        "exact": true
+      },
+      {
+        "rank": 1,
+        "state": "update",
+        "exact": true
+      },
+      {
+        "rank": 1,
+        "state": "epoch",
+        "exact": true
+      },
+      {
+        "rank": 1,
+        "state": "wait",
+        "exact": true
+      }
+    ],
+    "selected": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/resume/resumed/training/45f9559729b99a7981b512c4ecec7a96a2c2860f3ea536df8170eef962212fb7/selected.json",
+    "reference": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/resume/reference/training/45f9559729b99a7981b512c4ecec7a96a2c2860f3ea536df8170eef962212fb7/selected.json",
+    "resume_boundary": "complete epoch",
+    "mid_epoch_bitwise_guarantee": false
+  },
+  "inspector_consistency": {
+    "status": "PASS",
+    "ranking_positions_exact": 1800000,
+    "scope": "full 10-model native Inspector vs canonical Standard/Non-local rankings"
+  },
+  "environment": {
+    "R": {
+      "R": "R version 4.5.3 (2026-03-11)",
+      "executable": "/members/dhnyu/.conda/envs/rgeo/bin/Rscript",
+      "sf": {
+        "GEOS": "3.14.1",
+        "GDAL": "3.12.2",
+        "proj.4": "9.7.1",
+        "GDAL_with_GEOS": "true",
+        "USE_PROJ_H": "true",
+        "PROJ": "9.7.1"
+      },
+      "packages": {
+        "targets": "1.12.0",
+        "crew": "1.3.0",
+        "sf": "1.1.0",
+        "terra": "1.9.11",
+        "arrow": "22.0.0",
+        "data.table": "1.17.8"
+      }
+    },
+    "python": {
+      "python": "/members/dhnyu/.conda/envs/rgeo/bin/python",
+      "version": "3.14.0 | packaged by conda-forge | (main, Oct 22 2025, 23:24:08) [GCC 14.3.0]",
+      "packages": {
+        "torch": "2.12.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "zarr": "3.1.6",
+        "umap-learn": "0.5.9.post2",
+        "scikit-learn": "1.7.2"
+      },
+      "cuda": "13.0",
+      "gpus": "NVIDIA RTX A6000, 595.45.04, 49140 MiB, 0 MiB, 0 %\nNVIDIA RTX A6000, 595.45.04, 49140 MiB, 0 MiB, 2 %\n",
+      "isolated_restore": "NOT RUN"
+    }
+  },
+  "tests": {
+    "final_python_cases": 55,
+    "earlier_phase4_python_cases": 57,
+    "overlap_not_summed": true,
+    "R_spatial_test_cases": 13,
+    "R_spatial_assertions": 34,
+    "R_analysis_cases": 1,
+    "parse": "PASS",
+    "tar_validate": "PASS"
+  },
+  "metrics": {
+    "tracked_before": 1133,
+    "tracked_after_implementation": 1146,
+    "root_entrypoints_before": 9,
+    "root_entrypoints_after": 8,
+    "canonical_research_entrypoints": 1,
+    "removed_this_phase": 3,
+    "removed_LOC": 82,
+    "source_scope": "Conservative local-import closure plus explicit prior R/CLI source union; not a complete dynamic-import proof.",
+    "Python_before": {
+      "files": 52,
+      "LOC": 12750
+    },
+    "Python_after": {
+      "files": 55,
+      "LOC": 13191
+    },
+    "R_before": {
+      "files": 19,
+      "LOC": 4214
+    },
+    "R_after": {
+      "files": 22,
+      "LOC": 4379
+    },
+    "Python_closure": [
+      "python/ablation10_models.py",
+      "python/ablation10_pipeline.py",
+      "python/ablation10_runtime.py",
+      "python/ablation5_models.py",
+      "python/ablation8_models.py",
+      "python/artifact_protocol.py",
+      "python/augmentation_bank.py",
+      "python/augmentation_rng.py",
+      "python/canonical_analysis.py",
+      "python/canonical_config.py",
+      "python/canonical_dataset.py",
+      "python/canonical_evaluation.py",
+      "python/canonical_identity.py",
+      "python/canonical_inference.py",
+      "python/canonical_inspector.py",
+      "python/canonical_pipeline.py",
+      "python/canonical_prepared.py",
+      "python/canonical_producers.py",
+      "python/canonical_training.py",
+      "python/checkpoint_resolution.py",
+      "python/current_methodology.py",
+      "python/fixed_queries.py",
+      "python/model_data.py",
+      "python/model_families.py",
+      "python/representation_analysis.py",
+      "python/retrieval_artifacts.py",
+      "python/retrieval_geometry.py",
+      "python/retrieval_inference.py",
+      "python/retrieval_lineage.py",
+      "python/retrieval_originals.py",
+      "python/retrieval_ranking.py",
+      "python/retrieval_render.py",
+      "python/rotating_padding_sampler.py",
+      "python/s11_artifacts.py",
+      "python/s11_descriptors.py",
+      "python/scene_encoder.py",
+      "python/scene_model.py",
+      "python/training_acceptance.py",
+      "python/training_bundle.py",
+      "python/training_cache_storage.py",
+      "python/training_configuration.py",
+      "python/training_controller.py",
+      "python/training_family_inputs.py",
+      "python/training_finalization.py",
+      "python/training_geometry_cache.py",
+      "python/training_identity.py",
+      "python/training_ledger.py",
+      "python/training_prepared_cache.py",
+      "python/training_replay.py",
+      "python/training_runtime_inputs.py",
+      "python/training_runtime_provenance.py",
+      "python/training_schema.py",
+      "python/training_support.py",
+      "python/training_worker.py",
+      "scripts/retrieval10/build.py"
+    ],
+    "R_closure": [
+      "R/canonical_dataset.R",
+      "R/canonical_geography.R",
+      "R/canonical_pipeline.R",
+      "R/canonical_producers.R",
+      "R/config_paths.R",
+      "R/contracts.R",
+      "R/io_spatial.R",
+      "R/preprocessing_utils.R",
+      "R/raster_observations.R",
+      "R/s11_p3_reader.R",
+      "R/scene_descriptors.R",
+      "R/scene_index_support.R",
+      "R/spatial_membership.R",
+      "R/spatial_relations.R",
+      "R/vector_observations.R",
+      "_targets.R",
+      "scripts/preprocess/02_road.R",
+      "scripts/run_pipeline.R",
+      "scripts/s11_descriptor_worker.R",
+      "targets/canonical_analysis.R",
+      "targets/canonical_dataset.R",
+      "targets/canonical_research.R"
+    ],
+    "tracked_after_deliverables": 1150
+  },
+  "pilot_registry": [
+    {
+      "id": "P01",
+      "readiness": "READY",
+      "scope": "Source IDs and observations available; audit is a separate experiment."
+    },
+    {
+      "id": "P02",
+      "readiness": "READY WITH SMALL EXTENSION",
+      "scope": "Export a random-initialized encoder checkpoint."
+    },
+    {
+      "id": "P03",
+      "readiness": "READY WITH SMALL EXTENSION",
+      "scope": "Adapt existing descriptors to a baseline similarity representation."
+    },
+    {
+      "id": "P04",
+      "readiness": "READY WITH SMALL EXTENSION",
+      "scope": "Expose post-projection inference; existing default is pre-projection."
+    },
+    {
+      "id": "P05",
+      "readiness": "READY WITH SMALL EXTENSION",
+      "scope": "Add the specific confounding analysis."
+    },
+    {
+      "id": "P06",
+      "readiness": "READY",
+      "scope": "Exploratory analysis threshold configuration."
+    },
+    {
+      "id": "P07",
+      "readiness": "READY",
+      "scope": "Explicit footprints/splits and overlap QC; no spatial independence assumed."
+    },
+    {
+      "id": "P08",
+      "readiness": "READY WITH SMALL EXTENSION",
+      "scope": "External outcomes and downstream analysis; preserve independent user workflow."
+    },
+    {
+      "id": "P09",
+      "readiness": "READY WITH SMALL EXTENSION",
+      "scope": "Supply prediction targets and estimator."
+    },
+    {
+      "id": "P10",
+      "readiness": "READY",
+      "scope": "Explicit holdout scene splits supported; scientific holdout design remains to be chosen."
+    },
+    {
+      "id": "P11",
+      "readiness": "READY",
+      "scope": "250/500 m technical chain; no 100 m support or scientific scale validation."
+    },
+    {
+      "id": "P12",
+      "readiness": "BLOCKED",
+      "scope": "Current source adapter verifies Seoul; additional city coverage/contract required."
+    },
+    {
+      "id": "P13",
+      "readiness": "READY WITH SMALL EXTENSION",
+      "scope": "Existing Fourier parameters exposed; add diagnostic exports/alternative encoder."
+    },
+    {
+      "id": "P14",
+      "readiness": "READY WITH SMALL EXTENSION",
+      "scope": "Implement and validate the new pooling method."
+    },
+    {
+      "id": "P15",
+      "readiness": "READY WITH SMALL EXTENSION",
+      "scope": "Existing Main/weak/strong, temperature/exclusion controls supported; new algorithms need kernels."
+    }
+  ],
+  "limitations": [
+    "Preprocessed-source E2E-B, not nationwide raw-ZIP regeneration.",
+    "Fresh training pilots use VM-semantic, 32/2/3 scenes and two one-update epochs; not thesis performance reproduction.",
+    "500 m technical pilot has one evaluation/training overlap pair; no spatial independence claim.",
+    "Domain semantic taxonomy explicitly frozen; learned numerical/P4 resources training-only.",
+    "New-release Inspector uses the native S10 consumer, not the full Composite C publication UI.",
+    "Epoch-boundary exact resume only; mid-epoch bitwise resume NOT RUN.",
+    "New raw-input mutation fixture NOT RUN this phase; prior source-identity tests reused.",
+    "No new full-gallery inference or ten-model full retraining; verified legacy embeddings reused.",
+    "Full isolated environment restore NOT RUN.",
+    "Historical entrypoints retained for maintenance, pinned source identities or user-owned downstream dependencies."
+  ],
+  "promotion": {
+    "ready": true,
+    "decision": "PASS WITH CONDITIONS",
+    "local_main_before": "88c3f19a259a2c095df23f9c1fd04b62b80af888",
+    "remote_main_before": "88c3f19a259a2c095df23f9c1fd04b62b80af888",
+    "main_is_ancestor": true,
+    "main_only_commits": 0,
+    "branch_protected": false,
+    "strategy": "fast-forward in separate clean worktree; normal non-force push",
+    "execution": "pending integration verification; final receipt records actual local/remote outcome"
+  },
+  "report": "reports/20261209_1801_phase4_final_migration.md"
+}

@@ -1,3 +1,5 @@
+Latest Phase 4 status: **PASS WITH CONDITIONS; required promotion gates passed**. See [final migration report](../../reports/20261209_1801_phase4_final_migration.md) and [machine-readable evidence](phase4_results.json) for actual local/remote integration status. Earlier phase results below are historical.
+
 Latest Phase 3 status: **PARTIAL; main promotion blocked**. See [Phase 3 execution report](../../reports/20261209_1654_phase3_connected_pipeline.md) and [machine-readable evidence](phase3_results.json). The content below records the earlier Phase 2 scope.
 
 # Phase 2 final status

@@ -1,75 +1,90 @@
-## Canonical research pipeline (Phase 3)
+## Canonical research pipeline
 
-`_targets.R` is the common research entrypoint. The default adopts verified
-thesis assets; it launches no raw-data rebuild, GPU training or smoke test.
-`config/thesis_pipeline.yml` specifies all **9,000** evaluation queries.
-The six-query runs below are functional pilots, not thesis performance results.
+`_targets.R` is the research entrypoint. The default verifies and reuses the
+256-dimensional thesis assets for **all 9,000 evaluation scenes**. It starts
+no geographic rebuild, training or GPU smoke test.
 
 ```sh
 Rscript scripts/run_pipeline.R adopt
-Rscript scripts/run_pipeline.R e2e config/e2e_pilot.yml
-Rscript scripts/run_pipeline.R geographic config/geographic_pilot.yml
+Rscript scripts/run_pipeline.R analysis config/analysis.yml
+Rscript scripts/run_pipeline.R release config/dataset_pilot.yml
 Rscript scripts/run_pipeline.R inspector
 ```
 
-The connected `e2e` profile reads actual accepted multimodal P3 observations:
-32 training, six validation and six evaluation scenes at 500 m. It generates
-32 × two fresh P4 views, tensorizes those new deltas with the existing model-data
-kernel, trains for one update on two GPUs, selects a checkpoint, infers the
-unaugmented evaluation scenes, regenerates 22 descriptors, retrieves scenes and
-writes diagnostic outputs plus a resolved experiment manifest. Training tensors
-come from the new bank. Fixed P5 validation queries and the same parent release's
-training-fitted normalization/vocabulary/augmentation resources remain explicit,
-hashed inputs. This is a bounded subset of that release, not a new dataset fit.
+`adopt` verifies the ten legacy checkpoint/embedding identities and reproduces
+Standard/Non-local retrieval. `analysis` consumes those verified embeddings and
+22 descriptors: exact eligible-population Random expectations, Top-10/Random Q,
+MC1–MC8 paired Q_B−Q_A differences, UMAP, PCA/Moran and empirical variogram.
+Its thesis mode checks accepted current dissertation results. Approved thesis
+SVGs are checksum-verified and reused; summary charts/tables are regenerated.
+For changed analysis parameters, copy `config/analysis.yml`, select
+`mode: exploratory` and a separate output root. Figure settings have a separate
+scope and do not invalidate numerical analysis, inference or training.
 
-For a supported pilot, copy only `config/e2e_pilot.yml`; change `experiment_id`,
-`output_root`, augmentation profile and supported training settings. Pipeline
-code stays shared. Profiles are `main_1.0x`, `weak_0.5x`, `strong_2.0x`; the
-current DDP path requires two GPUs, global batch 32 and d=d_c=256. Use at least
-32 distinct training scenes, two views and two validation scenes. Unsupported
-pooling/dimension/sampling options fail; they are not implemented pilot methods.
-The explicit pilot `nccl_p2p_disable` setting makes no production speed claim.
+**`release` explicitly starts a geographic rebuild and fresh two-GPU training.**
+The supplied technical pilot uses 37 new Seoul centers: 32 training, two
+validation, three evaluation scenes; two augmentation views and two one-update
+epochs. Its source is verified preprocessed B/R/P/LC/DEM, not a new raw-ZIP run.
+It connects geography → accepted P3-layout release → training-only numerical
+and augmentation resources → fresh bank/fixed Main validation queries → prepared
+tensors → fresh checkpoint → original-scene inference → descriptors/retrieval
+→ native S10-compatible Inspector pages. Existing prepared tensors are not copied.
+The separate `e2e` profile still supports a subset of the existing accepted release;
+it does not fit an independent new dataset.
 
-An incomplete connected run resumes with the identical configuration/identity:
+To register a pilot, copy `config/dataset_pilot.yml` and change its dataset
+centers/splits, window, augmentation, supported training/evaluation fields and
+output root. No pipeline copy or Python edit is needed. Explicit centers/splits,
+EPSG:5186 and 250/500 m windows are supported. Other sampling strategies, 100 m,
+new cities and new pooling implementations require an extension. The frozen
+semantic domain taxonomy uses hard OOV rejection; numerical normalization and
+P4 resources are fitted on the new training split. Fixed validation Main queries
+are independent of training augmentation intensity. Scene-ID disjointness is
+checked; spatial independence is not assumed, and overlap counts are recorded.
+250 m support is a technical test, not a validated scientific scaling policy.
 
-```sh
-FUSE_TRAIN_MODE=resume Rscript scripts/run_pipeline.R e2e config/e2e_pilot.yml
-```
+The present trainer supports d=d_c=256, global batch 32, two GPUs and 16 scenes
+per rank. Existing rotating padding determines ceil(training scenes / 32) groups;
+new-release scheduler dimensions use that population, epoch budget and explicit
+warmup. A smaller `updates_per_epoch` is an explicit smoke budget. The original
+2,421-scene schedule retains 76 groups/epoch and 760 warmup updates. Unsupported
+training/model settings fail. `nccl_p2p_disable` is an explicit pilot transport
+workaround, not a universal production default.
 
-Completed identities are checksum-verified and reused. The older `train` and
-`resume` profiles intentionally consume the accepted prepared cache; use `e2e`
-when testing a newly generated bank. Every profile has an external targets store.
-Python is explicitly selected in `config/thesis_pipeline.yml`; rgeo is retained.
-Subprocess errors fail the target and are recorded under `logs/`.
-
-`geographic` recomputes building/road/POI membership and clipping, environmental
-backgrounds, scene rasters and relation graphs from the five manifest-verified
-Seoul preprocessing outputs. Its explicit centers/splits and 500/250 m windows
-are configuration-driven. The 250 m run establishes technical compatibility
-only. The numeric observation bundle is not yet connected to new P3 acceptance,
-training-fitted resources, fixed queries and prepared training. **E2E-B remains
-incomplete**; nationwide raw ZIP reconstruction is not part of this profile.
-
-`inspector` invokes the existing native ten-model Composite C bundle producer in
-an isolated namespace. It verifies 1.8 million Standard/Non-local ranking rows,
-shares existing geometry assets, and never starts/stops the server. The pilot
-CSV/PNG/HTML produced by `e2e` is a separate diagnostic output.
-
-Current UMAP, PCA/Moran, variogram, Top-10/Random and final MC1–MC8 regeneration
-are not yet unified in this DAG. The retained historical ten-model analysis has
-seven contrasts and must not be relabeled as the dissertation's eight contrasts.
-Existing accepted analyses and user-owned revision scripts remain preserved.
-
-Inspect the actual implemented graph without execution:
+Resume the same incomplete identity at its last **complete epoch**:
 
 ```sh
-FUSE_PROFILE=e2e FUSE_PRODUCER_CONFIG=config/e2e_pilot.yml Rscript -e 'targets::tar_manifest(); targets::tar_validate()'
+FUSE_TRAIN_MODE=resume Rscript scripts/run_pipeline.R release my_pilot.yml
 ```
 
-Updated HTML networks are under `artifacts/targets-network-canonical/`.
-Timestamped Phase 3 results, promotion blockers and exact executed scope are in
-`reports/`; machine-readable evidence is in `docs/refactoring/phase3_results.json`.
-No main merge or remote push is performed.
+Optimizer, scheduler, online/EMA weights, FIFO queue and rank RNG states are
+restored. Mid-epoch bitwise resume is not guaranteed. Completed identities are
+checksum-verified and reused; a changed configuration produces a distinct path.
+The legacy `train`/`resume` profiles consume the old prepared cache; use `release`
+for independent new data and `e2e` for a new bank on the existing release.
+
+Python is explicitly pinned to rgeo in `config/thesis_pipeline.yml`. Preserve
+that environment and consult `docs/refactoring/phase1_environment.json` and the
+Phase 4 evidence for versions; no shared-library upgrade is required. Stores and
+payloads live outside Git. Errors propagate through the subprocess and targets;
+logs are in `logs/`. Do not delete original data or shared payload directories to
+clear a target cache. Use a separate store for validation.
+
+```sh
+FUSE_PROFILE=release FUSE_PRODUCER_CONFIG=my_pilot.yml Rscript -e 'targets::tar_manifest(); targets::tar_validate()'
+Rscript -e 'targets::tar_outdated()'
+```
+
+The native ten-model `inspector` bundle and small new-release S10 bundle have
+separate output namespaces. Neither starts/stops the existing Inspector service
+or tunnel. Diagnostic pilot HTML is a separate output.
+
+Actual DAGs: `artifacts/targets-network-canonical/targets-network.html`,
+`release/targets-network.html`, and `analysis/targets-network.html` below that
+directory. Final migration evidence, limitations and P01–P15 readiness are in
+`docs/refactoring/phase4_results.json` and the timestamped Phase 4 report in
+`reports/`. Full raw-data reconstruction, ten-model retraining, new full-gallery
+inference and an isolated environment restore were not performed.
 
 # fuse
 

@@ -32,7 +32,7 @@ def capture(root, study, output):
         # No filename-only inference of scientific activity or obsolescence.
         rows.append((name, name in tracked, 'UNKNOWN', 'requires runtime dependency review', p.stat().st_size, sha256(p)))
     with (output / 'FILE_INVENTORY.csv').open('x', newline='') as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(['path', 'tracked', 'status', 'evidence', 'bytes', 'sha256'])
         writer.writerows(rows)
     records, metrics = [], {}

@@ -1,0 +1,138 @@
+[
+  {
+    "from": "thesis_adoption_source",
+    "to": "thesis_retrieval"
+  },
+  {
+    "from": "thesis_adoption_source",
+    "to": "thesis_inference_regression"
+  },
+  {
+    "from": "thesis_adoption_source",
+    "to": "thesis_checkpoints"
+  },
+  {
+    "from": "thesis_artifact_config",
+    "to": "thesis_retrieval"
+  },
+  {
+    "from": "thesis_artifact_config",
+    "to": "thesis_inference_regression"
+  },
+  {
+    "from": "thesis_artifact_config",
+    "to": "thesis_legacy_inputs"
+  },
+  {
+    "from": "thesis_artifact_config",
+    "to": "thesis_training_smoke"
+  },
+  {
+    "from": "thesis_artifact_config",
+    "to": "thesis_checkpoints"
+  },
+  {
+    "from": "thesis_checkpoints",
+    "to": "thesis_retrieval"
+  },
+  {
+    "from": "thesis_checkpoints",
+    "to": "thesis_inference_regression"
+  },
+  {
+    "from": "thesis_checkpoints",
+    "to": "thesis_run_manifest"
+  },
+  {
+    "from": "thesis_checkpoints",
+    "to": "thesis_training_smoke"
+  },
+  {
+    "from": "thesis_config",
+    "to": "thesis_python"
+  },
+  {
+    "from": "thesis_config",
+    "to": "thesis_models"
+  },
+  {
+    "from": "thesis_config",
+    "to": "thesis_retrieval_config"
+  },
+  {
+    "from": "thesis_config",
+    "to": "thesis_artifact_config"
+  },
+  {
+    "from": "thesis_config",
+    "to": "thesis_run_manifest"
+  },
+  {
+    "from": "thesis_config_file",
+    "to": "thesis_config"
+  },
+  {
+    "from": "thesis_evaluation_source",
+    "to": "thesis_retrieval"
+  },
+  {
+    "from": "thesis_inference_regression",
+    "to": "thesis_run_manifest"
+  },
+  {
+    "from": "thesis_inference_sources",
+    "to": "thesis_inference_regression"
+  },
+  {
+    "from": "thesis_legacy_inputs",
+    "to": "thesis_checkpoints"
+  },
+  {
+    "from": "thesis_models",
+    "to": "thesis_legacy_inputs"
+  },
+  {
+    "from": "thesis_models",
+    "to": "thesis_checkpoints"
+  },
+  {
+    "from": "thesis_prepared_manifests",
+    "to": "thesis_inference_regression"
+  },
+  {
+    "from": "thesis_prepared_manifests",
+    "to": "thesis_training_smoke"
+  },
+  {
+    "from": "thesis_python",
+    "to": "thesis_retrieval"
+  },
+  {
+    "from": "thesis_python",
+    "to": "thesis_inference_regression"
+  },
+  {
+    "from": "thesis_python",
+    "to": "thesis_training_smoke"
+  },
+  {
+    "from": "thesis_python",
+    "to": "thesis_checkpoints"
+  },
+  {
+    "from": "thesis_retrieval",
+    "to": "thesis_run_manifest"
+  },
+  {
+    "from": "thesis_retrieval_config",
+    "to": "thesis_retrieval"
+  },
+  {
+    "from": "thesis_training_smoke",
+    "to": "thesis_run_manifest"
+  },
+  {
+    "from": "thesis_training_smoke_sources",
+    "to": "thesis_training_smoke"
+  }
+]

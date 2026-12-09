@@ -1,0 +1,12 @@
+{
+  "scene_count": 128,
+  "dimension": 256,
+  "baseline_seconds": 0.0014688558876514435,
+  "canonical_core_seconds": 0.0012365218717604876,
+  "exact_rank_match": true,
+  "peak_rss_kib": 631940,
+  "scope": "ranking core; historical function also computes standard ranks; times not equal-work pipeline speedup",
+  "io": "inputs read once before timing",
+  "gpu": "none",
+  "output_bytes": 10240
+}

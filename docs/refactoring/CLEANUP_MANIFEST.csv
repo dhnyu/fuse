@@ -1,1 +1,3 @@
 path,action,replacement,validation
+_targets.R,replaced_historical_default,targets/canonical_research.R,17-target canonical graph with actual execution; historical code preserved in Git
+_targets_ablation10.R,consolidated_entrypoint,_targets.R,compatibility alias; separate ablation10 DAG no longer default

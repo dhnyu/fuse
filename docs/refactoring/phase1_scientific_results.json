@@ -1,0 +1,421 @@
+{
+  "model_scene_comparisons": 60,
+  "unique_scenes": 6,
+  "max_absolute_difference": 0.0,
+  "atol": 1e-06,
+  "rtol": 1e-05,
+  "rows": [
+    {
+      "model": "FM",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "FM",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "FM",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "FM",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "FM",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "FM",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    },
+    {
+      "model": "fm_semantic_context",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "fm_semantic_context",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "fm_semantic_context",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "fm_semantic_context",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "fm_semantic_context",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "fm_semantic_context",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    },
+    {
+      "model": "RM",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "RM",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "RM",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "RM",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "RM",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "RM",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    },
+    {
+      "model": "VM-all",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "VM-all",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "VM-all",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "VM-all",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "VM-all",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "VM-all",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    },
+    {
+      "model": "VM-all-context",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "VM-all-context",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "VM-all-context",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "VM-all-context",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "VM-all-context",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "VM-all-context",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    },
+    {
+      "model": "vm_all_semantic_context",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "vm_all_semantic_context",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "vm_all_semantic_context",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "vm_all_semantic_context",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "vm_all_semantic_context",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "vm_all_semantic_context",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    },
+    {
+      "model": "VM-geographic",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "VM-geographic",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "VM-geographic",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "VM-geographic",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "VM-geographic",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "VM-geographic",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    },
+    {
+      "model": "VM-geographic-context",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "VM-geographic-context",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "VM-geographic-context",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "VM-geographic-context",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "VM-geographic-context",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "VM-geographic-context",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    },
+    {
+      "model": "VM-semantic",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "VM-semantic",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "VM-semantic",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "VM-semantic",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "VM-semantic",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "VM-semantic",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    },
+    {
+      "model": "VM-semantic-context",
+      "scene_id": "scn_000fe4787fe7b572f38ff9d6",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5bea4c36a1ecea361dfc22ddf8e8256d67f483f53c5b26e7adbd53f9a8dcf364"
+    },
+    {
+      "model": "VM-semantic-context",
+      "scene_id": "scn_343a701918cd5a471e02e335",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "92e8b6f62c67721ff732c3b9ad031c03539f883c1ed45ba0c07f15f76cc9a1f0"
+    },
+    {
+      "model": "VM-semantic-context",
+      "scene_id": "scn_672c2b3eb1da50c38eb16c63",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5d021b99d5a6a824f3d8e2db7e201b41bbbfe036b9660d5314cd6174c4ca53e3"
+    },
+    {
+      "model": "VM-semantic-context",
+      "scene_id": "scn_995789ae24cf70389837f477",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "7bf15717f373cd107610f693ca3094875891ce65a4879f1df16c34ca9b8f5b66"
+    },
+    {
+      "model": "VM-semantic-context",
+      "scene_id": "scn_cc0f233fb14248c5c3ef001d",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "5255f4f6e8dce36221b92fceceb7cac43720a0dd6e7e10e219243049ee6ff4c4"
+    },
+    {
+      "model": "VM-semantic-context",
+      "scene_id": "scn_ffe3164f9cbc8835afcfc9a4",
+      "max_absolute_difference": 0.0,
+      "input_sha256": "863050540fc3801ea7a09d85a1b83d6abf32c3e3533d19270e65e332254c9ebf"
+    }
+  ],
+  "scope": "final normalized embeddings vs immutable historical arrays; no geographic strata or intermediate tensor regression",
+  "retrieval": [
+    "exact historical nonlocal Top-10 scene IDs",
+    "exact historical nonlocal Top-10 scene IDs",
+    "exact historical nonlocal Top-10 scene IDs",
+    "exact historical nonlocal Top-10 scene IDs",
+    "exact historical nonlocal Top-10 scene IDs",
+    "exact historical nonlocal Top-10 scene IDs",
+    "exact historical nonlocal Top-10 scene IDs",
+    "exact historical nonlocal Top-10 scene IDs",
+    "exact historical nonlocal Top-10 scene IDs",
+    "exact historical nonlocal Top-10 scene IDs"
+  ],
+  "ddp_smoke": {
+    "status": "PASS",
+    "trace": [
+      {
+        "epoch": 1,
+        "batch_index": 0,
+        "update": 1,
+        "loss": 3.166351795196533,
+        "learning_rate": 1.3157894736842106e-06,
+        "gradient_norm": 7.142715930938721,
+        "queue_count": 64
+      },
+      {
+        "epoch": 1,
+        "batch_index": 1,
+        "update": 2,
+        "loss": 3.3129875659942627,
+        "learning_rate": 2.631578947368421e-06,
+        "gradient_norm": 8.321486473083496,
+        "queue_count": 128
+      }
+    ],
+    "validation": {
+      "completed_epoch": 1,
+      "validation_retrieval_loss": 1.7743791341781616,
+      "mean_source_separation_margin": 0.08099114149808884,
+      "MRR": 1.0,
+      "HIT@1": 1.0,
+      "HIT@5": 1.0,
+      "HIT@10": 1.0,
+      "query_count": 32,
+      "gallery_count": 16
+    },
+    "resume": "save/load state then second optimizer update",
+    "world_size": 2,
+    "queue_synchronized": true,
+    "peak_vram_bytes": 1175947264,
+    "scope": "real prepared cache; no raw preprocessing or full training"
+  }
+}

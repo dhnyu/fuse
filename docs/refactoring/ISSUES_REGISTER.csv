@@ -1,9 +1,14 @@
 id,severity,status,evidence_and_required_action
-R01,HIGH,OPEN,"Default research entrypoint represents historical 128-dimensional plan, while authoritative dissertation and ablation10 use 256 dimensions. Preserve historical lineage; implement explicit current experiment selection."
-R02,HIGH,OPEN,a10_sources combines configuration and all Python sources. Evaluation-only changes can invalidate training orchestration; no A–I execution tests performed.
-R03,HIGH,OPEN,launch returns existing selected.json before binding it to changed configuration. New runs need isolated immutable configuration identities before DAG changes.
-R04,MEDIUM,OPEN,"R/ablation10_targets.R selects Python from PATH, without explicit environment identity."
+R01,HIGH,RESOLVED_FOR_COMPATIBILITY,"Default research entrypoint represents historical 128-dimensional plan, while authoritative dissertation and ablation10 use 256 dimensions. Preserve historical lineage; implement explicit current experiment selection."
+R02,HIGH,PARTIAL,a10_sources combines configuration and all Python sources. Evaluation-only changes can invalidate training orchestration; no A–I execution tests performed.
+R03,HIGH,RESOLVED_FOR_CANONICAL_ADOPTION,launch returns existing selected.json before binding it to changed configuration. New runs need isolated immutable configuration identities before DAG changes.
+R04,MEDIUM,RESOLVED,"R/ablation10_targets.R selects Python from PATH, without explicit environment identity."
 R05,MEDIUM,OPEN,renv is absent from current R environment; environment lock not created. Do not mutate shared environment automatically.
 R06,MEDIUM,OPEN,"Full raw-data inventory, dynamic import graph, scene-level equivalence, DDP/resume and end-to-end reproduction pending."
-R07,MEDIUM,OPEN,123 initial untracked paths plus 11 modified tracked files are user work; backup refs alone do not preserve these. External patch/archive created.
+R07,MEDIUM,PRESERVED,123 initial untracked paths plus 11 modified tracked files are user work; backup refs alone do not preserve these. External patch/archive created.
 R08,LOW,OPEN,main.pdf absent at documented template path; current Typst methodology/results sources inspected instead.
+P1A,HIGH,OPEN,Raw geographic producers and complete fresh training/selection are not integrated into the canonical compatibility graph.
+P1B,HIGH,OPEN,"Only six real-scene final embeddings per model verified. Geographic strata, intermediate representations, preprocessing regression and all 9000 scenes remain unverified."
+P1C,HIGH,OPEN,Model/augmentation/Fourier/window/raw/palette invalidation contracts and independent process checkpoint resume not fully tested.
+P1D,MEDIUM,OPEN,DDP smoke requires NCCL_P2P_DISABLE=1 on observed host; first initialization attempt was interrupted. Full-training equivalence under this transport not established.
+P1E,MEDIUM,OPEN,"Legacy code retained except entrypoint consolidation; descriptor, figure and Inspector output producers and broad cleanup pending."

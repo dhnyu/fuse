@@ -1,0 +1,104 @@
+[
+  {
+    "name": "thesis_adoption_source",
+    "command": "\"c(\\\"python/canonical_pipeline.py\\\", \\\"python/canonical_identity.py\\\")\"",
+    "format": "file",
+    "_row": "c(\"python/canonical_pipeline.py\", \"python/canonical_identity.py\")"
+  },
+  {
+    "name": "thesis_evaluation_source",
+    "command": "\"\\\"python/canonical_evaluation.py\\\"\"",
+    "format": "file",
+    "_row": "\"python/canonical_evaluation.py\""
+  },
+  {
+    "name": "thesis_config_file",
+    "command": "\"\\\"config/thesis_pipeline.yml\\\"\"",
+    "format": "file",
+    "_row": "\"config/thesis_pipeline.yml\""
+  },
+  {
+    "name": "thesis_inference_sources",
+    "command": "\"c(canonical_source_files(c(\\\"canonical_inference\\\")), \\n     \\\"config/training.yml\\\", \\\"config/model_inputs.yml\\\", \\\"config/ablation10.yml\\\")\"",
+    "format": "file",
+    "_row": "c(canonical_source_files(c(\"canonical_inference\")), \n     \"config/training.yml\", \"config/model_inputs.yml\", \"config/ablation10.yml\")"
+  },
+  {
+    "name": "thesis_prepared_manifests",
+    "command": "\"canonical_prepared_manifests()\"",
+    "format": "file",
+    "_row": "canonical_prepared_manifests()"
+  },
+  {
+    "name": "thesis_training_smoke_sources",
+    "command": "\"c(canonical_source_files(c(\\\"canonical_training\\\", \\\"ablation10_runtime\\\")), \\n     \\\"config/ablation10.yml\\\", \\\"config/training.yml\\\", \\\"config/model_inputs.yml\\\")\"",
+    "format": "file",
+    "_row": "c(canonical_source_files(c(\"canonical_training\", \"ablation10_runtime\")), \n     \"config/ablation10.yml\", \"config/training.yml\", \"config/model_inputs.yml\")"
+  },
+  {
+    "name": "thesis_config",
+    "command": "\"canonical_config(thesis_config_file)\"",
+    "format": "rds",
+    "_row": "canonical_config(thesis_config_file)"
+  },
+  {
+    "name": "thesis_python",
+    "command": "\"thesis_config$python\"",
+    "format": "rds",
+    "_row": "thesis_config$python"
+  },
+  {
+    "name": "thesis_models",
+    "command": "\"as.list(thesis_config$models)\"",
+    "format": "rds",
+    "_row": "as.list(thesis_config$models)"
+  },
+  {
+    "name": "thesis_artifact_config",
+    "command": "\"thesis_config[c(\\\"study_root\\\", \\\"output_root\\\", \\\"scientific\\\")]\"",
+    "format": "rds",
+    "_row": "thesis_config[c(\"study_root\", \"output_root\", \"scientific\")]"
+  },
+  {
+    "name": "thesis_retrieval_config",
+    "command": "\"thesis_config$retrieval\"",
+    "format": "rds",
+    "_row": "thesis_config$retrieval"
+  },
+  {
+    "name": "thesis_legacy_inputs",
+    "command": "\"canonical_inputs(thesis_artifact_config, thesis_models)\"",
+    "format": "file",
+    "_row": "canonical_inputs(thesis_artifact_config, thesis_models)"
+  },
+  {
+    "name": "thesis_checkpoints",
+    "command": "\"{\\n     thesis_legacy_inputs\\n     thesis_adoption_source\\n     canonical_run(\\\"adopt\\\", list(config = thesis_artifact_config, \\n         model = thesis_models), thesis_python)\\n }\"",
+    "format": "file",
+    "_row": "{\n     thesis_legacy_inputs\n     thesis_adoption_source\n     canonical_run(\"adopt\", list(config = thesis_artifact_config, \n         model = thesis_models), thesis_python)\n }"
+  },
+  {
+    "name": "thesis_retrieval",
+    "command": "\"{\\n     thesis_adoption_source\\n     thesis_evaluation_source\\n     canonical_run(\\\"retrieval\\\", list(adopted = thesis_checkpoints, \\n         retrieval = thesis_retrieval_config, output_root = thesis_artifact_config$output_root), \\n         thesis_python)\\n }\"",
+    "format": "file",
+    "_row": "{\n     thesis_adoption_source\n     thesis_evaluation_source\n     canonical_run(\"retrieval\", list(adopted = thesis_checkpoints, \n         retrieval = thesis_retrieval_config, output_root = thesis_artifact_config$output_root), \n         thesis_python)\n }"
+  },
+  {
+    "name": "thesis_inference_regression",
+    "command": "\"{\\n     thesis_prepared_manifests\\n     thesis_inference_sources\\n     thesis_adoption_source\\n     canonical_run(\\\"regression\\\", list(adopted = thesis_checkpoints, \\n         output_root = thesis_artifact_config$output_root, sources = thesis_inference_sources), \\n         thesis_python)\\n }\"",
+    "format": "file",
+    "_row": "{\n     thesis_prepared_manifests\n     thesis_inference_sources\n     thesis_adoption_source\n     canonical_run(\"regression\", list(adopted = thesis_checkpoints, \n         output_root = thesis_artifact_config$output_root, sources = thesis_inference_sources), \n         thesis_python)\n }"
+  },
+  {
+    "name": "thesis_training_smoke",
+    "command": "\"{\\n     thesis_prepared_manifests\\n     thesis_training_smoke_sources\\n     thesis_checkpoints\\n     canonical_run(\\\"smoke\\\", list(output_root = thesis_artifact_config$output_root, \\n         sources = thesis_training_smoke_sources, config = thesis_artifact_config), \\n         thesis_python)\\n }\"",
+    "format": "file",
+    "_row": "{\n     thesis_prepared_manifests\n     thesis_training_smoke_sources\n     thesis_checkpoints\n     canonical_run(\"smoke\", list(output_root = thesis_artifact_config$output_root, \n         sources = thesis_training_smoke_sources, config = thesis_artifact_config), \n         thesis_python)\n }"
+  },
+  {
+    "name": "thesis_run_manifest",
+    "command": "\"canonical_finish(thesis_config, thesis_checkpoints, \\n     thesis_retrieval, thesis_inference_regression, thesis_training_smoke)\"",
+    "format": "file",
+    "_row": "canonical_finish(thesis_config, thesis_checkpoints, \n     thesis_retrieval, thesis_inference_regression, thesis_training_smoke)"
+  }
+]

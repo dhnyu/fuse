@@ -1,0 +1,20 @@
+schema_version: 1
+experiment_id: thesis_20261119
+study_root: /mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119
+output_root: /mnt/hdd002/dhnyu/fusedata/refactoring/canonical_v1
+python: /members/dhnyu/.conda/envs/rgeo/bin/python
+mode: legacy_checkpoint_validation
+models: [FM, fm_semantic_context, RM, VM-all, VM-all-context, vm_all_semantic_context, VM-geographic, VM-geographic-context, VM-semantic, VM-semantic-context]
+scientific:
+  d: 256
+  d_c: 256
+  K_aug: 8
+  augmentation_intensity: 1
+  ema_momentum: 0.999
+  peak_learning_rate: 0.001
+retrieval:
+  nonlocal_m: 2000
+  top_k: 10
+  query_count: 6
+visualization:
+  palette: viridis

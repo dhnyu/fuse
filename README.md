@@ -1,3 +1,39 @@
+## Canonical thesis compatibility pipeline
+
+The default `_targets.R` now selects the dissertation's final ten models at
+256 dimensions. It uses a new external store, leaving historical stores intact.
+`config/thesis_pipeline.yml` selects the explicit rgeo Python executable, immutable
+study inputs and isolated outputs. `_targets_ablation10.R` is a compatibility
+alias for this same graph.
+
+```sh
+Rscript -e 'targets::tar_make(names = thesis_retrieval)'
+Rscript -e 'targets::tar_make(names = thesis_inference_regression)'
+Rscript -e 'targets::tar_make(names = thesis_training_smoke)'
+Rscript -e 'targets::tar_outdated()'
+```
+
+Retrieval uses the full 9,000-scene gallery and six queries by default. Set
+`retrieval.query_count: 9000` for all queries. Real inference regression compares
+six fixed index-spaced scenes per model with existing saved embeddings. The DDP
+smoke performs two optimizer updates on actual prepared inputs, with checkpoint
+save/load between updates; it is not full thesis retraining. GPU tasks serialize
+on one controller and acquire both existing GPU locks. Each rank uses one thread.
+
+This graph currently covers validated legacy checkpoint adoption, retrieval,
+real-scene inference regression and prepared-data training smoke. Raw-data
+preprocessing, full training/selection, descriptor/figure/Inspector generation
+are not yet integrated. Historical helpers remain for verified provenance.
+Changing scientific settings rejects legacy reuse and requires a future fresh
+training producer. Hash-matched legacy adoption is explicitly labeled legacy.
+No changed experiment silently reuses a historical checkpoint as a fresh result.
+Failed subprocesses fail the target. Completed receipts use immutable stage
+identities; they do not overwrite historical results.
+
+Run isolated incremental checks with
+`python tests/integration/canonical_incremental.py`. The generated canonical
+network is `artifacts/targets-network-canonical/targets-network.html`.
+
 # fuse
 
 `fuse` implements the current reduced-lineage spatial scene representation

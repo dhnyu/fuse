@@ -24,12 +24,14 @@ canonical_run <- function(stage, request, python) {
   input <- tempfile(fileext='.json'); response <- tempfile()
   on.exit(unlink(c(input, response)), add=TRUE)
   jsonlite::write_json(request, input, auto_unbox=TRUE, null='null', digits=NA)
-  status <- system2(python, c('python/canonical_pipeline.py', stage, shQuote(input), shQuote(response)))
-  if (status != 0L || !file.exists(response)) stop('Canonical Python stage failed: ', stage)
+  dir.create('logs',showWarnings=FALSE)
+  logfile <- tempfile(pattern=paste0(format(Sys.time(),'%Y%m%d_%H%M_',tz='Asia/Seoul'),stage,'_'),tmpdir='logs',fileext='.log')
+  status <- system2(python, c('python/canonical_pipeline.py', stage, shQuote(input), shQuote(response)),stdout=logfile,stderr=logfile)
+  if (status != 0L || !file.exists(response)) stop('Canonical Python stage failed: ', stage, '; ',logfile,'\n',paste(tail(readLines(logfile,warn=FALSE),20L),collapse='\n'))
   path <- readLines(response, warn=FALSE)
   stopifnot(length(path)==1L, file.exists(path), file.info(path)$size > 0)
   receipt <- jsonlite::read_json(path)
-  payloads <- switch(stage,bank=vapply(receipt$result$files,function(x)x$path,character(1)),train=receipt$checkpoint,smoke=receipt$checkpoint,infer=c(receipt$result$embeddings,receipt$result$scene_ids),outputs=vapply(receipt$result$files,function(x)x$path,character(1)),character())
+  payloads <- switch(stage,prepare=vapply(receipt$result$files,function(x)x$path,character(1)),bank=vapply(receipt$result$files,function(x)x$path,character(1)),train=receipt$checkpoint,smoke=receipt$checkpoint,infer=c(receipt$result$embeddings,receipt$result$scene_ids),outputs=vapply(receipt$result$files,function(x)x$path,character(1)),character())
   stopifnot(all(file.exists(payloads)))
   c(path,payloads)
 }
@@ -39,7 +41,7 @@ canonical_source_files <- function(modules) {
   cfg <- yaml::read_yaml(canonical_config_path)
   result <- system2(cfg$python,c('-c',shQuote(code)),stdout=TRUE)
   if (!is.null(attr(result,'status'))) stop('Source closure inspection failed')
-  unlist(jsonlite::fromJSON(result),use.names=FALSE)
+  unique(c(unlist(jsonlite::fromJSON(result),use.names=FALSE),'python/canonical_pipeline.py'))
 }
 
 canonical_prepared_manifests <- function() {

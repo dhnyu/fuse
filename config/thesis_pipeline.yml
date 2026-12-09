@@ -15,6 +15,6 @@ scientific:
 retrieval:
   nonlocal_m: 2000
   top_k: 10
-  query_count: 6
+  query_count: 9000
 visualization:
   palette: viridis

@@ -1,0 +1,10 @@
+output_root: /mnt/hdd002/dhnyu/fusedata/refactoring/phase3/geographic
+dataset_id: phase3_multimodal_technical
+width_m: 500
+centers:
+- center_x: 189451.486
+  center_y: 542553.651
+  split: training
+- center_x: 201278.08988324096
+  center_y: 553445.2142591836
+  split: validation

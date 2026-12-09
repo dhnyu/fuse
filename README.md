@@ -1,53 +1,75 @@
-## Canonical pipeline profiles (Phase 2)
+## Canonical research pipeline (Phase 3)
 
-`_targets.R` is the single entrypoint. Its default adopts verified thesis
-checkpoints/embeddings and computes retrieval; it starts no GPU training or
-regression smoke. Configuration selects supported experiments without copying
-pipelines. Existing research assets and Inspector services remain separate.
+`_targets.R` is the common research entrypoint. The default adopts verified
+thesis assets; it launches no raw-data rebuild, GPU training or smoke test.
+`config/thesis_pipeline.yml` specifies all **9,000** evaluation queries.
+The six-query runs below are functional pilots, not thesis performance results.
 
 ```sh
 Rscript scripts/run_pipeline.R adopt
-Rscript scripts/run_pipeline.R raw-pilot config/producer_pilot.yml
-Rscript scripts/run_pipeline.R augmentation-pilot config/producer_pilot.yml
-Rscript scripts/run_pipeline.R train config/producer_pilot.yml
-Rscript scripts/run_pipeline.R resume config/producer_pilot.yml
-Rscript scripts/run_pipeline.R descriptors config/producer_pilot.yml
-Rscript scripts/run_pipeline.R validation
+Rscript scripts/run_pipeline.R e2e config/e2e_pilot.yml
+Rscript scripts/run_pipeline.R geographic config/geographic_pilot.yml
+Rscript scripts/run_pipeline.R inspector
 ```
 
-The runner uses separate external stores for profiles. `adopt` accepts an
-optional thesis config; producer profiles accept an optional producer config.
-Standard `targets::tar_make()` and `tar_outdated()` also use the default profile.
+The connected `e2e` profile reads actual accepted multimodal P3 observations:
+32 training, six validation and six evaluation scenes at 500 m. It generates
+32 × two fresh P4 views, tensorizes those new deltas with the existing model-data
+kernel, trains for one update on two GPUs, selects a checkpoint, infers the
+unaugmented evaluation scenes, regenerates 22 descriptors, retrieves scenes and
+writes diagnostic outputs plus a resolved experiment manifest. Training tensors
+come from the new bank. Fixed P5 validation queries and the same parent release's
+training-fitted normalization/vocabulary/augmentation resources remain explicit,
+hashed inputs. This is a bounded subset of that release, not a new dataset fit.
 
-Current producer scope: raw road ZIP smoke conversion and bounded road windows;
-new P4 views from accepted original P3 scenes; fresh/resume DDP training from the
-accepted prepared dataset; selected-checkpoint inference on original evaluation
-scenes; Standard/Non-local retrieval; diagnostic CSV/PNG/HTML; and independent
-22-descriptor regeneration from original P3 observations. The pilot config uses
-2 epochs × 2 updates and explicit pilot validation/transport settings. Supported
-model families and temperature, negative distance, EMA, queue, seed, masking and
-learning-rate settings pass to the common trainer; unsupported keys fail.
+For a supported pilot, copy only `config/e2e_pilot.yml`; change `experiment_id`,
+`output_root`, augmentation profile and supported training settings. Pipeline
+code stays shared. Profiles are `main_1.0x`, `weak_0.5x`, `strong_2.0x`; the
+current DDP path requires two GPUs, global batch 32 and d=d_c=256. Use at least
+32 distinct training scenes, two views and two validation scenes. Unsupported
+pooling/dimension/sampling options fail; they are not implemented pilot methods.
+The explicit pilot `nccl_p2p_disable` setting makes no production speed claim.
 
-Raw road scenes are technical fixtures with incomplete topology. They are not
-multimodal model-ready datasets. Newly generated banks do not yet feed a new
-prepared-cache producer. Full raw-to-training reproduction, full thesis figures,
-MC1–MC8, UMAP/variogram and native Inspector bundles remain unintegrated. The
-HTML output is a pilot review page, not the running Inspector service.
+An incomplete connected run resumes with the identical configuration/identity:
 
-Resume requires the same input/config/code/environment identity. Epoch-boundary
-optimizer, scheduler, momentum, queue and per-rank RNG states are restored.
-Changing scientific configuration starts a distinct identity, not a resume.
-Completed checkpoints are validated and reused; incomplete runs require explicit
-`resume`. Current DDP implementation requires two GPUs, batch 32 and d=256.
-`nccl_p2p_disable` is explicit in the pilot configuration; no production transport
-performance claim is made. `timeout_seconds` can set an explicit run time limit.
+```sh
+FUSE_TRAIN_MODE=resume Rscript scripts/run_pipeline.R e2e config/e2e_pilot.yml
+```
 
-Use `python tests/integration/producer_execution.py`, `--resume-only` or
-`--source-only` for isolated execution checks. The active consumer network is
-`artifacts/targets-network-canonical/targets-network.html`; the fresh producer
-network is in its `producers/` subdirectory. Historical notes below describe
-previous entrypoints; the removed ablation5/8/10 operators are superseded by
-this runner. See `docs/refactoring/FINAL_REPORT.md` for tested scope and blockers.
+Completed identities are checksum-verified and reused. The older `train` and
+`resume` profiles intentionally consume the accepted prepared cache; use `e2e`
+when testing a newly generated bank. Every profile has an external targets store.
+Python is explicitly selected in `config/thesis_pipeline.yml`; rgeo is retained.
+Subprocess errors fail the target and are recorded under `logs/`.
+
+`geographic` recomputes building/road/POI membership and clipping, environmental
+backgrounds, scene rasters and relation graphs from the five manifest-verified
+Seoul preprocessing outputs. Its explicit centers/splits and 500/250 m windows
+are configuration-driven. The 250 m run establishes technical compatibility
+only. The numeric observation bundle is not yet connected to new P3 acceptance,
+training-fitted resources, fixed queries and prepared training. **E2E-B remains
+incomplete**; nationwide raw ZIP reconstruction is not part of this profile.
+
+`inspector` invokes the existing native ten-model Composite C bundle producer in
+an isolated namespace. It verifies 1.8 million Standard/Non-local ranking rows,
+shares existing geometry assets, and never starts/stops the server. The pilot
+CSV/PNG/HTML produced by `e2e` is a separate diagnostic output.
+
+Current UMAP, PCA/Moran, variogram, Top-10/Random and final MC1–MC8 regeneration
+are not yet unified in this DAG. The retained historical ten-model analysis has
+seven contrasts and must not be relabeled as the dissertation's eight contrasts.
+Existing accepted analyses and user-owned revision scripts remain preserved.
+
+Inspect the actual implemented graph without execution:
+
+```sh
+FUSE_PROFILE=e2e FUSE_PRODUCER_CONFIG=config/e2e_pilot.yml Rscript -e 'targets::tar_manifest(); targets::tar_validate()'
+```
+
+Updated HTML networks are under `artifacts/targets-network-canonical/`.
+Timestamped Phase 3 results, promotion blockers and exact executed scope are in
+`reports/`; machine-readable evidence is in `docs/refactoring/phase3_results.json`.
+No main merge or remote push is performed.
 
 # fuse
 

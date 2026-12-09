@@ -69,12 +69,14 @@ def infer(request):
     selected=json.loads(Path(request['selected']).read_text())
     if selected['status']!='complete' or selected.get('legacy') is not False:raise ValueError('Fresh complete checkpoint required')
     if sha(selected['checkpoint'])!=selected['sha256']:raise ValueError('Checkpoint checksum mismatch')
-    cfg=selected['binding']['training'];v=load_training_values(cfg)
+    cfg=selected['binding']['training'];v=load_training_values(cfg,selected['binding'].get('prepared_dataset'))
     inference=request.get('inference',dict(split='validation',scenes=cfg['validation_scenes']))
     if inference['split'] not in ('validation','evaluation'):raise ValueError('Unsupported inference split')
     binding=dict(checkpoint=selected['sha256'],config=cfg,inference=inference,sources=request.get('implementation'))
     from canonical_identity import identity
-    if inference['split']=='evaluation':
+    fresh=selected['binding'].get('prepared_dataset')
+    if fresh:binding['prepared_dataset_sha256']=sha(fresh)
+    if inference['split']=='evaluation' and not fresh:
         import yaml
         legacy=yaml.safe_load(Path('config/ablation10.yml').read_text())
         binding['original_manifest_sha256']=sha(Path(legacy['s10_root'])/'original_inputs/manifest.json')
@@ -84,7 +86,12 @@ def infer(request):
         device=rt.configure_process(v['config'],0)
         model=encoder(v['model_config'],v['vocabulary_sizes'],cfg['model']).to(device)
         model.load_state_dict(torch.load(selected['checkpoint'],map_location='cpu',weights_only=False)['online_model'],strict=True);model.eval()
-        if inference['split']=='evaluation':
+        if inference['split']=='evaluation' and fresh:
+            from ablation10_models import original_batch
+            ids=v['data'].result['evaluation_ids'][:inference['scenes']]
+            obs=json.loads(Path(v['data'].result['observations']).read_text())
+            centers={r['scene_id']:r['center'] for r in obs['result']['records']}
+        elif inference['split']=='evaluation':
             import yaml,pandas as pd
             from ablation10_models import original_batch
             from retrieval_geometry import GeometryReader
@@ -98,7 +105,13 @@ def infer(request):
             binding['original_manifest_sha256']=sha(s10/'original_inputs/manifest.json')
         else:ids=v['data'].validation_scenes[:inference['scenes']]
         for sid in ids:
-            if inference['split']=='evaluation':
+            if inference['split']=='evaluation' and fresh:
+                sample=v['data'].sample('evaluation_original',sid,None)
+                sample['scene_center_5186']=torch.tensor(centers[sid],dtype=torch.float64)
+                batch,_=original_batch(sample,cfg['model'],v['vocabulary'])
+                batch['scene_center_5186']=torch.tensor([centers[sid]],dtype=torch.float64)
+                g=None if v['geometry_cache'] is None else v['geometry_cache']._get('evaluation_original',sid,sample['view_id'])
+            elif inference['split']=='evaluation':
                 path=s10/'original_inputs'/f'{sid}.pt'
                 if sha(path)!=hashes[path.name]:raise ValueError('Original evaluation input checksum mismatch')
                 sample=torch.load(path,map_location='cpu',weights_only=False)

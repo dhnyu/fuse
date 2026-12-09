@@ -14,15 +14,25 @@ def training_binding(request):
     if unknown:raise ValueError('Unsupported training configuration: '+str(sorted(unknown)))
     if cfg['model'] not in __import__('ablation10_models').NAMES:raise ValueError('Unknown model')
     if min(cfg['epochs'],cfg['updates_per_epoch'],cfg['validation_scenes'],cfg['queue_capacity'])<1 or cfg['updates_per_epoch']>76:raise ValueError('Invalid training budget')
+    if cfg['validation_scenes']<2:raise ValueError('Validation requires at least two distinct gallery scenes')
     if cfg['temperature']<=0 or cfg['negative_exclusion_m']<0 or not 0<=cfg['ema']<=1 or cfg.get('validation_interval',5)<1:raise ValueError('Invalid training hyperparameter')
     cfg.pop('stop_after_epoch',None)
     cfg.pop('timeout_seconds',None)
     cache=Path(config()['prepared_cache'])
-    return dict(schema=2,training=cfg,effective_model=parameters(cfg['model'])[0]['model'],prepared={str(cache/p):sha(cache/p) for p in ('acceptance.json','production_cache_manifest.json','canonical_cache_plan.json')},sources=request.get('implementation'),environment=dict(python=sys.version,torch=md.version('torch'),numpy=md.version('numpy')))
+    prepared=request.get('prepared')
+    if prepared:
+        from canonical_prepared import FreshPreparedData
+        data=FreshPreparedData(prepared)
+        if cfg['updates_per_epoch'] > len(data.training_scenes)//32:raise ValueError('Update budget exceeds fresh dataset groups')
+        inputs={prepared:sha(prepared)}
+    else:inputs={str(cache/p):sha(cache/p) for p in ('acceptance.json','production_cache_manifest.json','canonical_cache_plan.json')}
+    routed=parameters(cfg['model'])[0]
+    return dict(prepared_dataset=prepared,schema=3,training=cfg,effective_model=routed['model'],effective_training=routed['training'],prepared=inputs,sources=request.get('implementation'),environment=dict(python=sys.version,torch=md.version('torch'),numpy=md.version('numpy'),cuda=__import__('torch').version.cuda,visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES','all')))
 
 
 def train(request):
     from ablation10_pipeline import gpu_locks
+    if request['mode'] not in ('train','resume'):raise ValueError('Explicit train/resume mode required')
     binding=training_binding(request);cfg=request['config']['training']
     root=Path(request['config']['output_root'])/'training'/identity(binding);root.mkdir(parents=True,exist_ok=True)
     selected=root/'selected.json'
@@ -59,9 +69,13 @@ def train(request):
     return str(selected)
 
 
-def load_training_values(cfg):
+def load_training_values(cfg, prepared=None):
     import ablation10_runtime as rt
     v=rt.load_values(cfg['model'],verify_payloads=True);v['config']=copy.deepcopy(v['config'])
+    if prepared:
+        from canonical_prepared import FreshPreparedData
+        v['data']=FreshPreparedData(prepared)
+        if v['geometry_cache'] is not None:v['geometry_cache']=FreshGeometry(v['data'],v['model_config']['model'])
     v['config']['training']['root_seed']=cfg['seed']
     if 'mask_probability' in cfg:
         if not 0<=cfg['mask_probability']<=1:raise ValueError('Invalid online masking probability')
@@ -81,7 +95,7 @@ def worker(root):
     from training_configuration import ExactScheduler
     from training_support import empty_queue,state_content_digest,to_device
     root=Path(root);request=json.loads((root/'worker_request.json').read_text());binding=request['binding'];cfg=binding['training']
-    v=load_training_values(cfg);rank=int(os.environ['LOCAL_RANK']);device=rt.configure_process(v['config'],rank)
+    v=load_training_values(cfg,binding.get('prepared_dataset'));rank=int(os.environ['LOCAL_RANK']);device=rt.configure_process(v['config'],rank)
     dist.init_process_group('nccl',device_id=device,timeout=datetime.timedelta(seconds=60))
     try:
         model=MomentumModel(v['model_config'],v['vocabulary_sizes'],cfg['model']).to(device)
@@ -112,6 +126,8 @@ def worker(root):
             cp=dict(binding=binding,online=model.online.state_dict(),target=model.target.state_dict(),optimizer=optimizer.state_dict(),queue=queue,rng=rt.rng(),update=scheduler.completed_updates,epoch=epoch,history=history,best=best,wait=wait)
             temp=root/f'rank{rank}.stage.pt';torch.save(cp,temp);temp.replace(state)
             digests=[None]*2;dist.all_gather_object(digests,state_content_digest(queue));assert digests[0]==digests[1]
+            if binding.get('prepared_dataset'):
+                (root/f'input_trace_rank{rank}.json').write_text(json.dumps(v['data'].accesses))
             if rank==0:(root/'progress.json').write_text(json.dumps(dict(status='incomplete',epoch=epoch,updates=scheduler.completed_updates,queue_synchronized=True,history=history)))
             dist.barrier()
             if request['stop_after_epoch'] and epoch>=request['stop_after_epoch'] and epoch<cfg['epochs']:return
@@ -127,6 +143,23 @@ def smoke(request):
     import yaml
     config=yaml.safe_load(Path('config/producer_pilot.yml').read_text());config['output_root']=request['output_root']
     return train(dict(config=config,mode='train',implementation=request.get('implementation')))
+
+
+
+
+class FreshGeometry:
+    """Same scientific Fourier kernel, bounded in-memory per-view reuse."""
+    def __init__(self,data,model):self.data=data;self.model=model;self.cache={}
+    def _get(self,role,scene,view_id):
+        from model_data import ragged_collate
+        from scene_encoder import geometry_fourier_features
+        key=(role,scene,view_id)
+        if key not in self.cache:
+            matches=[e for e in self.data.result['entries'] if (e['role'],e['scene_id'],e['view_id'])==key]
+            if len(matches)!=1:raise ValueError('Fourier input identity mismatch')
+            e=matches[0];sample=self.data.sample(role,scene,e['view'])
+            self.cache[key]=geometry_fourier_features(ragged_collate([sample]),self.model,torch.device('cpu'))
+        return self.cache[key]
 
 
 if __name__=='__main__':worker(sys.argv[1])

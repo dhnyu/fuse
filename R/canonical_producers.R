@@ -1,8 +1,13 @@
 # Thesis 3.1–3.2: bounded raw-source pilot using accepted source converters.
 producer_settings <- function(path) {
   x <- yaml::read_yaml(path)
-  allowed <- c('schema_version','output_root','raw','scene','augmentation','training','descriptors','visualization','inference','retrieval')
+  if (!is.null(x$dataset_id)) {
+    stopifnot(setequal(names(x),c('dataset_id','output_root','width_m','centers')),x$width_m %in% c(250,500))
+    return(x)
+  }
+  allowed <- c('experiment_id','schema_version','output_root','raw','scene','augmentation','training','descriptors','visualization','inference','retrieval')
   if (length(setdiff(names(x),allowed))) stop('Unknown producer configuration key')
+  if (!is.null(x$experiment_id) && !grepl('^[A-Za-z0-9_-]+$',x$experiment_id)) stop('Invalid experiment_id')
   fields <- list(raw='source',scene=c('width_m','count'),augmentation=c('plan','profile','views','scenes'),descriptors=c('scenes','sources'),visualization='palette',inference=c('split','scenes'),retrieval=c('nonlocal_m','top_k','query_count'))
   for (section in names(fields)) if (length(setdiff(names(x[[section]]),fields[[section]]))) stop('Unsupported configuration in ',section)
   if (!setequal(names(x$scene),c('width_m','count'))) stop('Unsupported scene configuration')
@@ -111,4 +116,71 @@ producer_original_input_files <- function(config) {
     c(manifest,file.path(x$s10_root,'geometry_features','manifest.json'),file.path(x$s10_root,'original_inputs',head(rows$path,config$scenes)))
   } else if (config$split=='validation') canonical_prepared_manifests()[1:3]
   else stop('Unsupported inference split')
+}
+
+producer_e2e_input_files <- function(config, stage="observations") {
+  # All original shard bytes, fixed validation payloads and frozen training-only
+  # resources are tracked, not just directory existence.
+  code <- paste0("import sys,json;sys.path.insert(0,'python');from canonical_prepared import input_files;print(json.dumps(input_files(json.loads(",jsonlite::toJSON(as.character(jsonlite::toJSON(config,auto_unbox=TRUE)),auto_unbox=TRUE),"),stage=",jsonlite::toJSON(stage,auto_unbox=TRUE),")))")
+  result <- system2(yaml::read_yaml('config/thesis_pipeline.yml')$python,c('-c',shQuote(code)),stdout=TRUE)
+  if (!is.null(attr(result,'status'))) stop('Observation input discovery failed')
+  unlist(jsonlite::fromJSON(result),use.names=FALSE)
+}
+
+producer_inspector_inputs <- function(config) {
+  manifest <- file.path(config$study_root,'analysis','manifest.json')
+  x <- jsonlite::read_json(manifest)
+  files <- vapply(x$files,function(row)row$path,character(1))
+  legacy <- '/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_all_model_viewers/viewer_composite_c_e067ad37b57973b09f35349b'
+  c(manifest,files,file.path(config$study_root,'scene_ids.csv'),x$descriptor_definition,
+    file.path(dirname(x$descriptor_definition),'descriptors.parquet'),
+    file.path(legacy,c('config.json','index.json','runtime.js','composite/catalog.json')),
+    '/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/viewer_20261116_v5/build_receipt.json')
+}
+producer_inspector <- function(config,inputs,sources) {
+  # Native ten-model Composite C data contract; no server lifecycle operations.
+  manifest <- jsonlite::read_json(file.path(config$study_root,'analysis','manifest.json'))
+  for (row in manifest$files) stopifnot(identical(digest::digest(file=row$path,algo='sha256',serialize=FALSE),row$sha256))
+  stopifnot(manifest$query_count==9000,identical(config$study_root,'/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119'))
+  binding <- list(inputs=as.list(tools::md5sum(inputs)),sources=as.list(tools::md5sum(sources)),python=config$python)
+  key <- digest::digest(binding,algo='sha256')
+  root <- file.path(config$output_root,'native_inspector',key)
+  final <- file.path(root,'bundle');receipt <- file.path(final,'build_receipt.json')
+  if (!file.exists(receipt)) {
+    dir.create(root,recursive=TRUE,showWarnings=FALSE)
+    stage <- tempfile(pattern='bundle_stage_',tmpdir=root)
+    status <- system2(config$python,c('scripts/retrieval10/build.py','--output',shQuote(stage)),
+      stdout=file.path(root,'build.log'),stderr=file.path(root,'build_error.log'))
+    if (status!=0)stop('Native Inspector producer failed: ',paste(readLines(file.path(root,'build_error.log')),collapse='\n'))
+    value <- jsonlite::read_json(file.path(stage,'build_receipt.json'))
+    stopifnot(value$validated_retrieval_rows==1800000,value$queries==9000)
+    stopifnot(!dir.exists(final),file.rename(stage,final))
+    jsonlite::write_json(binding,file.path(root,'input_identity.json'),auto_unbox=TRUE,pretty=TRUE)
+  }
+  value <- jsonlite::read_json(receipt)
+  files <- file.path(final,names(value$outputs))
+  stopifnot(all(file.exists(files)),value$validated_retrieval_rows==1800000)
+  actual <- vapply(files,function(path)digest::digest(file=path,algo='sha256',serialize=FALSE),character(1))
+  stopifnot(identical(unname(actual),unname(unlist(value$outputs))))
+  c(receipt,file.path(root,'input_identity.json'),files)
+}
+
+producer_finish <- function(config, outputs) {
+ stopifnot(all(file.exists(outputs)))
+ experiment <- config$experiment_id
+ if (is.null(experiment)) experiment <- 'bounded_original_observations'
+ inputs <- as.list(vapply(outputs,function(p)digest::digest(file=p,algo='sha256',serialize=FALSE),character(1)))
+ record <- list(status='complete',experiment_id=experiment,resolved_configuration=config,
+   artifacts=inputs,git_commit=system2('git',c('rev-parse','HEAD'),stdout=TRUE),
+   dirty_worktree=system2('git',c('diff','--quiet'))!=0L,
+   scope='functional original-observation pilot; frozen parent training resources and P5 validation queries; not full thesis training')
+ root <- file.path(config$output_root,'experiments',experiment,digest::digest(record,algo='sha256'))
+ dir.create(root,recursive=TRUE,showWarnings=FALSE)
+ manifest <- file.path(root,'run_manifest.json');resolved <- file.path(root,'resolved_config.yaml')
+ if(!file.exists(manifest)) {
+  yaml::write_yaml(config,paste0(resolved,'.stage'));stopifnot(file.rename(paste0(resolved,'.stage'),resolved))
+  jsonlite::write_json(record,paste0(manifest,'.stage'),auto_unbox=TRUE,pretty=TRUE)
+  stopifnot(file.rename(paste0(manifest,'.stage'),manifest))
+ }
+ c(manifest,resolved)
 }

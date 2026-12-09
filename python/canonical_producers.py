@@ -16,6 +16,10 @@ def bank(request):
     profile=next(p for p in yaml.safe_load(Path('config/p4_deterministic_augmentation.yml').read_text())['profiles'] if p['profile_id']==aug['profile'])
     if not 1<=aug['views']<=16 or aug['scenes']<1:raise ValueError('Invalid bounded augmentation budget')
     binding=dict(parent=sha(spec['parent_tar']),resources=sha(spec['resources_path']),profile=profile,views=aug['views'],scene_ids=spec['scene_ids'][:aug['scenes']],sources=request.get('implementation'))
+    if request.get('observations'):
+        original=json.loads(Path(request['observations']).read_text())
+        if binding['scene_ids']!=original['result']['training_ids']:raise ValueError('Bank selection differs from observations')
+        binding['observations']=sha(request['observations'])
     root=Path(cfg['output_root'])/'augmentation'/identity(binding);root.mkdir(parents=True,exist_ok=True)
     resources=json.loads(Path(spec['resources_path']).read_text());resources.update(cache_id=spec['cache_id'],implementation_hash=spec['implementation_hash'])
     collected={key:[] for key in p4.PARQUET_SCHEMAS}
@@ -26,7 +30,7 @@ def bank(request):
             for view in range(aug['views']):
                 result=p4.augment_scene(scene,profile,resources,view)
                 # Same original kernel, repeated same seed: independent regeneration.
-                repeated=p4.augment_scene(scene,profile,resources,view)
+                repeated=p4.augment_scene(scene,profile,resources,view) if request.get('regenerate',True) else result
                 for key,schema in p4.PARQUET_SCHEMAS.items():
                     left=pa.Table.from_pylist(result[key],schema=schema)
                     right=pa.Table.from_pylist(repeated[key],schema=schema)
@@ -39,7 +43,7 @@ def bank(request):
             stage=root/(key+'.stage.parquet');pq.write_table(table,stage,compression='zstd');stage.rename(path)
         elif not pq.read_table(path).equals(table):raise ValueError('Bank payload collision')
         paths.append(dict(path=str(path),sha256=sha(path),rows=len(table)))
-    return publish(cfg['output_root'],'bank',binding,dict(files=paths,candidates=len(collected['candidates']),scope='actual P3 parent subset; fresh view generation with frozen training resources',same_seed_regeneration=True))
+    return publish(cfg['output_root'],'bank',binding,dict(files=paths,candidates=len(collected['candidates']),scope='actual P3 parent subset; fresh view generation with frozen training resources',same_seed_regeneration=request.get('regenerate',True)))
 
 
 def descriptors(request):
@@ -55,6 +59,8 @@ def descriptors(request):
     _,lock,execution=context
     gallery=d.read_json(lock['parents']['gallery']['path'])['body']['rows']
     index=d.p3_index(context);ids=sorted(r['scene_id'] for r in gallery)[:count]
+    if request.get('observations'):
+        ids=json.loads(Path(request['observations']).read_text())['result']['evaluation_ids']
     groups={}
     for sid in ids:
         row=index[sid];path=str(Path(execution['p3_root'])/'shards'/row['branch_id']/row['payload_filename'])

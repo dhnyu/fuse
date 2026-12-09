@@ -2,7 +2,7 @@ schema_version: '1.0.0'
 required_phase_ids: [Foundation, Canonical]
 phases:
   - {id: Foundation, label: Inputs, color: '#475569'}
-  - {id: Canonical, label: Thesis compatibility and validation, color: '#0369A1'}
+  - {id: Canonical, label: Canonical research pipeline, color: '#0369A1'}
 exact: {}
 rules:
-  - {phase: Canonical, pattern: '^(thesis_|producer_)', future: false}
+  - {phase: Canonical, pattern: '^(thesis_|producer_|e2e_|geographic_|inspector_)', future: false}

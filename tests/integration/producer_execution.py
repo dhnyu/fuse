@@ -52,7 +52,27 @@ def bank_reference_check(receipt_path):
     print(json.dumps(dict(status='PASS',tables=tables,reference=str(archive)),indent=2))
 
 
+def compare_resume_states(resumed, uninterrupted):
+    import torch,numpy as np,sys
+    sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'python'))
+    from training_support import state_content_digest
+    checks={}
+    for rank in (0,1):
+        x=torch.load(Path(resumed).parent/f'rank{rank}.pt',map_location='cpu',weights_only=False)
+        y=torch.load(Path(uninterrupted).parent/f'rank{rank}.pt',map_location='cpu',weights_only=False)
+        c={n:state_content_digest(x[n])==state_content_digest(y[n]) for n in ('online','target','optimizer','queue')}
+        c['progress']=x['epoch']==y['epoch'] and x['update']==y['update']
+        c['torch_rng']=torch.equal(x['rng']['torch'],y['rng']['torch']);c['cuda_rng']=torch.equal(x['rng']['cuda'],y['rng']['cuda'])
+        c['python_rng']=x['rng']['python']==y['rng']['python']
+        c['numpy_rng']=all(np.array_equal(a,b) if isinstance(a,np.ndarray) else a==b for a,b in zip(x['rng']['numpy'],y['rng']['numpy']))
+        assert all(c.values()),(rank,c)
+        checks[str(rank)]=c
+    return checks
+
+
 import sys
+if '--compare-resume' in sys.argv:
+    i=sys.argv.index('--compare-resume');print(json.dumps(compare_resume_states(sys.argv[i+1],sys.argv[i+2]),indent=2));raise SystemExit
 if '--bank-reference' in sys.argv:
     bank_reference_check(sys.argv[sys.argv.index('--bank-reference')+1]);raise SystemExit
 if '--source-only' in sys.argv:
@@ -96,6 +116,7 @@ def resume_check():
     def digest(path):
         receipt=json.loads(Path(path).read_text());return state_content_digest(torch.load(receipt['checkpoint'],map_location='cpu',weights_only=False)['online_model'])
     assert digest(resumed)==digest(uninterrupted)
+    compare_resume_states(resumed,uninterrupted)
     results.append(dict(test='resume_vs_uninterrupted_weights',status='PASS',exact=True))
 
 if '--resume-only' in sys.argv:

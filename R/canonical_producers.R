@@ -3,6 +3,8 @@ producer_settings <- function(path) {
   x <- yaml::read_yaml(path)
   allowed <- c('schema_version','output_root','raw','scene','augmentation','training','descriptors','visualization','inference','retrieval')
   if (length(setdiff(names(x),allowed))) stop('Unknown producer configuration key')
+  fields <- list(raw='source',scene=c('width_m','count'),augmentation=c('plan','profile','views','scenes'),descriptors=c('scenes','sources'),visualization='palette',inference=c('split','scenes'),retrieval=c('nonlocal_m','top_k','query_count'))
+  for (section in names(fields)) if (length(setdiff(names(x[[section]]),fields[[section]]))) stop('Unsupported configuration in ',section)
   if (!setequal(names(x$scene),c('width_m','count'))) stop('Unsupported scene configuration')
   if (!setequal(names(x$augmentation),c('plan','profile','views','scenes'))) stop('Unsupported augmentation configuration')
   stopifnot(x$schema_version == 1, x$raw$source %in% c('building','road','poi','landcover','dem'),

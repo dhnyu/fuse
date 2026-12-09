@@ -9,6 +9,7 @@ import augmentation_bank as p4
 
 
 def bank(request):
+    p4.initialize_worker()
     cfg=request['config']; aug=cfg['augmentation']
     spec=json.loads(Path(aug['plan']).read_text())
     if sha(spec['parent_tar'])!=spec['parent_tar_sha256']:raise ValueError('P3 checksum mismatch')

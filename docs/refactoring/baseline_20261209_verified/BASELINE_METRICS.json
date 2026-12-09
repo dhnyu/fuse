@@ -1,0 +1,115 @@
+{
+  "source": "historical selected.json; not rerun",
+  "models": {
+    "FM": {
+      "completed_epoch": 60,
+      "validation_retrieval_loss": 0.29247623682022095,
+      "mean_source_separation_margin": 0.34660565853118896,
+      "MRR": 0.9992499947547913,
+      "HIT@1": 0.9984999895095825,
+      "HIT@5": 1.0,
+      "HIT@10": 1.0,
+      "query_count": 2000,
+      "gallery_count": 1000
+    },
+    "RM": {
+      "completed_epoch": 200,
+      "validation_retrieval_loss": 0.609993577003479,
+      "mean_source_separation_margin": 0.22905521094799042,
+      "MRR": 0.9958000779151917,
+      "HIT@1": 0.9929999709129333,
+      "HIT@5": 0.9990000128746033,
+      "HIT@10": 1.0,
+      "query_count": 2000,
+      "gallery_count": 1000
+    },
+    "VM-all": {
+      "completed_epoch": 105,
+      "validation_retrieval_loss": 0.3620848059654236,
+      "mean_source_separation_margin": 0.38849565386772156,
+      "MRR": 0.968896746635437,
+      "HIT@1": 0.965499997138977,
+      "HIT@5": 0.9700000286102295,
+      "HIT@10": 0.9750000238418579,
+      "query_count": 2000,
+      "gallery_count": 1000
+    },
+    "VM-all-context": {
+      "completed_epoch": 85,
+      "validation_retrieval_loss": 0.3749711811542511,
+      "mean_source_separation_margin": 0.3637183606624603,
+      "MRR": 0.969146728515625,
+      "HIT@1": 0.9660000205039978,
+      "HIT@5": 0.9700000286102295,
+      "HIT@10": 0.9750000238418579,
+      "query_count": 2000,
+      "gallery_count": 1000
+    },
+    "VM-geographic": {
+      "completed_epoch": 90,
+      "validation_retrieval_loss": 0.3248625099658966,
+      "mean_source_separation_margin": 0.42685651779174805,
+      "MRR": 0.969146728515625,
+      "HIT@1": 0.9660000205039978,
+      "HIT@5": 0.9700000286102295,
+      "HIT@10": 0.9750000238418579,
+      "query_count": 2000,
+      "gallery_count": 1000
+    },
+    "VM-geographic-context": {
+      "completed_epoch": 65,
+      "validation_retrieval_loss": 0.344791054725647,
+      "mean_source_separation_margin": 0.395966500043869,
+      "MRR": 0.968771755695343,
+      "HIT@1": 0.965499997138977,
+      "HIT@5": 0.9700000286102295,
+      "HIT@10": 0.9750000238418579,
+      "query_count": 2000,
+      "gallery_count": 1000
+    },
+    "VM-semantic": {
+      "completed_epoch": 100,
+      "validation_retrieval_loss": 0.6509410738945007,
+      "mean_source_separation_margin": 0.23150208592414856,
+      "MRR": 0.9594324827194214,
+      "HIT@1": 0.9505000114440918,
+      "HIT@5": 0.9664999842643738,
+      "HIT@10": 0.9729999899864197,
+      "query_count": 2000,
+      "gallery_count": 1000
+    },
+    "VM-semantic-context": {
+      "completed_epoch": 145,
+      "validation_retrieval_loss": 0.5465760827064514,
+      "mean_source_separation_margin": 0.25881120562553406,
+      "MRR": 0.9625098705291748,
+      "HIT@1": 0.9539999961853027,
+      "HIT@5": 0.968999981880188,
+      "HIT@10": 0.9745000004768372,
+      "query_count": 2000,
+      "gallery_count": 1000
+    },
+    "fm_semantic_context": {
+      "completed_epoch": 115,
+      "validation_retrieval_loss": 0.23914846777915955,
+      "mean_source_separation_margin": 0.3904331922531128,
+      "MRR": 0.9992499947547913,
+      "HIT@1": 0.9984999895095825,
+      "HIT@5": 1.0,
+      "HIT@10": 1.0,
+      "query_count": 2000,
+      "gallery_count": 1000
+    },
+    "vm_all_semantic_context": {
+      "completed_epoch": 90,
+      "validation_retrieval_loss": 0.3212904930114746,
+      "mean_source_separation_margin": 0.4154415428638458,
+      "MRR": 0.968771755695343,
+      "HIT@1": 0.965499997138977,
+      "HIT@5": 0.9700000286102295,
+      "HIT@10": 0.9750000238418579,
+      "query_count": 2000,
+      "gallery_count": 1000
+    }
+  }
+}

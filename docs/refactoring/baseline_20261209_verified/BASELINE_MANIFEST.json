@@ -1,0 +1,1391 @@
+{
+  "created_utc": "2026-12-09T04:52:08.373983+00:00",
+  "head": "94081aac4af8c3542cef9675dadc331fe77645d4",
+  "git_status": "M README.md\n M blueprint/targets_implementation_blueprint.md\n M scripts/retrieval10/compare.js\n M scripts/retrieval10/deploy.py\n M scripts/retrieval10/index.html\n M scripts/serve_s10_viewer.py\n M tests/python/test_s10_viewer_serving.py\n M tools/retrieval_inspector/supplemental/README.md\n M tools/retrieval_inspector/supplemental/app.js\n M tools/retrieval_inspector/supplemental/bands_app.js\n M tools/retrieval_inspector/supplemental/locations.js\n?? R/downstream_prediction_runtime.R\n?? R/downstream_prediction_spatial.R\n?? R/downstream_prediction_targets.R\n?? R/query_a_geography.R\n?? R/query_bc_geography.R\n?? _targets_downstream_prediction.R\n?? config/downstream_prediction.yml\n?? config/downstream_prediction_network.yml\n?? config/retrieval_icicle_colors.json\n?? config/retrieval_poi_translation_review.json\n?? config/retrieval_publication_english.json\n?? config/retrieval_publication_style.json\n?? config/retrieval_publication_viewer.json\n?? docs/\n?? python/downstream_academic_analysis.py\n?? python/downstream_academic_companions.py\n?? python/downstream_academic_figures.py\n?? python/downstream_academic_manuscript.py\n?? python/downstream_academic_supplement.py\n?? python/downstream_academic_typeset.py\n?? python/downstream_academic_validate.py\n?? python/downstream_analysis.py\n?? python/downstream_common.py\n?? python/downstream_cv.py\n?? python/downstream_dataset.py\n?? python/downstream_prediction.py\n?? python/figure3_manual_selection.py\n?? python/figure3_review_replacement.py\n?? python/figure3_sampling.py\n?? python/figure3_v2_sampling.py\n?? python/figure3_v2r1_sampling.py\n?? python/poi_graph_audit.py\n?? python/representation_refresh.py\n?? python/representation_refresh_descriptors.py\n?? python/representation_refresh_figures.py\n?? python/representation_refresh_geography.py\n?? python/representation_refresh_reports.py\n?? python/representation_refresh_validation.py\n?? python/representation_refresh_variogram.py\n?? python/representation_supplementary.py\n?? python/representation_supplementary_reporting.py\n?? python/representation_supplementary_validation.py\n?? python/retrieval_icicle_colors.py\n?? python/retrieval_publication.py\n?? python/retrieval_publication_legends.py\n?? python/retrieval_publication_sources.py\n?? python/section44_descriptor_comparison_v2.py\n?? python/section44_heterogeneity.py\n?? python/section44_retrieval_redesign.py\n?? python/top10_geographic_random.py\n?? python/top10_geographic_random_package.py\n?? python/top10_geographic_random_reporting.py\n?? python/top10_geographic_random_validation.py\n?? python/variogram_scientific_audit.py\n?? scripts/analyze_query_a_geography.py\n?? scripts/analyze_query_bc_geography.py\n?? scripts/audit_poi_graph.py\n?? scripts/audit_refactoring.py\n?? scripts/benchmark_downstream_cv_runtime.py\n?? scripts/benchmark_downstream_lst_runtime.R\n?? scripts/benchmark_downstream_prediction_runtime.py\n?? scripts/benchmark_downstream_runtime.R\n?? scripts/build_retrieval_publication.py\n?? scripts/diagnose_figure3_v2.py\n?? scripts/report_downstream_runtime.py\n?? scripts/report_query_a_geography.py\n?? scripts/report_query_bc_geography.py\n?? scripts/retrieval10/build_figure3_v2_review.py\n?? scripts/retrieval10/build_figure3_v2r2_review.py\n?? scripts/retrieval10/build_figure3_v2r3_review.py\n?? scripts/retrieval10/build_legends.py\n?? scripts/retrieval10/build_percentile_evidence.py\n?? scripts/retrieval10/build_percentile_viewer.py\n?? scripts/retrieval10/build_poi_incremental.py\n?? scripts/retrieval10/build_publication.py\n?? scripts/retrieval10/build_svg_revision.py\n?? scripts/retrieval10/export_dissertation_panels.py\n?? scripts/retrieval10/export_figure3.py\n?? scripts/retrieval10/export_figure3_v2.py\n?? scripts/retrieval10/export_figure3_v2r2.py\n?? scripts/retrieval10/export_figure3_v2r3.py\n?? scripts/retrieval10/export_rank1_distributions.py\n?? scripts/retrieval10/legends.css\n?? scripts/retrieval10/legends.html\n?? scripts/retrieval10/package_figure3_v2.py\n?? scripts/retrieval10/package_figure3_v2r2.py\n?? scripts/retrieval10/package_figure3_v2r3.py\n?? scripts/retrieval10/publication.js\n?? scripts/retrieval10/refresh_representation_analysis.py\n?? scripts/retrieval10/revise_four_panel_descriptors.py\n?? scripts/retrieval10/revise_six_panel_inspector_palette.py\n?? scripts/retrieval10/revise_six_panel_poi_log.py\n?? scripts/retrieval10/validate_figure3.py\n?? scripts/retrieval10/validate_figure3_v2.py\n?? scripts/retrieval10/validate_figure3_v2_review.py\n?? scripts/retrieval10/validate_figure3_v2r2.py\n?? scripts/retrieval10/validate_figure3_v2r3.py\n?? scripts/retrieval10/validate_figure3_v2r3_review.py\n?? scripts/retrieval10/validate_legends.py\n?? scripts/retrieval10/validate_percentile_viewer.py\n?? scripts/retrieval10/validate_poi_incremental.py\n?? scripts/retrieval10/validate_publication.py\n?? scripts/retrieval10/validate_rank1_distributions.py\n?? scripts/retrieval10/validate_svg_legends.py\n?? scripts/run_downstream_prediction.py\n?? scripts/run_downstream_spatial.R\n?? scripts/summarize_query_bc_geography.py\n?? scripts/validate_downstream_land_runtime.R\n?? scripts/validate_downstream_runtime.R\n?? scripts/validate_retrieval_publication.py\n?? scripts/validate_retrieval_publication_release.py\n?? scripts/validate_retrieval_publication_ui.py\n?? targets/downstream_prediction.R\n?? tests/python/test_refactoring_audit.py\n?? tests/test_dissertation_panels.py\n?? tests/test_downstream_prediction.py\n?? tests/test_poi_graph_audit.py\n?? tests/test_poi_incremental.py\n?? tests/test_retrieval_percentiles.py\n?? tests/test_retrieval_publication.py\n?? tests/test_svg_revision.py\n?? tools/retrieval_inspector/figure3_v2_review/\n?? tools/retrieval_inspector/supplemental/publication.css\n?? tools/retrieval_inspector/supplemental/publication.js",
+  "study": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119",
+  "scope": "selected receipts, selected checkpoints when identified, analysis files; raw data and other studies not hashed",
+  "selected": [
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/FM/selected.json",
+      "receipt_sha256": "34c5001d9dcf3759a6fdeb4eb198d670e63e67c1505092e9905be4237149775b",
+      "content": {
+        "model": "FM",
+        "mode": "verified_parent_reuse",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/runtime/training_runs/17e604986e3b07d3cf46fad19a36aca524413a8ca61e31153a36bdd630fe582a/checkpoints/p9ck_8ff9d205b9ff93e4d985ab06/checkpoint.pt",
+        "sha256": "b4a8e6f224536525679d83c574d5458f4887ed262b5914bcafbf9446304fed22",
+        "source_record": {
+          "acceptance_id": "p9accv2_b885ef3b63cf88667d2727bd",
+          "authority_id": "s09auth_174f71df75452977dfd43c61",
+          "bundle_id": "p9rb_251bfaef456ec17092df323f",
+          "checkpoint_id": "p9ck_8ff9d205b9ff93e4d985ab06",
+          "configuration_id": "cmp_FM",
+          "group": "COMPARISON",
+          "manifest_sha256": "5b019d765073460e0abe20af8a26e7b47b33368cd940689c72fc276bf7ebc8f3",
+          "model_id": "FM",
+          "payload": "/mnt/hdd002/dhnyu/fusedata/runtime/training_runs/17e604986e3b07d3cf46fad19a36aca524413a8ca61e31153a36bdd630fe582a/checkpoints/p9ck_8ff9d205b9ff93e4d985ab06/checkpoint.pt",
+          "payload_sha256": "b4a8e6f224536525679d83c574d5458f4887ed262b5914bcafbf9446304fed22",
+          "scientific_configuration": {
+            "content": {
+              "K_aug": 8,
+              "augmentation_intensity": 1,
+              "configuration_id": "cmp_FM",
+              "d": 256,
+              "d_c": 256,
+              "ema_momentum": 0.999,
+              "model_family": "FM",
+              "peak_learning_rate": 0.001
+            },
+            "content_sha256": "3c8d38854cbe961b3019edf1456efa7eab661c8291cdee3a078cc369935bdba3",
+            "identity": "cmp_FM",
+            "schema_version": "2.0.0"
+          }
+        },
+        "validation": {
+          "completed_epoch": 60,
+          "validation_retrieval_loss": 0.29247623682022095,
+          "mean_source_separation_margin": 0.34660565853118896,
+          "MRR": 0.9992499947547913,
+          "HIT@1": 0.9984999895095825,
+          "HIT@5": 1.0,
+          "HIT@10": 1.0,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 152973715,
+        "time": "2026-11-16T01:53:43.531160+09:00",
+        "historical_model": "FM",
+        "parent_selected": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/FM/selected.json",
+        "parent_selected_sha256": "6a00da7a904c5b50005f5166fc34daa9a3b40eb8324a76742842f365e816931c"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "b4a8e6f224536525679d83c574d5458f4887ed262b5914bcafbf9446304fed22",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/RM/selected.json",
+      "receipt_sha256": "421bbc93ea6fae15e3dfa05a5debb3de745bcc3923c4c43aa94fc9fd48c6a2a8",
+      "content": {
+        "model": "RM",
+        "mode": "verified_parent_reuse",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/RM/epoch_200.pt",
+        "sha256": "9e1b06416de86fcbb7f95976fe10820d5aef60734a7ae33caa8c8e13782461f8",
+        "validation": {
+          "completed_epoch": 200,
+          "validation_retrieval_loss": 0.609993577003479,
+          "mean_source_separation_margin": 0.22905521094799042,
+          "MRR": 0.9958000779151917,
+          "HIT@1": 0.9929999709129333,
+          "HIT@5": 0.9990000128746033,
+          "HIT@10": 1.0,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 2081672964,
+        "stopped_epoch": 200,
+        "time": "2026-11-16T02:18:25.650702+09:00",
+        "historical_model": "RM",
+        "parent_selected": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/RM/selected.json",
+        "parent_selected_sha256": "c32c4e58effe7253e1912d688ff9a6cda93b55eac1a9fb8c6883d8cb2d52229a"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "9e1b06416de86fcbb7f95976fe10820d5aef60734a7ae33caa8c8e13782461f8",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-all/selected.json",
+      "receipt_sha256": "8d2ae91bd97da8cb09bf0a3149c9b79ec9a094c06871978e62e5f0764944b4ef",
+      "content": {
+        "model": "VM-all",
+        "mode": "new_training",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-all/epoch_105.pt",
+        "sha256": "b671bbef375d4fa21b3d9af7bb22fd0c9584df198edb4ff928b956d5b6b272ff",
+        "validation": {
+          "completed_epoch": 105,
+          "validation_retrieval_loss": 0.3620848059654236,
+          "mean_source_separation_margin": 0.38849565386772156,
+          "MRR": 0.968896746635437,
+          "HIT@1": 0.965499997138977,
+          "HIT@5": 0.9700000286102295,
+          "HIT@10": 0.9750000238418579,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 133898199,
+        "stopped_epoch": 125,
+        "resume_origin": {
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation8_20261119/VM-all/epoch_085.pt",
+          "checkpoint_sha256": "bc2cde2dcf907bad5526989799226934dab46fdf01e915a4ec6b9430ebfd2eae",
+          "source_binding": {
+            "python/ablation5_analysis.py": "e931b77e434df55986eb7ffa852bc550dceabc495418fb520ad851b0bb0b3653",
+            "python/ablation5_figures.py": "f42247934cee17948896be6351f54249ae30a20f918b7218baffa57bbdf40bba",
+            "python/ablation5_models.py": "61955d5af501f9fec7a98f1e3b71118fe4e1cd3fd5364048a09f5dd0223d486f",
+            "python/ablation5_pipeline.py": "44da8aa1ad9ff080347ff89c589ff020b2b2734014e0d1b295510762064cfa3a",
+            "python/ablation5_runtime.py": "349ee5409726e75691f48e130370225f7e44a53082d2112310e2a0951e70c432",
+            "python/ablation8_models.py": "c188565f4bad09cdd1114ceb5d4cb7f5007a546cb932f046fd503a357939edc6",
+            "python/ablation8_runtime.py": "2214eeee67428f5671176ed0015d4266204f9ccb9cbf33bc4a4f7c876a95f1c0",
+            "python/artifact_protocol.py": "4f7e5ba86e4f04443f9af0050127d3b52eb3caf0caa1e8c5a113557d7a9c84fc",
+            "python/augmentation_bank.py": "7dabd146928edcc6232f1a894321691b1a3a9f87635d8baeaa300ca19860aca8",
+            "python/augmentation_rng.py": "50a4dbeba36657a66f54b1e569e7292e1803aa1e4ee770eeee50b29f00964dcf",
+            "python/canonical_config.py": "96ae353dac65906392ad9e0c012ffd8aa173fbf7605b434a1c7b90af9919bb36",
+            "python/checkpoint_resolution.py": "0f6f6261404ee7eff2046d989fb9d31920d313ee74102ba9b64b303716e7c9c0",
+            "python/compute_scene_dem_statistics.py": "42ac3d6e2239eb19568cdd4e05c09c35759a0b30a71ba412207ac7c71e82ddb0",
+            "python/current_methodology.py": "781dba4938ea871fdf9f7efe5802d6fe5ee7ea7786a8e5fccaa31d4c9b6600d7",
+            "python/ddp_nccl_transport_preflight.py": "869ffbb2b769b9a344e39c99b61f432bc41ea291e91f3716c18fcd7a496efdfe",
+            "python/evaluation.py": "1f40f02c78090f4026a8c7d5b6300f3faa2ec2d985dbb8ee1a25f1d6e5bc11b1",
+            "python/evaluation_inputs.py": "e5d046511112c71441cde5aeb8e0cd84c286528c026e39e068b7cd812dc33775",
+            "python/extract_spatial_codebooks.py": "6adc6be667dfb5b9ee241ad852b5daaedcd887ddcd86dd543de3c8fa65fe1ebf",
+            "python/fixed_queries.py": "584c18be24c9213f1538ac22f31069c3029dd4e46ac2f84c4788dd4f67d0e754",
+            "python/geoext_io.py": "1a31bf6ba444acb8228e4be97cce712821ef630e918bcddb7e6b17185f31dcb6",
+            "python/geoext_raster.py": "172155ad1e179852d7a5295d3086827298df434309d0d33b63098ee80edb9335",
+            "python/geoext_stage1.py": "545c70158e740749de28b1385e8c6c9cd65028e722e38bd8a8c1f5a73f45eed4",
+            "python/geoext_verify.py": "0faf38290613f8b9b3c00f9df97a6eca39e79de0c61cfd96846583c6143cdfab",
+            "python/model_data.py": "acab0640c9a9a78ca46d688b9574d8712c71646a3adde0f7a1acb9d9985e126f",
+            "python/model_families.py": "219528a89db8528654225fb306cfdfec664f24e40d303021e507058c1792600a",
+            "python/p9_v1_retirement.py": "d928f8428ab885ee8703ef4075f37441e7c18c7a6d1fc6ef9a02acc2d6d853ec",
+            "python/representation_analysis.py": "de273d033e92c97c8ed7706b09e8c9932139f9ec93bfd94bc06d24ce7c66b466",
+            "python/retrieval_artifacts.py": "ef6ef85a021a1383c99f817dc2cba75c35606b99377633984a7c5baf2189fd1b",
+            "python/retrieval_geometry.py": "be2363712cf61e93bfb4809984005da206e5e87fd421165ee833021ced501fb0",
+            "python/retrieval_inference.py": "3bc303784d82841df846758fc09fbe02b6a9a8b85f98cb777c9317af077b483d",
+            "python/retrieval_lineage.py": "a0ea88ab96a6badc438959042c77d08173573f2a32412dd03fe853551c43e002",
+            "python/retrieval_originals.py": "04265b789ec2433c1c5991da2d3094e44382c102ed7a8ab04d6f7ad7bc111eb2",
+            "python/retrieval_pipeline.py": "47dcb5b9bd9ebc10ac1b4601c0295811ac5825cb2d99a3f23e5eaa32074c35a4",
+            "python/retrieval_ranking.py": "ac0e893b16315054de5d7f3ad569e0ba8b77bdb0db6441aa1ebca48bc64b93eb",
+            "python/retrieval_render.py": "c9b56e5197ef9681912e95362715c7cd7a59f0c10c7f03fb7cb0fdd8a4b1c572",
+            "python/rotating_padding_sampler.py": "9d59eccb9213f69e65147d89ce2dbed843e5fc9913241b7cae02f37fb1ead684",
+            "python/s09_smoke.py": "393efce8cb8004b94af858dd04688d5b0daa7e9059af62412d03ffa9b8284cd0",
+            "python/s10_all_models.py": "d531242968ad70d48d05e38ff603dfb7492e54e5fc5d204d4f6ce13295aa5455",
+            "python/s10_all_query.py": "e3281484f7eb7beea62501d49d944f5cd4a205b71a2785ea87248242eaf4130f",
+            "python/s10_extreme_rank1.py": "6f889ed10e50243f553fc53f7baba0ae3acce7e366dba89dc457e46f5501d185",
+            "python/s10_query_revision.py": "794e953927dde1503049202814fafe38168b5d0003d3ea93f7ea7530da725793",
+            "python/s10_query_viewer.py": "9f02e3341b4a223cb6bdb647a4876388c40f4a80bb3728e157fdce2c20a988e0",
+            "python/s11_alignment.py": "e587935b32e997ee77dd5e8025429e362a9560675d446bbdf40f65c61c51429c",
+            "python/s11_artifacts.py": "cdec0ed05c019d1519fe9454ce066cc025b845511f9a3a76092df5fbcd30cc23",
+            "python/s11_descriptors.py": "71ceb4d86cb19fbb6e0590585037fb373655ee26230a4979167ad113b5a9f819",
+            "python/s11_independent_oracle.py": "d783ae091f9aeefe80ec3ed3770710746da486585bbac44657e3b928f0c7642d",
+            "python/s11_inputs.py": "0bcf3d12d56488ec0d941610e1060b36c9fe02ad159b8cb03bbf163a6cdbb810",
+            "python/s11_production.py": "380d22bd167c7e82d46b6fbfb162c3ca7ccfdb828991a5c46117e925053e0484",
+            "python/s11_revalidation.py": "391aa6e92de68ed47477223e7f2b180937da9362c36fe04398dd81fab89a2db9",
+            "python/s11_umap.py": "cbeaf6af64888c4006a6e1f6ec0e252377d051e1256d403c340313166ff2503d",
+            "python/s12_alignment.py": "ec36295f36388a08a1334f67e2f7759ace8ae151f899c9b00430e34b7e50cd16",
+            "python/s12_inputs.py": "e5a6467852536cce0a3ea9039d81e9fa1a1233d0aab3a7d9d95645bd49ddacf8",
+            "python/s12_publication.py": "d5efa597523f32025cff654cf78a6b1cdf76e3a14981f3fd1f67464f52d6fac0",
+            "python/s12_recovery.py": "f5111111e15f8560ea9482fd5b60f76357e925f5639f87f94c2f09112ba13605",
+            "python/s12_runtime.py": "7ac9533c183ab556824b75a45e1f265923c1daf9b0e21a9a06dc961097fcc1e5",
+            "python/s12_single_attempt.py": "9f02393336943b6915740a82539169cae96709b4859c1fd3ab426858210da583",
+            "python/s12_validation.py": "b0450190c09ffdbadbcb61cdead3d4298ca009519c2343bd73e6d05cd3cea55a",
+            "python/scene_augmentation.py": "123c4df16ee811f9badb2674559fa538a6c14484257f69849db1762a099acb11",
+            "python/scene_dataloader.py": "0546286b7d2f7a9eeb880afcff325f863ff2794bf033cb0d877af531eebd5f62",
+            "python/scene_encoder.py": "97576f8cc392dad7ce1e5fdf09ec459402bd54669d56f38d2ab2c522c5c2bd7e",
+            "python/scene_model.py": "47d626600ef745e4a96968cc92fd7860bff472e1c16a8d6a0d8541f4d577071b",
+            "python/training_acceptance.py": "1d64994a40d79137a11702a1d544652b86f5e36c947eaccba43703813cd5ea66",
+            "python/training_bundle.py": "cb048e104d3d5d01fade2c986fc292ca65ab64d8423d641b9d06dbe8a6d36517",
+            "python/training_cache_storage.py": "19605f8f247d4c9f8bea218563d1e1cac6d47d56bfddfe79bff451ddb2ccb23a",
+            "python/training_campaign.py": "9ad61c4bcadcf4602d50dda974f707cc8ed678400ea2a0daac151ec8f8151340",
+            "python/training_configuration.py": "b59dd9044c6dd5ed2c2f18425097bf97937464aaedac55a7c4203658f3b1226c",
+            "python/training_controller.py": "dfb2468816ad8ad6b65bfdfa959048fd779cec1c01a00de6ab6871cbd4708663",
+            "python/training_family_inputs.py": "01c2b437ee0ce7e11ace34b027afe36e04e4fd1243228eb267bc2194b05b125c",
+            "python/training_finalization.py": "a5051d1d6bed83743b1608348be788d1548b21ffa6f448b5ca9f74b6e092fe5c",
+            "python/training_geometry_cache.py": "0bc46d97116c0e7b982514cb3ad65bd0fba5ab1cacd1d320e1c9770165fb3816",
+            "python/training_identity.py": "ba4c8b2f988c090b4b37c9f4d01f34abc9f07475ac7b6e304de3d4d0ecc9ca6e",
+            "python/training_ledger.py": "bdae067f7b92c572be3ecdda83bde40d6b9b49b332d4d807d4b4d27365d3b598",
+            "python/training_lifecycle.py": "5952bd6f8bfef634d061c0454b6db635a9f7ce39d222900eabd56b25e3bbc8f5",
+            "python/training_prepared_cache.py": "63b2784e399a94610ae63307d06c7c305a3ccd80d02c57bf87b097bb9b0320b8",
+            "python/training_progress.py": "2a50475dcb703d958bcb0a6f1f5bce6c6e2395eba44c790314bc51f724fd6f22",
+            "python/training_replay.py": "9c76b2d758526c85bf5ee9078ca968b4d4507ee5a9019f7952b6522541fd9e9c",
+            "python/training_runtime_inputs.py": "88fc955473132afe5e042ae5ebbba6efaad6ea85de413ca5c58e60cfddbd0cf2",
+            "python/training_runtime_provenance.py": "876ff702542e9da6bb1bd74707ecd8092e1b0cc82d60d75cb8ca523922feca0d",
+            "python/training_schema.py": "c64bac936dbb30f0374b73e9a9cdccc891e42ac94c4a3d27a443785be5dadb94",
+            "python/training_support.py": "98655f63a9692ef6551376028e0a0a4cb83ec93619583f533cc4ccd9d4ad15cb",
+            "python/training_transport.py": "2b5378620205f69f69962dbeec9005d30c1c5c3a15cc6d740c4406455d884362",
+            "python/training_worker.py": "9ec4c5c4fef79d849a075cfdf4daf8bf9ce4ece83e613a02af0f05e8ba450a87",
+            "python/write_geoparquet.py": "376081194f35b479b524143ccc1f67fc0330d69e405ff201aecbc783e0279ad4",
+            "python/write_raster_zarr.py": "534eb13cc53a2b455461583b7cf5c7575412c016620599701309ce6b9671ac00",
+            "config/ablation8.yml": "a7acedca1443b62ce2f80dcf591f9c489c4d4de2945d94d33ca2cef0fd5be587",
+            "config/model_inputs.yml": "d40d9fc3a8b17221cd48fb1d10b9d7186fb81117fec3643b8e5a3a35fa5c795c",
+            "config/training.yml": "3c4d5e754cc67a296f25d0f7d9035b10ebbff708e428ee31dc9529e4bc5b0d4a"
+          },
+          "initial_epoch": 85,
+          "configuration_id": "ablation8_VM-all"
+        },
+        "time": "2026-11-19T03:48:29.417292+09:00"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "b671bbef375d4fa21b3d9af7bb22fd0c9584df198edb4ff928b956d5b6b272ff",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-all-context/selected.json",
+      "receipt_sha256": "1967baa7498645b7dc7870799b023f9da99a8d033262adf8d1ef06f92b22a87c",
+      "content": {
+        "model": "VM-all-context",
+        "mode": "verified_parent_reuse",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/runtime/training_runs/16b49186dec37322a17e8894d2fa27ff6ad8983060ea4b5ee5b7f4421caa04df/checkpoints/p9ck_919e8c7b1377499e4ce4e4b5/checkpoint.pt",
+        "sha256": "06e6fdd7a98db8caa24fdd4bb41d835fb12299351be5e79c2b21e0bc429e4614",
+        "source_record": {
+          "acceptance_id": "p9accv2_b4a15536526be8223ab60f73",
+          "authority_id": "s09auth_16c568158a402501c240b08a",
+          "bundle_id": "p9rb_6b7db2ccd9add50841eb0c84",
+          "checkpoint_id": "p9ck_919e8c7b1377499e4ce4e4b5",
+          "configuration_id": "cmp_A5",
+          "group": "COMPARISON",
+          "manifest_sha256": "065fbcb4236ae41c4cfdccafa20993234f0b37ee07945e6d3c42969a9a5fe37e",
+          "model_id": "A5",
+          "payload": "/mnt/hdd002/dhnyu/fusedata/runtime/training_runs/16b49186dec37322a17e8894d2fa27ff6ad8983060ea4b5ee5b7f4421caa04df/checkpoints/p9ck_919e8c7b1377499e4ce4e4b5/checkpoint.pt",
+          "payload_sha256": "06e6fdd7a98db8caa24fdd4bb41d835fb12299351be5e79c2b21e0bc429e4614",
+          "scientific_configuration": {
+            "content": {
+              "K_aug": 8,
+              "augmentation_intensity": 1,
+              "configuration_id": "cmp_A5",
+              "d": 256,
+              "d_c": 256,
+              "ema_momentum": 0.999,
+              "model_family": "A5",
+              "peak_learning_rate": 0.001
+            },
+            "content_sha256": "3e2f83c9a7a02e8eea1ed9b959a8f6dcc037d5c87880f8556bb2a08dfddde544",
+            "identity": "cmp_A5",
+            "schema_version": "2.0.0"
+          }
+        },
+        "validation": {
+          "completed_epoch": 85,
+          "validation_retrieval_loss": 0.3749711811542511,
+          "mean_source_separation_margin": 0.3637183606624603,
+          "MRR": 0.969146728515625,
+          "HIT@1": 0.9660000205039978,
+          "HIT@5": 0.9700000286102295,
+          "HIT@10": 0.9750000238418579,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 1542651561,
+        "time": "2026-11-16T01:54:04.369391+09:00",
+        "historical_model": "VM",
+        "parent_selected": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM/selected.json",
+        "parent_selected_sha256": "51b88382828bccb3f6a4347ce447ab7982c77bf03293798e68eae135ab3cb407"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "06e6fdd7a98db8caa24fdd4bb41d835fb12299351be5e79c2b21e0bc429e4614",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-geographic/selected.json",
+      "receipt_sha256": "579481f7a172d0567c6787922bc0ea84123fdc20530b540d85558a6fee6593a2",
+      "content": {
+        "model": "VM-geographic",
+        "mode": "new_training",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-geographic/epoch_090.pt",
+        "sha256": "171fde500b88b305321f7d80d446ef20f5d17aafd9d8672167b99f059697bf37",
+        "validation": {
+          "completed_epoch": 90,
+          "validation_retrieval_loss": 0.3248625099658966,
+          "mean_source_separation_margin": 0.42685651779174805,
+          "MRR": 0.969146728515625,
+          "HIT@1": 0.9660000205039978,
+          "HIT@5": 0.9700000286102295,
+          "HIT@10": 0.9750000238418579,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 1700080146,
+        "stopped_epoch": 110,
+        "resume_origin": null,
+        "time": "2026-11-19T07:46:57.454385+09:00"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "171fde500b88b305321f7d80d446ef20f5d17aafd9d8672167b99f059697bf37",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-geographic-context/selected.json",
+      "receipt_sha256": "4702328bbfd4dc4d87f07bdfbb48a82c5aff0f53a71804cab3d52d52795d98da",
+      "content": {
+        "model": "VM-geographic-context",
+        "mode": "verified_parent_reuse",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM-geographic/epoch_065.pt",
+        "sha256": "693d37f6c1e39eac8df9effb41870428c8e3c292a7cbcc5b001478592eeac120",
+        "validation": {
+          "completed_epoch": 65,
+          "validation_retrieval_loss": 0.344791054725647,
+          "mean_source_separation_margin": 0.395966500043869,
+          "MRR": 0.968771755695343,
+          "HIT@1": 0.965499997138977,
+          "HIT@5": 0.9700000286102295,
+          "HIT@10": 0.9750000238418579,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 415283434,
+        "stopped_epoch": 85,
+        "time": "2026-11-16T04:04:38.444134+09:00",
+        "historical_model": "VM-geographic",
+        "parent_selected": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM-geographic/selected.json",
+        "parent_selected_sha256": "48a9124db20aba7d6b3bb71e83f42fe06a781992e0cbff3265a5b3788051e414"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "693d37f6c1e39eac8df9effb41870428c8e3c292a7cbcc5b001478592eeac120",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-semantic/selected.json",
+      "receipt_sha256": "b14aef15e4cb5dbff313438a1ab673558c7e467187771ac57d4e8f87f422ccb4",
+      "content": {
+        "model": "VM-semantic",
+        "mode": "verified_parent_reuse",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM-semantic/epoch_100.pt",
+        "sha256": "4820d1888fd20c2d001a2ca728b010ef94df5b6a4479ae27cdd438e3cae40543",
+        "validation": {
+          "completed_epoch": 100,
+          "validation_retrieval_loss": 0.6509410738945007,
+          "mean_source_separation_margin": 0.23150208592414856,
+          "MRR": 0.9594324827194214,
+          "HIT@1": 0.9505000114440918,
+          "HIT@5": 0.9664999842643738,
+          "HIT@10": 0.9729999899864197,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 555331312,
+        "stopped_epoch": 120,
+        "time": "2026-11-16T03:03:59.067753+09:00",
+        "historical_model": "VM-semantic",
+        "parent_selected": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM-semantic/selected.json",
+        "parent_selected_sha256": "c018da89b89a9c012623f9a8493ee3a108d945d12a0eaed0fd98ed05d1e05124"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "4820d1888fd20c2d001a2ca728b010ef94df5b6a4479ae27cdd438e3cae40543",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-semantic-context/selected.json",
+      "receipt_sha256": "25ecdd14afb54ec099baabbd9413002649d5bc651725d40e16653fc231c81ec7",
+      "content": {
+        "model": "VM-semantic-context",
+        "mode": "new_training",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-semantic-context/epoch_145.pt",
+        "sha256": "082b6492534be360f078164d323fe092f6394df32fab74e466e072233b449528",
+        "validation": {
+          "completed_epoch": 145,
+          "validation_retrieval_loss": 0.5465760827064514,
+          "mean_source_separation_margin": 0.25881120562553406,
+          "MRR": 0.9625098705291748,
+          "HIT@1": 0.9539999961853027,
+          "HIT@5": 0.968999981880188,
+          "HIT@10": 0.9745000004768372,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 743345907,
+        "stopped_epoch": 145,
+        "resume_origin": null,
+        "time": "2026-11-19T09:11:21.197532+09:00"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "082b6492534be360f078164d323fe092f6394df32fab74e466e072233b449528",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/fm_semantic_context/selected.json",
+      "receipt_sha256": "e9cd0e606de25646be7afa8734aa2f348f405da3223f66ae7ec423160de7c5fd",
+      "content": {
+        "model": "fm_semantic_context",
+        "mode": "new_training",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/fm_semantic_context/epoch_115.pt",
+        "sha256": "dfe1d69ddf4fd536cb2620bdf695be9a4941ed1d1cc43ad502bb777b9b5b99bc",
+        "validation": {
+          "completed_epoch": 115,
+          "validation_retrieval_loss": 0.23914846777915955,
+          "mean_source_separation_margin": 0.3904331922531128,
+          "MRR": 0.9992499947547913,
+          "HIT@1": 0.9984999895095825,
+          "HIT@5": 1.0,
+          "HIT@10": 1.0,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 1801084113,
+        "stopped_epoch": 120,
+        "resume_origin": null,
+        "time": "2026-11-19T06:52:06.228235+09:00"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "dfe1d69ddf4fd536cb2620bdf695be9a4941ed1d1cc43ad502bb777b9b5b99bc",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/vm_all_semantic_context/selected.json",
+      "receipt_sha256": "2d0129567d6e2db4fdb9cc2d5e02f73a839406a4a1399c260aae9a1bbe4164a4",
+      "content": {
+        "model": "vm_all_semantic_context",
+        "mode": "new_training",
+        "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/vm_all_semantic_context/epoch_090.pt",
+        "sha256": "fe9f414871dadb2ec5ddaf664ca32d283e45f2f699ff1a3d184ef8e93a55d79a",
+        "validation": {
+          "completed_epoch": 90,
+          "validation_retrieval_loss": 0.3212904930114746,
+          "mean_source_separation_margin": 0.4154415428638458,
+          "MRR": 0.968771755695343,
+          "HIT@1": 0.965499997138977,
+          "HIT@5": 0.9700000286102295,
+          "HIT@10": 0.9750000238418579,
+          "query_count": 2000,
+          "gallery_count": 1000
+        },
+        "seed": 795932264,
+        "stopped_epoch": 110,
+        "resume_origin": null,
+        "time": "2026-11-19T05:14:28.667189+09:00"
+      },
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "fe9f414871dadb2ec5ddaf664ca32d283e45f2f699ff1a3d184ef8e93a55d79a",
+      "matches_receipt": true
+    }
+  ],
+  "embeddings": [
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/FM/embeddings.json",
+      "receipt_sha256": "376bb61ff42c1f54d02c052cb434dd5fc2f783b4f0e52a9cfb436217400de77d",
+      "content": {
+        "model": "FM",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/FM/embeddings.npy",
+        "sha256": "5bf36f518cd24bb8384f3732287a8f7a9df62e0a4375f735183c49c7b64bae9e",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8983,
+        "duplicate_rows_beyond_first": 17,
+        "largest_exact_duplicate_group": 10,
+        "checkpoint": {
+          "model": "FM",
+          "mode": "verified_reuse",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/runtime/training_runs/17e604986e3b07d3cf46fad19a36aca524413a8ca61e31153a36bdd630fe582a/checkpoints/p9ck_8ff9d205b9ff93e4d985ab06/checkpoint.pt",
+          "sha256": "b4a8e6f224536525679d83c574d5458f4887ed262b5914bcafbf9446304fed22",
+          "source_record": {
+            "acceptance_id": "p9accv2_b885ef3b63cf88667d2727bd",
+            "authority_id": "s09auth_174f71df75452977dfd43c61",
+            "bundle_id": "p9rb_251bfaef456ec17092df323f",
+            "checkpoint_id": "p9ck_8ff9d205b9ff93e4d985ab06",
+            "configuration_id": "cmp_FM",
+            "group": "COMPARISON",
+            "manifest_sha256": "5b019d765073460e0abe20af8a26e7b47b33368cd940689c72fc276bf7ebc8f3",
+            "model_id": "FM",
+            "payload": "/mnt/hdd002/dhnyu/fusedata/runtime/training_runs/17e604986e3b07d3cf46fad19a36aca524413a8ca61e31153a36bdd630fe582a/checkpoints/p9ck_8ff9d205b9ff93e4d985ab06/checkpoint.pt",
+            "payload_sha256": "b4a8e6f224536525679d83c574d5458f4887ed262b5914bcafbf9446304fed22",
+            "scientific_configuration": {
+              "content": {
+                "K_aug": 8,
+                "augmentation_intensity": 1,
+                "configuration_id": "cmp_FM",
+                "d": 256,
+                "d_c": 256,
+                "ema_momentum": 0.999,
+                "model_family": "FM",
+                "peak_learning_rate": 0.001
+              },
+              "content_sha256": "3c8d38854cbe961b3019edf1456efa7eab661c8291cdee3a078cc369935bdba3",
+              "identity": "cmp_FM",
+              "schema_version": "2.0.0"
+            }
+          },
+          "validation": {
+            "completed_epoch": 60,
+            "validation_retrieval_loss": 0.29247623682022095,
+            "mean_source_separation_margin": 0.34660565853118896,
+            "MRR": 0.9992499947547913,
+            "HIT@1": 0.9984999895095825,
+            "HIT@5": 1.0,
+            "HIT@10": 1.0,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 152973715,
+          "time": "2026-11-16T01:53:43.531160+09:00"
+        },
+        "implementation_sha256": "44da8aa1ad9ff080347ff89c589ff020b2b2734014e0d1b295510762064cfa3a",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-16T04:08:15.143416+09:00",
+        "parent_manifest": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/FM/embeddings.json"
+      },
+      "exists": true,
+      "sha256": "5bf36f518cd24bb8384f3732287a8f7a9df62e0a4375f735183c49c7b64bae9e",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/RM/embeddings.json",
+      "receipt_sha256": "d30f6aa1658569bcc9308f32977c7908c1a62d56fdce3727ae2dc139124fd187",
+      "content": {
+        "model": "RM",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/RM/embeddings.npy",
+        "sha256": "fef5b297a159d7557107edf497e50574961e5336cc052e459848654fc5f640a0",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8983,
+        "duplicate_rows_beyond_first": 17,
+        "largest_exact_duplicate_group": 10,
+        "checkpoint": {
+          "model": "RM",
+          "mode": "new_training",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/RM/epoch_200.pt",
+          "sha256": "9e1b06416de86fcbb7f95976fe10820d5aef60734a7ae33caa8c8e13782461f8",
+          "validation": {
+            "completed_epoch": 200,
+            "validation_retrieval_loss": 0.609993577003479,
+            "mean_source_separation_margin": 0.22905521094799042,
+            "MRR": 0.9958000779151917,
+            "HIT@1": 0.9929999709129333,
+            "HIT@5": 0.9990000128746033,
+            "HIT@10": 1.0,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 2081672964,
+          "stopped_epoch": 200,
+          "time": "2026-11-16T02:18:25.650702+09:00"
+        },
+        "implementation_sha256": "44da8aa1ad9ff080347ff89c589ff020b2b2734014e0d1b295510762064cfa3a",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-16T04:10:29.714689+09:00",
+        "parent_manifest": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/RM/embeddings.json"
+      },
+      "exists": true,
+      "sha256": "fef5b297a159d7557107edf497e50574961e5336cc052e459848654fc5f640a0",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-all/embeddings.json",
+      "receipt_sha256": "cd4673b1763e239c7f827d9ecded61879f90e0dd2952eb47252e690afb2a869c",
+      "content": {
+        "model": "VM-all",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-all/embeddings.npy",
+        "sha256": "0941c7b8234c3061e54962a47a3628096a1a83c6e8d7cc7efe55d0fd00e5fed2",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8628,
+        "duplicate_rows_beyond_first": 372,
+        "largest_exact_duplicate_group": 373,
+        "checkpoint": {
+          "model": "VM-all",
+          "mode": "new_training",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-all/epoch_105.pt",
+          "sha256": "b671bbef375d4fa21b3d9af7bb22fd0c9584df198edb4ff928b956d5b6b272ff",
+          "validation": {
+            "completed_epoch": 105,
+            "validation_retrieval_loss": 0.3620848059654236,
+            "mean_source_separation_margin": 0.38849565386772156,
+            "MRR": 0.968896746635437,
+            "HIT@1": 0.965499997138977,
+            "HIT@5": 0.9700000286102295,
+            "HIT@10": 0.9750000238418579,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 133898199,
+          "stopped_epoch": 125,
+          "resume_origin": {
+            "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation8_20261119/VM-all/epoch_085.pt",
+            "checkpoint_sha256": "bc2cde2dcf907bad5526989799226934dab46fdf01e915a4ec6b9430ebfd2eae",
+            "source_binding": {
+              "python/ablation5_analysis.py": "e931b77e434df55986eb7ffa852bc550dceabc495418fb520ad851b0bb0b3653",
+              "python/ablation5_figures.py": "f42247934cee17948896be6351f54249ae30a20f918b7218baffa57bbdf40bba",
+              "python/ablation5_models.py": "61955d5af501f9fec7a98f1e3b71118fe4e1cd3fd5364048a09f5dd0223d486f",
+              "python/ablation5_pipeline.py": "44da8aa1ad9ff080347ff89c589ff020b2b2734014e0d1b295510762064cfa3a",
+              "python/ablation5_runtime.py": "349ee5409726e75691f48e130370225f7e44a53082d2112310e2a0951e70c432",
+              "python/ablation8_models.py": "c188565f4bad09cdd1114ceb5d4cb7f5007a546cb932f046fd503a357939edc6",
+              "python/ablation8_runtime.py": "2214eeee67428f5671176ed0015d4266204f9ccb9cbf33bc4a4f7c876a95f1c0",
+              "python/artifact_protocol.py": "4f7e5ba86e4f04443f9af0050127d3b52eb3caf0caa1e8c5a113557d7a9c84fc",
+              "python/augmentation_bank.py": "7dabd146928edcc6232f1a894321691b1a3a9f87635d8baeaa300ca19860aca8",
+              "python/augmentation_rng.py": "50a4dbeba36657a66f54b1e569e7292e1803aa1e4ee770eeee50b29f00964dcf",
+              "python/canonical_config.py": "96ae353dac65906392ad9e0c012ffd8aa173fbf7605b434a1c7b90af9919bb36",
+              "python/checkpoint_resolution.py": "0f6f6261404ee7eff2046d989fb9d31920d313ee74102ba9b64b303716e7c9c0",
+              "python/compute_scene_dem_statistics.py": "42ac3d6e2239eb19568cdd4e05c09c35759a0b30a71ba412207ac7c71e82ddb0",
+              "python/current_methodology.py": "781dba4938ea871fdf9f7efe5802d6fe5ee7ea7786a8e5fccaa31d4c9b6600d7",
+              "python/ddp_nccl_transport_preflight.py": "869ffbb2b769b9a344e39c99b61f432bc41ea291e91f3716c18fcd7a496efdfe",
+              "python/evaluation.py": "1f40f02c78090f4026a8c7d5b6300f3faa2ec2d985dbb8ee1a25f1d6e5bc11b1",
+              "python/evaluation_inputs.py": "e5d046511112c71441cde5aeb8e0cd84c286528c026e39e068b7cd812dc33775",
+              "python/extract_spatial_codebooks.py": "6adc6be667dfb5b9ee241ad852b5daaedcd887ddcd86dd543de3c8fa65fe1ebf",
+              "python/fixed_queries.py": "584c18be24c9213f1538ac22f31069c3029dd4e46ac2f84c4788dd4f67d0e754",
+              "python/geoext_io.py": "1a31bf6ba444acb8228e4be97cce712821ef630e918bcddb7e6b17185f31dcb6",
+              "python/geoext_raster.py": "172155ad1e179852d7a5295d3086827298df434309d0d33b63098ee80edb9335",
+              "python/geoext_stage1.py": "545c70158e740749de28b1385e8c6c9cd65028e722e38bd8a8c1f5a73f45eed4",
+              "python/geoext_verify.py": "0faf38290613f8b9b3c00f9df97a6eca39e79de0c61cfd96846583c6143cdfab",
+              "python/model_data.py": "acab0640c9a9a78ca46d688b9574d8712c71646a3adde0f7a1acb9d9985e126f",
+              "python/model_families.py": "219528a89db8528654225fb306cfdfec664f24e40d303021e507058c1792600a",
+              "python/p9_v1_retirement.py": "d928f8428ab885ee8703ef4075f37441e7c18c7a6d1fc6ef9a02acc2d6d853ec",
+              "python/representation_analysis.py": "de273d033e92c97c8ed7706b09e8c9932139f9ec93bfd94bc06d24ce7c66b466",
+              "python/retrieval_artifacts.py": "ef6ef85a021a1383c99f817dc2cba75c35606b99377633984a7c5baf2189fd1b",
+              "python/retrieval_geometry.py": "be2363712cf61e93bfb4809984005da206e5e87fd421165ee833021ced501fb0",
+              "python/retrieval_inference.py": "3bc303784d82841df846758fc09fbe02b6a9a8b85f98cb777c9317af077b483d",
+              "python/retrieval_lineage.py": "a0ea88ab96a6badc438959042c77d08173573f2a32412dd03fe853551c43e002",
+              "python/retrieval_originals.py": "04265b789ec2433c1c5991da2d3094e44382c102ed7a8ab04d6f7ad7bc111eb2",
+              "python/retrieval_pipeline.py": "47dcb5b9bd9ebc10ac1b4601c0295811ac5825cb2d99a3f23e5eaa32074c35a4",
+              "python/retrieval_ranking.py": "ac0e893b16315054de5d7f3ad569e0ba8b77bdb0db6441aa1ebca48bc64b93eb",
+              "python/retrieval_render.py": "c9b56e5197ef9681912e95362715c7cd7a59f0c10c7f03fb7cb0fdd8a4b1c572",
+              "python/rotating_padding_sampler.py": "9d59eccb9213f69e65147d89ce2dbed843e5fc9913241b7cae02f37fb1ead684",
+              "python/s09_smoke.py": "393efce8cb8004b94af858dd04688d5b0daa7e9059af62412d03ffa9b8284cd0",
+              "python/s10_all_models.py": "d531242968ad70d48d05e38ff603dfb7492e54e5fc5d204d4f6ce13295aa5455",
+              "python/s10_all_query.py": "e3281484f7eb7beea62501d49d944f5cd4a205b71a2785ea87248242eaf4130f",
+              "python/s10_extreme_rank1.py": "6f889ed10e50243f553fc53f7baba0ae3acce7e366dba89dc457e46f5501d185",
+              "python/s10_query_revision.py": "794e953927dde1503049202814fafe38168b5d0003d3ea93f7ea7530da725793",
+              "python/s10_query_viewer.py": "9f02e3341b4a223cb6bdb647a4876388c40f4a80bb3728e157fdce2c20a988e0",
+              "python/s11_alignment.py": "e587935b32e997ee77dd5e8025429e362a9560675d446bbdf40f65c61c51429c",
+              "python/s11_artifacts.py": "cdec0ed05c019d1519fe9454ce066cc025b845511f9a3a76092df5fbcd30cc23",
+              "python/s11_descriptors.py": "71ceb4d86cb19fbb6e0590585037fb373655ee26230a4979167ad113b5a9f819",
+              "python/s11_independent_oracle.py": "d783ae091f9aeefe80ec3ed3770710746da486585bbac44657e3b928f0c7642d",
+              "python/s11_inputs.py": "0bcf3d12d56488ec0d941610e1060b36c9fe02ad159b8cb03bbf163a6cdbb810",
+              "python/s11_production.py": "380d22bd167c7e82d46b6fbfb162c3ca7ccfdb828991a5c46117e925053e0484",
+              "python/s11_revalidation.py": "391aa6e92de68ed47477223e7f2b180937da9362c36fe04398dd81fab89a2db9",
+              "python/s11_umap.py": "cbeaf6af64888c4006a6e1f6ec0e252377d051e1256d403c340313166ff2503d",
+              "python/s12_alignment.py": "ec36295f36388a08a1334f67e2f7759ace8ae151f899c9b00430e34b7e50cd16",
+              "python/s12_inputs.py": "e5a6467852536cce0a3ea9039d81e9fa1a1233d0aab3a7d9d95645bd49ddacf8",
+              "python/s12_publication.py": "d5efa597523f32025cff654cf78a6b1cdf76e3a14981f3fd1f67464f52d6fac0",
+              "python/s12_recovery.py": "f5111111e15f8560ea9482fd5b60f76357e925f5639f87f94c2f09112ba13605",
+              "python/s12_runtime.py": "7ac9533c183ab556824b75a45e1f265923c1daf9b0e21a9a06dc961097fcc1e5",
+              "python/s12_single_attempt.py": "9f02393336943b6915740a82539169cae96709b4859c1fd3ab426858210da583",
+              "python/s12_validation.py": "b0450190c09ffdbadbcb61cdead3d4298ca009519c2343bd73e6d05cd3cea55a",
+              "python/scene_augmentation.py": "123c4df16ee811f9badb2674559fa538a6c14484257f69849db1762a099acb11",
+              "python/scene_dataloader.py": "0546286b7d2f7a9eeb880afcff325f863ff2794bf033cb0d877af531eebd5f62",
+              "python/scene_encoder.py": "97576f8cc392dad7ce1e5fdf09ec459402bd54669d56f38d2ab2c522c5c2bd7e",
+              "python/scene_model.py": "47d626600ef745e4a96968cc92fd7860bff472e1c16a8d6a0d8541f4d577071b",
+              "python/training_acceptance.py": "1d64994a40d79137a11702a1d544652b86f5e36c947eaccba43703813cd5ea66",
+              "python/training_bundle.py": "cb048e104d3d5d01fade2c986fc292ca65ab64d8423d641b9d06dbe8a6d36517",
+              "python/training_cache_storage.py": "19605f8f247d4c9f8bea218563d1e1cac6d47d56bfddfe79bff451ddb2ccb23a",
+              "python/training_campaign.py": "9ad61c4bcadcf4602d50dda974f707cc8ed678400ea2a0daac151ec8f8151340",
+              "python/training_configuration.py": "b59dd9044c6dd5ed2c2f18425097bf97937464aaedac55a7c4203658f3b1226c",
+              "python/training_controller.py": "dfb2468816ad8ad6b65bfdfa959048fd779cec1c01a00de6ab6871cbd4708663",
+              "python/training_family_inputs.py": "01c2b437ee0ce7e11ace34b027afe36e04e4fd1243228eb267bc2194b05b125c",
+              "python/training_finalization.py": "a5051d1d6bed83743b1608348be788d1548b21ffa6f448b5ca9f74b6e092fe5c",
+              "python/training_geometry_cache.py": "0bc46d97116c0e7b982514cb3ad65bd0fba5ab1cacd1d320e1c9770165fb3816",
+              "python/training_identity.py": "ba4c8b2f988c090b4b37c9f4d01f34abc9f07475ac7b6e304de3d4d0ecc9ca6e",
+              "python/training_ledger.py": "bdae067f7b92c572be3ecdda83bde40d6b9b49b332d4d807d4b4d27365d3b598",
+              "python/training_lifecycle.py": "5952bd6f8bfef634d061c0454b6db635a9f7ce39d222900eabd56b25e3bbc8f5",
+              "python/training_prepared_cache.py": "63b2784e399a94610ae63307d06c7c305a3ccd80d02c57bf87b097bb9b0320b8",
+              "python/training_progress.py": "2a50475dcb703d958bcb0a6f1f5bce6c6e2395eba44c790314bc51f724fd6f22",
+              "python/training_replay.py": "9c76b2d758526c85bf5ee9078ca968b4d4507ee5a9019f7952b6522541fd9e9c",
+              "python/training_runtime_inputs.py": "88fc955473132afe5e042ae5ebbba6efaad6ea85de413ca5c58e60cfddbd0cf2",
+              "python/training_runtime_provenance.py": "876ff702542e9da6bb1bd74707ecd8092e1b0cc82d60d75cb8ca523922feca0d",
+              "python/training_schema.py": "c64bac936dbb30f0374b73e9a9cdccc891e42ac94c4a3d27a443785be5dadb94",
+              "python/training_support.py": "98655f63a9692ef6551376028e0a0a4cb83ec93619583f533cc4ccd9d4ad15cb",
+              "python/training_transport.py": "2b5378620205f69f69962dbeec9005d30c1c5c3a15cc6d740c4406455d884362",
+              "python/training_worker.py": "9ec4c5c4fef79d849a075cfdf4daf8bf9ce4ece83e613a02af0f05e8ba450a87",
+              "python/write_geoparquet.py": "376081194f35b479b524143ccc1f67fc0330d69e405ff201aecbc783e0279ad4",
+              "python/write_raster_zarr.py": "534eb13cc53a2b455461583b7cf5c7575412c016620599701309ce6b9671ac00",
+              "config/ablation8.yml": "a7acedca1443b62ce2f80dcf591f9c489c4d4de2945d94d33ca2cef0fd5be587",
+              "config/model_inputs.yml": "d40d9fc3a8b17221cd48fb1d10b9d7186fb81117fec3643b8e5a3a35fa5c795c",
+              "config/training.yml": "3c4d5e754cc67a296f25d0f7d9035b10ebbff708e428ee31dc9529e4bc5b0d4a"
+            },
+            "initial_epoch": 85,
+            "configuration_id": "ablation8_VM-all"
+          },
+          "time": "2026-11-19T03:48:29.417292+09:00"
+        },
+        "implementation_sha256": "3b80b198d68e9045ec7476759d4999181e733255c7c517231861c190b820a081",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-19T09:12:46.016648+09:00"
+      },
+      "exists": true,
+      "sha256": "0941c7b8234c3061e54962a47a3628096a1a83c6e8d7cc7efe55d0fd00e5fed2",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-all-context/embeddings.json",
+      "receipt_sha256": "492aac65e85e8641be1c755bc3b478958b5441c05ccd3bf4dd858271eab239a4",
+      "content": {
+        "model": "VM-all-context",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-all-context/embeddings.npy",
+        "sha256": "96ca9deeadfce0b812a63233109a948e89dc0b1b49e8440599f1dfec1fcdec59",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8628,
+        "duplicate_rows_beyond_first": 372,
+        "largest_exact_duplicate_group": 373,
+        "checkpoint": {
+          "model": "VM",
+          "mode": "verified_reuse",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/runtime/training_runs/16b49186dec37322a17e8894d2fa27ff6ad8983060ea4b5ee5b7f4421caa04df/checkpoints/p9ck_919e8c7b1377499e4ce4e4b5/checkpoint.pt",
+          "sha256": "06e6fdd7a98db8caa24fdd4bb41d835fb12299351be5e79c2b21e0bc429e4614",
+          "source_record": {
+            "acceptance_id": "p9accv2_b4a15536526be8223ab60f73",
+            "authority_id": "s09auth_16c568158a402501c240b08a",
+            "bundle_id": "p9rb_6b7db2ccd9add50841eb0c84",
+            "checkpoint_id": "p9ck_919e8c7b1377499e4ce4e4b5",
+            "configuration_id": "cmp_A5",
+            "group": "COMPARISON",
+            "manifest_sha256": "065fbcb4236ae41c4cfdccafa20993234f0b37ee07945e6d3c42969a9a5fe37e",
+            "model_id": "A5",
+            "payload": "/mnt/hdd002/dhnyu/fusedata/runtime/training_runs/16b49186dec37322a17e8894d2fa27ff6ad8983060ea4b5ee5b7f4421caa04df/checkpoints/p9ck_919e8c7b1377499e4ce4e4b5/checkpoint.pt",
+            "payload_sha256": "06e6fdd7a98db8caa24fdd4bb41d835fb12299351be5e79c2b21e0bc429e4614",
+            "scientific_configuration": {
+              "content": {
+                "K_aug": 8,
+                "augmentation_intensity": 1,
+                "configuration_id": "cmp_A5",
+                "d": 256,
+                "d_c": 256,
+                "ema_momentum": 0.999,
+                "model_family": "A5",
+                "peak_learning_rate": 0.001
+              },
+              "content_sha256": "3e2f83c9a7a02e8eea1ed9b959a8f6dcc037d5c87880f8556bb2a08dfddde544",
+              "identity": "cmp_A5",
+              "schema_version": "2.0.0"
+            }
+          },
+          "validation": {
+            "completed_epoch": 85,
+            "validation_retrieval_loss": 0.3749711811542511,
+            "mean_source_separation_margin": 0.3637183606624603,
+            "MRR": 0.969146728515625,
+            "HIT@1": 0.9660000205039978,
+            "HIT@5": 0.9700000286102295,
+            "HIT@10": 0.9750000238418579,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 1542651561,
+          "time": "2026-11-16T01:54:04.369391+09:00"
+        },
+        "implementation_sha256": "44da8aa1ad9ff080347ff89c589ff020b2b2734014e0d1b295510762064cfa3a",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-16T04:10:03.988590+09:00",
+        "parent_manifest": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM/embeddings.json"
+      },
+      "exists": true,
+      "sha256": "96ca9deeadfce0b812a63233109a948e89dc0b1b49e8440599f1dfec1fcdec59",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-geographic/embeddings.json",
+      "receipt_sha256": "d800bfe9cc222be0aa8296e408cc17cd6b12f7e4cc6502fd1b0cf4cffc338ed7",
+      "content": {
+        "model": "VM-geographic",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-geographic/embeddings.npy",
+        "sha256": "bdb08d1a39a4b8037693e1866538f8aa62080c42de50f33c7312b646553d273d",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8628,
+        "duplicate_rows_beyond_first": 372,
+        "largest_exact_duplicate_group": 373,
+        "checkpoint": {
+          "model": "VM-geographic",
+          "mode": "new_training",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-geographic/epoch_090.pt",
+          "sha256": "171fde500b88b305321f7d80d446ef20f5d17aafd9d8672167b99f059697bf37",
+          "validation": {
+            "completed_epoch": 90,
+            "validation_retrieval_loss": 0.3248625099658966,
+            "mean_source_separation_margin": 0.42685651779174805,
+            "MRR": 0.969146728515625,
+            "HIT@1": 0.9660000205039978,
+            "HIT@5": 0.9700000286102295,
+            "HIT@10": 0.9750000238418579,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 1700080146,
+          "stopped_epoch": 110,
+          "resume_origin": null,
+          "time": "2026-11-19T07:46:57.454385+09:00"
+        },
+        "implementation_sha256": "a3eeea8bda93436da20dec72a99291e651cc9ffa869e5dc95a8cbea0b272ffc0",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-19T09:17:50.725182+09:00"
+      },
+      "exists": true,
+      "sha256": "bdb08d1a39a4b8037693e1866538f8aa62080c42de50f33c7312b646553d273d",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-geographic-context/embeddings.json",
+      "receipt_sha256": "fc5bd795cc912516b2c238e7f38d14fffbcc13eab9aba5c8968a3b88d6f1b12b",
+      "content": {
+        "model": "VM-geographic-context",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-geographic-context/embeddings.npy",
+        "sha256": "4e5ed6942c94d52b818c90efe65b6aff77ebc95efd88e03cb7645cc84313ec3d",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8628,
+        "duplicate_rows_beyond_first": 372,
+        "largest_exact_duplicate_group": 373,
+        "checkpoint": {
+          "model": "VM-geographic",
+          "mode": "new_training",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM-geographic/epoch_065.pt",
+          "sha256": "693d37f6c1e39eac8df9effb41870428c8e3c292a7cbcc5b001478592eeac120",
+          "validation": {
+            "completed_epoch": 65,
+            "validation_retrieval_loss": 0.344791054725647,
+            "mean_source_separation_margin": 0.395966500043869,
+            "MRR": 0.968771755695343,
+            "HIT@1": 0.965499997138977,
+            "HIT@5": 0.9700000286102295,
+            "HIT@10": 0.9750000238418579,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 415283434,
+          "stopped_epoch": 85,
+          "time": "2026-11-16T04:04:38.444134+09:00"
+        },
+        "implementation_sha256": "44da8aa1ad9ff080347ff89c589ff020b2b2734014e0d1b295510762064cfa3a",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-16T04:12:59.046587+09:00",
+        "parent_manifest": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM-geographic/embeddings.json"
+      },
+      "exists": true,
+      "sha256": "4e5ed6942c94d52b818c90efe65b6aff77ebc95efd88e03cb7645cc84313ec3d",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-semantic/embeddings.json",
+      "receipt_sha256": "3a146169c3c4e57a3a9169ef8eb4848c8b2ee9b9d07bc3bb92107d87f00453ae",
+      "content": {
+        "model": "VM-semantic",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-semantic/embeddings.npy",
+        "sha256": "28f62bc4d6d647c715d9c91c851220512f3533615fddc777b2696e08ad6ef7e0",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8523,
+        "duplicate_rows_beyond_first": 477,
+        "largest_exact_duplicate_group": 373,
+        "checkpoint": {
+          "model": "VM-semantic",
+          "mode": "new_training",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM-semantic/epoch_100.pt",
+          "sha256": "4820d1888fd20c2d001a2ca728b010ef94df5b6a4479ae27cdd438e3cae40543",
+          "validation": {
+            "completed_epoch": 100,
+            "validation_retrieval_loss": 0.6509410738945007,
+            "mean_source_separation_margin": 0.23150208592414856,
+            "MRR": 0.9594324827194214,
+            "HIT@1": 0.9505000114440918,
+            "HIT@5": 0.9664999842643738,
+            "HIT@10": 0.9729999899864197,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 555331312,
+          "stopped_epoch": 120,
+          "time": "2026-11-16T03:03:59.067753+09:00"
+        },
+        "implementation_sha256": "44da8aa1ad9ff080347ff89c589ff020b2b2734014e0d1b295510762064cfa3a",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-16T04:11:21.075998+09:00",
+        "parent_manifest": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation5_20261116/VM-semantic/embeddings.json"
+      },
+      "exists": true,
+      "sha256": "28f62bc4d6d647c715d9c91c851220512f3533615fddc777b2696e08ad6ef7e0",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-semantic-context/embeddings.json",
+      "receipt_sha256": "091c89725dac2bc8fffb41e39ebcfdcfd9c11a017a9a66ec699d3f9202b864ff",
+      "content": {
+        "model": "VM-semantic-context",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-semantic-context/embeddings.npy",
+        "sha256": "34120b2c3511fcd0d2f07ea86c477bb572fd996302575d89b9bcca9fef7ea3cb",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8526,
+        "duplicate_rows_beyond_first": 474,
+        "largest_exact_duplicate_group": 373,
+        "checkpoint": {
+          "model": "VM-semantic-context",
+          "mode": "new_training",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/VM-semantic-context/epoch_145.pt",
+          "sha256": "082b6492534be360f078164d323fe092f6394df32fab74e466e072233b449528",
+          "validation": {
+            "completed_epoch": 145,
+            "validation_retrieval_loss": 0.5465760827064514,
+            "mean_source_separation_margin": 0.25881120562553406,
+            "MRR": 0.9625098705291748,
+            "HIT@1": 0.9539999961853027,
+            "HIT@5": 0.968999981880188,
+            "HIT@10": 0.9745000004768372,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 743345907,
+          "stopped_epoch": 145,
+          "resume_origin": null,
+          "time": "2026-11-19T09:11:21.197532+09:00"
+        },
+        "implementation_sha256": "a3eeea8bda93436da20dec72a99291e651cc9ffa869e5dc95a8cbea0b272ffc0",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-19T09:19:06.981484+09:00"
+      },
+      "exists": true,
+      "sha256": "34120b2c3511fcd0d2f07ea86c477bb572fd996302575d89b9bcca9fef7ea3cb",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/fm_semantic_context/embeddings.json",
+      "receipt_sha256": "e8cb18af4c4f7e4f05ebaa66fcb92d6b635fc835cf6beb23429e89bb43f6c72c",
+      "content": {
+        "model": "fm_semantic_context",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/fm_semantic_context/embeddings.npy",
+        "sha256": "e540a5cb3639823ca9635498bae87b876ec96919f6b566448c0ae4c131c5d245",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8983,
+        "duplicate_rows_beyond_first": 17,
+        "largest_exact_duplicate_group": 10,
+        "checkpoint": {
+          "model": "fm_semantic_context",
+          "mode": "new_training",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/fm_semantic_context/epoch_115.pt",
+          "sha256": "dfe1d69ddf4fd536cb2620bdf695be9a4941ed1d1cc43ad502bb777b9b5b99bc",
+          "validation": {
+            "completed_epoch": 115,
+            "validation_retrieval_loss": 0.23914846777915955,
+            "mean_source_separation_margin": 0.3904331922531128,
+            "MRR": 0.9992499947547913,
+            "HIT@1": 0.9984999895095825,
+            "HIT@5": 1.0,
+            "HIT@10": 1.0,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 1801084113,
+          "stopped_epoch": 120,
+          "resume_origin": null,
+          "time": "2026-11-19T06:52:06.228235+09:00"
+        },
+        "implementation_sha256": "3b80b198d68e9045ec7476759d4999181e733255c7c517231861c190b820a081",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-19T09:16:37.584513+09:00"
+      },
+      "exists": true,
+      "sha256": "e540a5cb3639823ca9635498bae87b876ec96919f6b566448c0ae4c131c5d245",
+      "matches_receipt": true
+    },
+    {
+      "receipt": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/vm_all_semantic_context/embeddings.json",
+      "receipt_sha256": "805c8b10d976d94e26aba7ec7cfbe9ae0384419b661abbb512eb07c0be3809d8",
+      "content": {
+        "model": "vm_all_semantic_context",
+        "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/vm_all_semantic_context/embeddings.npy",
+        "sha256": "f2f13fda8d644089ca43f192cff626438f52535f37dd46ca9b6771a610a62f25",
+        "scene_ids": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/scene_ids.csv",
+        "scene_ids_sha256": "5debccf18fa6fd1a457646cb4298842e4b66506436a2ad8cd85675ebbb24e624",
+        "shape": [
+          9000,
+          256
+        ],
+        "dtype": "float32",
+        "unique_embedding_rows": 8628,
+        "duplicate_rows_beyond_first": 372,
+        "largest_exact_duplicate_group": 373,
+        "checkpoint": {
+          "model": "vm_all_semantic_context",
+          "mode": "new_training",
+          "checkpoint": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/vm_all_semantic_context/epoch_090.pt",
+          "sha256": "fe9f414871dadb2ec5ddaf664ca32d283e45f2f699ff1a3d184ef8e93a55d79a",
+          "validation": {
+            "completed_epoch": 90,
+            "validation_retrieval_loss": 0.3212904930114746,
+            "mean_source_separation_margin": 0.4154415428638458,
+            "MRR": 0.968771755695343,
+            "HIT@1": 0.965499997138977,
+            "HIT@5": 0.9700000286102295,
+            "HIT@10": 0.9750000238418579,
+            "query_count": 2000,
+            "gallery_count": 1000
+          },
+          "seed": 795932264,
+          "stopped_epoch": 110,
+          "resume_origin": null,
+          "time": "2026-11-19T05:14:28.667189+09:00"
+        },
+        "implementation_sha256": "3b80b198d68e9045ec7476759d4999181e733255c7c517231861c190b820a081",
+        "representation": "normalized online scene_embedding before contrastive head",
+        "augmentation": false,
+        "masking": false,
+        "time": "2026-11-19T09:14:37.646721+09:00"
+      },
+      "exists": true,
+      "sha256": "f2f13fda8d644089ca43f192cff626438f52535f37dd46ca9b6771a610a62f25",
+      "matches_receipt": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/FM_nonlocal_descriptor_differences.parquet",
+      "bytes": 12347725,
+      "sha256": "41959051b030ecb0d9866c08f2f56cb737e6b02cc08a9dd3cfafa670001d4eb8"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/FM_nonlocal_top10.parquet",
+      "bytes": 1716492,
+      "sha256": "29994283be9df80772f813085402befc418bfe0217415ac21c0a34a3d18b6be0"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/FM_standard_descriptor_differences.parquet",
+      "bytes": 12102600,
+      "sha256": "09a8e551ae892e3f6c7aaa10e29bff9621595467264857adcfe2cad1792e86fb"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/FM_standard_top10.parquet",
+      "bytes": 1695488,
+      "sha256": "ad12126b3ae1e11fe4f5fe850932203381222b68dcc68dbd59b167f06218b17c"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/RM_nonlocal_descriptor_differences.parquet",
+      "bytes": 11777792,
+      "sha256": "c1668e4b06eb1468479d56a3f40416f2418d0a35ae9bd878634d2e62475fc5c2"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/RM_nonlocal_top10.parquet",
+      "bytes": 1688181,
+      "sha256": "65e3ff51ed39c94b92ef14c8adb71459f041d2feff4992a76f7ca44997d78413"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/RM_standard_descriptor_differences.parquet",
+      "bytes": 11599061,
+      "sha256": "88e4f620d4889f6513b458d36ca0ba946b499926b8c208e6874da8959b4487af"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/RM_standard_top10.parquet",
+      "bytes": 1669618,
+      "sha256": "157742f503e48cd3ae5247d3a6068d8a3214ee80de5d98a49dce5df9db43ffcf"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-all-context_nonlocal_descriptor_differences.parquet",
+      "bytes": 12340547,
+      "sha256": "cd3ec70296eadc381ca7a623e57b9c2e1ec53273ca2399da0423fa1782e8d99b"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-all-context_nonlocal_top10.parquet",
+      "bytes": 1701709,
+      "sha256": "6c761e9a39ae8c50deb32032c3348e9dd8baf3c12786e95d6bd0adeeb0cbc78e"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-all-context_standard_descriptor_differences.parquet",
+      "bytes": 12165054,
+      "sha256": "3e66e6fa2b612670cf9b0802537fbe066c9cc55c0ceb3236e76fd3a43c3df7fe"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-all-context_standard_top10.parquet",
+      "bytes": 1686638,
+      "sha256": "931b8edba4315caa2d427cd3dc9a32ae3588f0284e4573375160876f4dd8bd4d"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-all_nonlocal_descriptor_differences.parquet",
+      "bytes": 12445641,
+      "sha256": "256a4496f5c3ec4c75d3d6f2203ba1750d3559e708a5805d019f32dcf8d5d0d5"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-all_nonlocal_top10.parquet",
+      "bytes": 1709708,
+      "sha256": "b55419ccac40d5f377fc861299defe4c2332b7fd98450d938ba55fceb99585eb"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-all_standard_descriptor_differences.parquet",
+      "bytes": 12277356,
+      "sha256": "529d97020468d97aba5fcc1f2bf2cf5a0dbaf0697d99e8c7d1ed5041f60ee606"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-all_standard_top10.parquet",
+      "bytes": 1695410,
+      "sha256": "23aeb2d17748d211091c4b3c3cb7b2ddcce525d924470c9f808806133ecaedf2"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-geographic-context_nonlocal_descriptor_differences.parquet",
+      "bytes": 12434217,
+      "sha256": "758bd45356955e985d0b02b8970aa0207dbe24129b1d9910db69d51974c4eb69"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-geographic-context_nonlocal_top10.parquet",
+      "bytes": 1713673,
+      "sha256": "b47271fe72eec3e0392109c892b5d45806e24d1d5f4170e3bc5db7ca887933c4"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-geographic-context_standard_descriptor_differences.parquet",
+      "bytes": 12393856,
+      "sha256": "76c715921fef58983f12adcf8197c84feb0be6148e4b70f12c1e7feb3841f055"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-geographic-context_standard_top10.parquet",
+      "bytes": 1709029,
+      "sha256": "c3e75050809c3349de190382b7e795be2293f8bc42a8c300a9e8aca466070d7b"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-geographic_nonlocal_descriptor_differences.parquet",
+      "bytes": 12486714,
+      "sha256": "5b6ff07ce4c75ff1f2420133a964c560f0707c1c39bd6cb03955c754be58fdcc"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-geographic_nonlocal_top10.parquet",
+      "bytes": 1720492,
+      "sha256": "ef014e6c9edf2c6aab5912604ce91352a5dd5857f3aa07ac9c9822f3e1ddf520"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-geographic_standard_descriptor_differences.parquet",
+      "bytes": 12463294,
+      "sha256": "4eef9da403f9c43c612c3612abed445dc37a4707a6ca95e35a5772430ccb0159"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-geographic_standard_top10.parquet",
+      "bytes": 1717898,
+      "sha256": "c94b1caa1adf64295bb1dd33c3714cdfe7d436dc227100d968f6ad9f6fdaeb34"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-semantic-context_nonlocal_descriptor_differences.parquet",
+      "bytes": 12527966,
+      "sha256": "8fb43538269fbe75b48d4610961db54c4d75243340a6b33daf2f7a3fc85bc7e9"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-semantic-context_nonlocal_top10.parquet",
+      "bytes": 1717437,
+      "sha256": "57ce9f3e3f9828548541c6eac38574244a39755fcabaa5a9e3000ac287901bab"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-semantic-context_standard_descriptor_differences.parquet",
+      "bytes": 11859987,
+      "sha256": "12f5f3607df7ff1d9b82ec3259bb59afc896d8fcc13c055063ebaf04f2baa3e4"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-semantic-context_standard_top10.parquet",
+      "bytes": 1662563,
+      "sha256": "d0f2e6ced024e8a9fbb5504023c0c64d864a6a8f81caac7dab784a97c2f8bc2e"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-semantic_nonlocal_descriptor_differences.parquet",
+      "bytes": 12539325,
+      "sha256": "feb9fc20730037c298f85304cee15097306e5205386ece33c47d24a3033ce55d"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-semantic_nonlocal_top10.parquet",
+      "bytes": 1718343,
+      "sha256": "73c0ca2acafeb7ef11bdd807e85925b37b51147631aba0c580ae678efaedde48"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-semantic_standard_descriptor_differences.parquet",
+      "bytes": 11909239,
+      "sha256": "32aa0531dc559b406b2c04e9a0aa2688439f2888e351f35f01df017a7bd25624"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/VM-semantic_standard_top10.parquet",
+      "bytes": 1667223,
+      "sha256": "e4ed49fb7fbfa71c60f1adc06204035e7fe0236db3fd8f5930949cc210d11976"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/descriptor_profiles.csv",
+      "bytes": 217625,
+      "sha256": "3bd67ffbcf9499e421543d284892852d336951f4e3e76a8ded43d87e59bf3ba8"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/duplicate_embedding_groups.parquet",
+      "bytes": 23438,
+      "sha256": "b5c0bcb1a2b77899e2b18fb7c9c3a7cc92d3b7eb033cf97ebfe27640d6528220"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/duplicate_summary.csv",
+      "bytes": 512,
+      "sha256": "f3cd8c5bd59d270d094c71f6b2d311f8614bd3d7ecc08f2aad66f6b7199d3712"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/fm_semantic_context_nonlocal_descriptor_differences.parquet",
+      "bytes": 12271416,
+      "sha256": "6e8dab9c10de848d31056d75bb55c4708085777b4a7cafb69b39ab3e8707709d"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/fm_semantic_context_nonlocal_top10.parquet",
+      "bytes": 1711864,
+      "sha256": "5f38adfc34a4fb8775b838d542eb6543d2fcbd80e4a01782cac874b84f54b036"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/fm_semantic_context_standard_descriptor_differences.parquet",
+      "bytes": 12096254,
+      "sha256": "ef4bc5bd78a8b92e4bb3fc3a97a988ff37f02760ef3f91fd5d06c31fab8c6587"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/fm_semantic_context_standard_top10.parquet",
+      "bytes": 1695289,
+      "sha256": "82b9bb78fd4b672d70d08f0a1af07269ca69ff98afccedeadace15e1bd434b62"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/manifest.json",
+      "bytes": 15298,
+      "sha256": "37f13a18ef8d086bfec7312f46afe9133a487b89339f4e6a2e4f0d0b70ab6685"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/nonlocal_agreement_top1.csv",
+      "bytes": 2037,
+      "sha256": "af8bca8ee5d83579201771d987731a37837a53ddb23db657029cd2c5a1c32fb3"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/nonlocal_agreement_top10.csv",
+      "bytes": 1991,
+      "sha256": "b8257fdb15e53a99b49320f1a215e8272693abef99b0dc45acdaee6ed02ac3ca"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/nonlocal_agreement_top10_display.csv",
+      "bytes": 1975,
+      "sha256": "d86e12e08e5a067166f7c920cad9cd56af8594231d23b448f8e7bbb473d3bf7b"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/nonlocal_agreement_top1_display.csv",
+      "bytes": 2021,
+      "sha256": "1f2a02fdf7db4bed392fdc174330d235da0a353ada23ed56771103824d3e085d"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/nonlocal_agreement_top5.csv",
+      "bytes": 1987,
+      "sha256": "1eb6a16b9f07a1e6dccf86109fee69114ea61e6be58a9788b5e533565a1c606a"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/nonlocal_agreement_top5_display.csv",
+      "bytes": 1971,
+      "sha256": "02bf670c21f5290a30711f9280bddd159e2d69463822bac0337ab3939a7d0c3a"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/query_selection.json",
+      "bytes": 2274,
+      "sha256": "930c2f2f66a0be357fd6831c466559342e535223fb40758801856b2e23453961"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/rank1_distances.csv",
+      "bytes": 2831,
+      "sha256": "0fd89ab69e2500e7a3a1ae06cf6f905b69874f90e44fd422e83dc0b99d72bac8"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/representative_comparisons.parquet",
+      "bytes": 28102,
+      "sha256": "936625cde8efddf1a68a31e728b8febc99581119f5675afa5e714a783720f124"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/retrieval_distance_summaries.csv",
+      "bytes": 34877,
+      "sha256": "31c052c7aec1b8db17269f36455ddeecf80fce78cadb419b05f091f00a6dbfea"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/standard_agreement_top1.csv",
+      "bytes": 1891,
+      "sha256": "952cb308afa2d6f2082b0088c3ff94778c555015692974acb75d2a99af5a0c83"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/standard_agreement_top10.csv",
+      "bytes": 1937,
+      "sha256": "1d9b4f920f50c41599cae15702d6c53ce8e799fce19925fc86e6725bbda568ae"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/standard_agreement_top10_display.csv",
+      "bytes": 1921,
+      "sha256": "aa1013f58e880bd69f82569f6d3a74059a429f2bc53ed75232992707321eede1"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/standard_agreement_top1_display.csv",
+      "bytes": 1875,
+      "sha256": "a8713c681815e29cd19265caf009d19d936fc7ebe9fce15379595985750f386e"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/standard_agreement_top5.csv",
+      "bytes": 2023,
+      "sha256": "5144e94eec307b6dad0c495d76f7f6982fa7a5a34d56a645d302ef4214a0f055"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/standard_agreement_top5_display.csv",
+      "bytes": 2007,
+      "sha256": "13666779fa900285250d6a1c577760b038d7ce04af6cde63a5a6bc16e15291f9"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/targeted_comparisons.csv",
+      "bytes": 3823,
+      "sha256": "c30502920d789ba399770d8f82dd181116ddaf84696c460540e229a73882d8f1"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/targeted_descriptor_changes.csv",
+      "bytes": 193139,
+      "sha256": "5d8160455a64d1eab381808e8ee4a680242c51d3154eb5380e2813f1b459b521"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/targeted_queries.parquet",
+      "bytes": 3542174,
+      "sha256": "1f52e8b86abe8080d207fa1143d2900971b6f99da9e24484b8ee0e74c1c16e3b"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/vm_all_semantic_context_nonlocal_descriptor_differences.parquet",
+      "bytes": 12369921,
+      "sha256": "16f58898faf4044dd4fbb9b6b81e9ad6b379a52514c01cb485ee05074567a94e"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/vm_all_semantic_context_nonlocal_top10.parquet",
+      "bytes": 1706166,
+      "sha256": "010c24eb44bf3c36f4393cdf291e8d170928a5b565a65afbe7f3e19496b7f650"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/vm_all_semantic_context_standard_descriptor_differences.parquet",
+      "bytes": 12294497,
+      "sha256": "dd2f968f15482c6f2e90931b979208cdd96dd27674de374ce491611409c83f26"
+    },
+    {
+      "path": "/mnt/hdd002/dhnyu/fusedata/experiments/ablation10_20261119/analysis/vm_all_semantic_context_standard_top10.parquet",
+      "bytes": 1698868,
+      "sha256": "b86c81cc732db0d51e4bb710ffa013fb4ea8dd1eb7622d58839e103b7555ba8d"
+    }
+  ],
+  "file_count": 1212
+}

@@ -1,0 +1,9 @@
+id,severity,status,evidence_and_required_action
+R01,HIGH,OPEN,"Default research entrypoint represents historical 128-dimensional plan, while authoritative dissertation and ablation10 use 256 dimensions. Preserve historical lineage; implement explicit current experiment selection."
+R02,HIGH,OPEN,a10_sources combines configuration and all Python sources. Evaluation-only changes can invalidate training orchestration; no A–I execution tests performed.
+R03,HIGH,OPEN,launch returns existing selected.json before binding it to changed configuration. New runs need isolated immutable configuration identities before DAG changes.
+R04,MEDIUM,OPEN,"R/ablation10_targets.R selects Python from PATH, without explicit environment identity."
+R05,MEDIUM,OPEN,renv is absent from current R environment; environment lock not created. Do not mutate shared environment automatically.
+R06,MEDIUM,OPEN,"Full raw-data inventory, dynamic import graph, scene-level equivalence, DDP/resume and end-to-end reproduction pending."
+R07,MEDIUM,OPEN,123 initial untracked paths plus 11 modified tracked files are user work; backup refs alone do not preserve these. External patch/archive created.
+R08,LOW,OPEN,main.pdf absent at documented template path; current Typst methodology/results sources inspected instead.

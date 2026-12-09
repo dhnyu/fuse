@@ -74,7 +74,7 @@ def test_empty_and_poi_only(name,types):
 
 def test_ranking_eligibility_and_tie_order():
     import numpy as np
-    from ablation5_analysis import top_indices,overlap
+    from ablation10_analysis import top_indices,overlap
     x=np.ones((6,3),dtype=np.float32)/np.sqrt(3)
     xy=np.array([[0,0],[1,0],[2000,0],[4000,0],[6000,0],[8000,0]])
     ranked=top_indices(x,xy,k=2)

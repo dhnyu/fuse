@@ -80,8 +80,21 @@ producer_bank_inputs <- function(settings) {
   c(settings$augmentation$plan,plan$parent_tar,plan$resources_path)
 }
 producer_descriptor_input_files <- function(settings) {
-  cfg <- jsonlite::read_json('config/s11_execution.json')
-  c(unlist(lapply(cfg$p3_pins,function(x) x$path),use.names=FALSE),names(settings$descriptors$sources),'config/s11_representation_analysis.json','config/s11_representation_analysis.lock.json','config/s11_execution.json')
+  cfg <- jsonlite::read_json('config/s11_execution.json',simplifyVector=FALSE)
+  lock <- jsonlite::read_json('config/s11_representation_analysis.lock.json',simplifyVector=FALSE)
+  gallery <- jsonlite::read_json(lock$parents$gallery$path,simplifyVector=TRUE)$body$rows
+  ids <- head(sort(gallery$scene_id,method='radix'),settings$descriptors$scenes)
+  index <- arrow::read_parquet(cfg$p3_pins$index$path,as_data_frame=TRUE)
+  selected <- index[match(ids,index$scene_id),,drop=FALSE]
+  stopifnot(!anyNA(selected$scene_id))
+  files <- c(unlist(lapply(cfg$p3_pins,function(x) x$path),use.names=FALSE),
+    unlist(lapply(lock$parents[c('gallery','models','categories')],function(x)x$path),use.names=FALSE),
+    file.path(cfg$p3_root,'shards',selected$branch_id,selected$payload_filename),names(settings$descriptors$sources),
+    'config/s11_representation_analysis.json','config/s11_representation_analysis.lock.json','config/s11_execution.json',
+    'config/schemas/s11_representation_analysis.schema.json',
+    '/mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/s11_representation/df3b397b64b6aeebde547b2e/descriptor_acceptance/accepted/descriptors.parquet')
+  stopifnot(all(file.exists(files)))
+  unique(files)
 }
 
 producer_converter_sources <- function(settings) {

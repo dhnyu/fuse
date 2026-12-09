@@ -29,7 +29,7 @@ canonical_run <- function(stage, request, python) {
   path <- readLines(response, warn=FALSE)
   stopifnot(length(path)==1L, file.exists(path), file.info(path)$size > 0)
   receipt <- jsonlite::read_json(path)
-  payloads <- switch(stage,bank=vapply(receipt$result$files,function(x)x$path,character(1)),train=receipt$checkpoint,infer=c(receipt$result$embeddings,receipt$result$scene_ids),outputs=vapply(receipt$result$files,function(x)x$path,character(1)),character())
+  payloads <- switch(stage,bank=vapply(receipt$result$files,function(x)x$path,character(1)),train=receipt$checkpoint,smoke=receipt$checkpoint,infer=c(receipt$result$embeddings,receipt$result$scene_ids),outputs=vapply(receipt$result$files,function(x)x$path,character(1)),character())
   stopifnot(all(file.exists(payloads)))
   c(path,payloads)
 }

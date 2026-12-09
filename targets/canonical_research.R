@@ -3,7 +3,7 @@
 list_canonical <- list(
  tar_target(thesis_run_manifest, canonical_finish(thesis_config,thesis_checkpoints,thesis_retrieval), format='file'),
  tar_target(thesis_prepared_manifests, canonical_prepared_manifests(), format='file'),
- tar_target(thesis_training_smoke_sources, c(canonical_source_files(c('canonical_training','ablation10_runtime')),'config/ablation10.yml','config/training.yml','config/model_inputs.yml'), format='file'),
+ tar_target(thesis_training_smoke_sources, c(canonical_source_files(c('canonical_training','ablation10_runtime')),'config/ablation10.yml','config/training.yml','config/model_inputs.yml','config/producer_pilot.yml'), format='file'),
  tar_target(thesis_training_smoke, {thesis_prepared_manifests; thesis_training_smoke_sources; thesis_checkpoints; canonical_run('smoke',list(output_root=thesis_artifact_config$output_root,sources=thesis_training_smoke_sources,config=thesis_artifact_config),thesis_python)}, format='file',resources=tar_resources(crew=tar_resources_crew(controller='controller_gpu_02'))),
  tar_target(thesis_config_file, canonical_config_path, format='file'),
  tar_target(thesis_config, canonical_config(thesis_config_file)),

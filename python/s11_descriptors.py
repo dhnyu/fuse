@@ -33,8 +33,8 @@ def reader_threads():
     blosc.set_nthreads(1)
     zarr.config.set({"async.concurrency": 1, "threading.max_workers": 1})
 
-def p3_index():
-    _, lock, execution = configuration()
+def p3_index(context=None):
+    _, lock, execution = configuration() if context is None else context
     for pin in execution["p3_pins"].values():
         require(file_sha256(pin["path"]) == pin["sha256"], "P3_PARENT_HASH")
     accepted = read_json(execution["p3_pins"]["acceptance"]["path"])
@@ -101,8 +101,8 @@ def raster_descriptors(fractions, lc_support, lc_mask, dem, dem_support, dem_mas
     result["elevation_variability"] = record(sd, dem_support)
     return result, qc
 
-def dictionary():
-    contract, lock, _ = configuration()
+def dictionary(context=None):
+    contract, lock, _ = configuration() if context is None else context
     entries = read_json(lock["parents"]["categories"]["path"])["entries"]
     attributes = {"building_use_composition": "A9", "building_structure_composition": "A11",
         "road_type_composition": "ROAD_TYPE", "road_hierarchy_composition": "ROAD_RANK", "poi_l2_composition": "CLASS_L2"}
@@ -121,9 +121,9 @@ def dictionary():
     require(len(result) == len({r["id"] for r in result}) == 22, "REGISTRY_22")
     return result
 
-def validate_records(records, expected_ids):
+def validate_records(records, expected_ids, registry=None):
     assert_population([r["scene_id"] for r in records], expected_ids)
-    registry = dictionary(); names = [d["id"] for d in registry]
+    registry = dictionary() if registry is None else registry; names = [d["id"] for d in registry]
     for row in records:
         require(set(row["descriptors"]) == set(names), "DESCRIPTOR_REGISTRY")
         for d in registry:
@@ -139,9 +139,9 @@ def validate_records(records, expected_ids):
                     require(v.shape == (len(d["category_keys"]),) and np.all(v >= 0) and abs(v.sum()-1) <= 1e-6, "DESCRIPTOR_COMPOSITION")
                     require(value["category_keys"] == d["category_keys"], "CATEGORY_ORDER")
 
-def extract_records(spec, temporary):
+def extract_records(spec, temporary, context=None):
     """One authenticated P3 tar; read only selected rows and raster chunks."""
-    _, lock, _ = configuration()
+    _, lock, _ = configuration() if context is None else context
     reader_threads()
     gallery = read_json(lock["parents"]["gallery"]["path"])["body"]["rows"]
     centers = {r["scene_id"]:(r["center_x"],r["center_y"]) for r in gallery}
@@ -202,7 +202,7 @@ def extract_records(spec, temporary):
         raster, qc = raster_descriptors(lc["class_fraction"][z], lc["valid_support_ratio"][z], lc["valid_mask"][z],
             dem["raw_mean_m"][z], dem["valid_support_ratio"][z], dem["valid_mask"][z])
         row["descriptors"].update(raster); row["qc"]["raster"] = qc
-    validate_records(records, selected)
+    validate_records(records, selected, dictionary(context))
     require(file_sha256(spec["path"]) == spec["sha256"], "P3_CHANGED_DURING_READ")
     return records
 

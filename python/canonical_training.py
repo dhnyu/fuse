@@ -1,67 +1,132 @@
-"""Two-update real prepared-data DDP smoke; never writes thesis checkpoints."""
-import json, os, subprocess, sys
+"""Common fresh/resume DDP producer using unchanged thesis update and selection kernels."""
+import copy,json,os,signal,subprocess,sys
 from pathlib import Path
-from canonical_identity import identity, sha, publish
+from canonical_identity import identity,sha,publish
+
+SUPPORTED={'model','seed','peak_learning_rate','temperature','negative_exclusion_m','ema','queue_capacity','epochs','updates_per_epoch','validation_scenes','patience','nccl_p2p_disable','stop_after_epoch','mask_probability','timeout_seconds','validation_interval'}
 
 
-def smoke(request):
+def training_binding(request):
+    import importlib.metadata as md
+    from ablation10_runtime import config,parameters
+    cfg=copy.deepcopy(request['config']['training'])
+    unknown=set(cfg)-SUPPORTED
+    if unknown:raise ValueError('Unsupported training configuration: '+str(sorted(unknown)))
+    if cfg['model'] not in __import__('ablation10_models').NAMES:raise ValueError('Unknown model')
+    if min(cfg['epochs'],cfg['updates_per_epoch'],cfg['validation_scenes'],cfg['queue_capacity'])<1 or cfg['updates_per_epoch']>76:raise ValueError('Invalid training budget')
+    if cfg['temperature']<=0 or cfg['negative_exclusion_m']<0 or not 0<=cfg['ema']<=1 or cfg.get('validation_interval',5)<1:raise ValueError('Invalid training hyperparameter')
+    cfg.pop('stop_after_epoch',None)
+    cfg.pop('timeout_seconds',None)
+    cache=Path(config()['prepared_cache'])
+    return dict(schema=2,training=cfg,effective_model=parameters(cfg['model'])[0]['model'],prepared={str(cache/p):sha(cache/p) for p in ('acceptance.json','production_cache_manifest.json','canonical_cache_plan.json')},sources=request.get('implementation'),environment=dict(python=sys.version,torch=md.version('torch'),numpy=md.version('numpy')))
+
+
+def train(request):
     from ablation10_pipeline import gpu_locks
-    binding={'model':'VM-semantic','source':sha(__file__),'purpose':'two_updates_resume_smoke','dependencies':request.get('implementation'),'config':request.get('config')}
-    root=Path(request['output_root'])/'training_smoke'/identity(binding)
-    # Each attempt is isolated. Failed attempts are never adopted as completed.
-    import tempfile
-    root.mkdir(parents=True,exist_ok=True)
-    attempt=Path(tempfile.mkdtemp(prefix='attempt_',dir=root))
-    env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',NCCL_P2P_DISABLE='1',NCCL_DEBUG='WARN')
-    with gpu_locks(), (attempt/'ddp.log').open('w') as log:
-        command=[sys.executable,'-m','torch.distributed.run','--standalone','--nproc_per_node=2',__file__,'worker',str(attempt)]
+    binding=training_binding(request);cfg=request['config']['training']
+    root=Path(request['config']['output_root'])/'training'/identity(binding);root.mkdir(parents=True,exist_ok=True)
+    selected=root/'selected.json'
+    if selected.exists():
+        value=json.loads(selected.read_text())
+        if value['binding']!=binding or sha(value['checkpoint'])!=value['sha256']:raise ValueError('Fresh checkpoint identity/checksum mismatch')
+        return str(selected)
+    mode=request['mode']
+    if mode not in ('train','resume'):raise ValueError('Explicit train/resume mode required')
+    if mode=='train' and (root/'rank0.pt').exists():raise RuntimeError('Incomplete training exists; select explicit resume mode')
+    if mode=='resume' and not (root/'rank0.pt').exists():raise FileNotFoundError('Resume checkpoint absent')
+    worker_request=root/'worker_request.json'
+    revision=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True)
+    dirty=subprocess.run(['git','diff','--quiet'],capture_output=True).returncode != 0
+    provenance=dict(git_commit=revision.stdout.strip() if revision.returncode==0 else 'unversioned copied fixture',dirty_worktree=dirty,python=sys.executable)
+    env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
+    # Explicit pilot transport option, not an unconditional production default.
+    if cfg['nccl_p2p_disable']:env['NCCL_P2P_DISABLE']='1'
+    with gpu_locks(),(root/(mode+'.log')).open('w') as log:
+        worker_request.write_text(json.dumps(dict(binding=binding,stop_after_epoch=cfg.get('stop_after_epoch'),mode=mode,provenance=provenance)))
+        with (root/'attempts.jsonl').open('a') as events:events.write(json.dumps(dict(mode=mode,provenance=provenance))+'\n')
+        command=[sys.executable,'-m','torch.distributed.run','--standalone','--nproc_per_node=2',__file__,str(root)]
         process=subprocess.Popen(command,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-        try:
-            status=process.wait(timeout=180)
+        try:status=process.wait(timeout=cfg.get('timeout_seconds',180))
         except BaseException:
-            import signal
             os.killpg(process.pid,signal.SIGTERM)
             try:process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid,signal.SIGKILL);process.wait()
+            except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait()
             raise
         if status:raise subprocess.CalledProcessError(status,command)
-    result=json.loads((attempt/'result.json').read_text())
-    return publish(request['output_root'],'training_smoke_completed',dict(binding,attempt=str(attempt)),result)
+    if not selected.exists():raise RuntimeError('Training deliberately stopped incomplete; resume the same identity')
+    value=json.loads(selected.read_text())
+    if value['binding']!=binding or sha(value['checkpoint'])!=value['sha256']:raise ValueError('Invalid selected checkpoint')
+    return str(selected)
+
+
+def load_training_values(cfg):
+    import ablation10_runtime as rt
+    v=rt.load_values(cfg['model'],verify_payloads=True);v['config']=copy.deepcopy(v['config'])
+    v['config']['training']['root_seed']=cfg['seed']
+    if 'mask_probability' in cfg:
+        if not 0<=cfg['mask_probability']<=1:raise ValueError('Invalid online masking probability')
+        v['config']['training']['modality_mask_probability']=cfg['mask_probability']
+    v['config']['objective']['contrastive_temperature']=cfg['temperature']
+    v['config']['objective']['negative_exclusion_distance_m']=cfg['negative_exclusion_m']
+    v['config']['ema']['coefficient']=cfg['ema']
+    return v
 
 
 def worker(root):
-    import torch
+    import datetime,torch
     import torch.distributed as dist
     from torch.nn.parallel import DistributedDataParallel as DDP
     import ablation10_runtime as rt
+    from ablation10_models import MomentumModel
     from training_configuration import ExactScheduler
-    from training_support import empty_queue,state_content_digest
-    root=Path(root)
-    v,rank,device,model=rt.initialize('VM-semantic')
+    from training_support import empty_queue,state_content_digest,to_device
+    root=Path(root);request=json.loads((root/'worker_request.json').read_text());binding=request['binding'];cfg=binding['training']
+    v=load_training_values(cfg);rank=int(os.environ['LOCAL_RANK']);device=rt.configure_process(v['config'],rank)
+    dist.init_process_group('nccl',device_id=device,timeout=datetime.timedelta(seconds=60))
     try:
-        optimizer=torch.optim.AdamW(model.online.parameters(),lr=.001,weight_decay=v['config']['optimizer']['weight_decay'],betas=tuple(v['config']['optimizer']['betas']),eps=v['config']['optimizer']['eps'])
-        scheduler=ExactScheduler(optimizer,.001);queue=empty_queue(device,8192,256)
+        model=MomentumModel(v['model_config'],v['vocabulary_sizes'],cfg['model']).to(device)
+        optimizer=torch.optim.AdamW(model.online.parameters(),lr=cfg['peak_learning_rate'],weight_decay=v['config']['optimizer']['weight_decay'],betas=tuple(v['config']['optimizer']['betas']),eps=v['config']['optimizer']['eps'])
+        scheduler=ExactScheduler(optimizer,cfg['peak_learning_rate']);queue=empty_queue(device,cfg['queue_capacity'],256)
+        start=1;history=[];best=None;wait=0
+        state=root/f'rank{rank}.pt'
+        if request['mode']=='resume':
+            cp=torch.load(state,map_location='cpu',weights_only=False)
+            if cp['binding']!=binding:raise ValueError('Resume identity mismatch')
+            model.online.load_state_dict(cp['online']);model.target.load_state_dict(cp['target']);optimizer.load_state_dict(cp['optimizer'])
+            scheduler=ExactScheduler(optimizer,cfg['peak_learning_rate'],cp['update']);queue=to_device(cp['queue'],device)
+            rt.restore_rng(cp['rng']);start=cp['epoch']+1;history=cp['history'];best=cp['best'];wait=cp['wait']
         ddp=DDP(model.online,device_ids=[rank],find_unused_parameters=False,bucket_cap_mb=50)
-        first=rt.update(ddp,model,v,optimizer,scheduler,queue,device,rank,1,0)
-        cp=dict(online=model.online.state_dict(),target=model.target.state_dict(),optimizer=optimizer.state_dict(),queue=queue,update=scheduler.completed_updates,rng=rt.rng())
-        path=root/f'rank{rank}.pt';torch.save(cp,path)
-        before=state_content_digest(model.online.state_dict())
-        restored=torch.load(path,map_location=device,weights_only=False)
-        model.online.load_state_dict(restored['online']);model.target.load_state_dict(restored['target']);optimizer.load_state_dict(restored['optimizer'])
-        scheduler=ExactScheduler(optimizer,.001,restored['update']);queue=restored['queue']
-        # CPU RNG tensors must remain on CPU when restoring the captured state.
-        restored['rng']['torch']=restored['rng']['torch'].cpu();restored['rng']['cuda']=restored['rng']['cuda'].cpu();rt.restore_rng(restored['rng'])
-        assert before==state_content_digest(model.online.state_dict())
-        second=rt.update(ddp,model,v,optimizer,scheduler,queue,device,rank,1,1)
-        assert second['update']==2 and second['queue_count']==128
-        validation=rt.validation(model.online,v,device,rank,1,limit=16)
-        digests=[None]*2;dist.all_gather_object(digests,state_content_digest(queue));assert digests[0]==digests[1]
+        for epoch in range(start,cfg['epochs']+1):
+            trace=[rt.update(ddp,model,v,optimizer,scheduler,queue,device,rank,epoch,i) for i in range(cfg['updates_per_epoch'])]
+            due=epoch % cfg.get('validation_interval',5)==0 or epoch==cfg['epochs']
+            if due:
+                validation=rt.validation(model.online,v,device,rank,epoch,limit=cfg['validation_scenes'])
+                history.append(dict(trace=trace,validation=validation))
+                selected,_=rt.evaluate_selection_candidate(validation,best,1e-4)
+                reset=rt.qualifies_patience_reset(validation,best,1e-4);wait=0 if reset else wait+1
+                if selected:
+                    best=dict(validation,checkpoint=str(root/'best.pt'))
+                    if rank==0:
+                        temp=root/'best.stage.pt';torch.save(dict(online_model=model.online.state_dict(),model=cfg['model'],binding=binding),temp);temp.replace(root/'best.pt')
+            else:history.append(dict(trace=trace,validation=None))
+            cp=dict(binding=binding,online=model.online.state_dict(),target=model.target.state_dict(),optimizer=optimizer.state_dict(),queue=queue,rng=rt.rng(),update=scheduler.completed_updates,epoch=epoch,history=history,best=best,wait=wait)
+            temp=root/f'rank{rank}.stage.pt';torch.save(cp,temp);temp.replace(state)
+            digests=[None]*2;dist.all_gather_object(digests,state_content_digest(queue));assert digests[0]==digests[1]
+            if rank==0:(root/'progress.json').write_text(json.dumps(dict(status='incomplete',epoch=epoch,updates=scheduler.completed_updates,queue_synchronized=True,history=history)))
+            dist.barrier()
+            if request['stop_after_epoch'] and epoch>=request['stop_after_epoch'] and epoch<cfg['epochs']:return
+            if wait>=cfg['patience']:break
         if rank==0:
-            (root/'result.json').write_text(json.dumps(dict(status='PASS',trace=[first,second],validation=validation,resume='save/load state then second optimizer update',world_size=2,queue_synchronized=True,peak_vram_bytes=torch.cuda.max_memory_allocated(),scope='real prepared cache; no raw preprocessing or full training')))
-    finally:
-        dist.destroy_process_group()
+            checkpoint=str(root/'best.pt')
+            value=dict(schema_version=2,status='complete',legacy=False,binding=binding,provenance=request.get('provenance'),checkpoint=checkpoint,sha256=sha(checkpoint),best=best,history=history,peak_vram_bytes=torch.cuda.max_memory_allocated())
+            temp=root/'selected.stage.json';temp.write_text(json.dumps(value));temp.replace(root/'selected.json')
+    finally:dist.destroy_process_group()
 
 
-if __name__=='__main__':
-    worker(sys.argv[2])
+def smoke(request):
+    import yaml
+    config=yaml.safe_load(Path('config/producer_pilot.yml').read_text());config['output_root']=request['output_root']
+    return train(dict(config=config,mode='train',implementation=request.get('implementation')))
+
+
+if __name__=='__main__':worker(sys.argv[1])

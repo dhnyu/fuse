@@ -5,7 +5,7 @@ import yaml
 root=Path(__file__).resolve().parents[2]
 work=Path(tempfile.mkdtemp(prefix='fuse-canonical-incremental-'))
 for name in ['R','targets','config','python']:(work/name).mkdir()
-for name in ['_targets.R','R/canonical_pipeline.R','targets/canonical_research.R','config/thesis_pipeline.yml']:
+for name in ['_targets.R','R/canonical_pipeline.R','targets/canonical_research.R','config/thesis_pipeline.yml','R/canonical_producers.R','R/scene_index_support.R','R/vector_observations.R']:
     shutil.copy2(root/name,work/name)
 for p in (root/'python').glob('canonical_*.py'):shutil.copy2(p,work/'python'/p.name)
 cfg=yaml.safe_load((work/'config/thesis_pipeline.yml').read_text());cfg['output_root']=str(work/'outputs')

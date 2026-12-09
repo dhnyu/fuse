@@ -1,0 +1,41 @@
+schema_version: 1
+output_root: /mnt/hdd002/dhnyu/fusedata/refactoring/phase2
+raw:
+  source: road
+scene:
+  width_m: 500
+  count: 3
+augmentation:
+  plan: /mnt/hdd002/dhnyu/fusedata/scene_data/reduced/augmentation_banks/augbank_f0c7083cca57c1426e710351/plans/abp_e36e53550f28b4ee711b1763/spec-ab_0ee96bcac50fb47e33a3fc73.json
+  profile: main_1.0x
+  views: 2
+  scenes: 2
+visualization:
+  palette: viridis
+descriptors:
+  scenes: 2
+  sources:
+    /members/dhnyu/dhnyu-masters-dissertation/template/sections/appendices/geographic-scene-descriptor-definitions.typ: e277cafda6067cde6b71658f37ecce47fd72a9e788bb9f5cd479944d2c095360
+    /members/dhnyu/dhnyu-masters-dissertation/template/materials/tables/geographic-scene-descriptor-definitions-table.typ: a50bded50676683ed4f4788058d37cd730da8fc43424f1e213bb56b9d7bc5a4d
+training:
+  model: VM-semantic
+  seed: 555331312
+  peak_learning_rate: 0.001
+  temperature: 0.1
+  negative_exclusion_m: 750
+  ema: 0.999
+  queue_capacity: 8192
+  epochs: 2
+  updates_per_epoch: 2
+  validation_scenes: 16
+  patience: 4
+  nccl_p2p_disable: true
+  stop_after_epoch: null
+  validation_interval: 1
+inference:
+  split: evaluation
+  scenes: 6
+retrieval:
+  nonlocal_m: 0
+  top_k: 5
+  query_count: 6

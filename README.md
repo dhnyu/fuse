@@ -1,38 +1,53 @@
-## Canonical thesis compatibility pipeline
+## Canonical pipeline profiles (Phase 2)
 
-The default `_targets.R` now selects the dissertation's final ten models at
-256 dimensions. It uses a new external store, leaving historical stores intact.
-`config/thesis_pipeline.yml` selects the explicit rgeo Python executable, immutable
-study inputs and isolated outputs. `_targets_ablation10.R` is a compatibility
-alias for this same graph.
+`_targets.R` is the single entrypoint. Its default adopts verified thesis
+checkpoints/embeddings and computes retrieval; it starts no GPU training or
+regression smoke. Configuration selects supported experiments without copying
+pipelines. Existing research assets and Inspector services remain separate.
 
 ```sh
-Rscript -e 'targets::tar_make(names = thesis_retrieval)'
-Rscript -e 'targets::tar_make(names = thesis_inference_regression)'
-Rscript -e 'targets::tar_make(names = thesis_training_smoke)'
-Rscript -e 'targets::tar_outdated()'
+Rscript scripts/run_pipeline.R adopt
+Rscript scripts/run_pipeline.R raw-pilot config/producer_pilot.yml
+Rscript scripts/run_pipeline.R augmentation-pilot config/producer_pilot.yml
+Rscript scripts/run_pipeline.R train config/producer_pilot.yml
+Rscript scripts/run_pipeline.R resume config/producer_pilot.yml
+Rscript scripts/run_pipeline.R descriptors config/producer_pilot.yml
+Rscript scripts/run_pipeline.R validation
 ```
 
-Retrieval uses the full 9,000-scene gallery and six queries by default. Set
-`retrieval.query_count: 9000` for all queries. Real inference regression compares
-six fixed index-spaced scenes per model with existing saved embeddings. The DDP
-smoke performs two optimizer updates on actual prepared inputs, with checkpoint
-save/load between updates; it is not full thesis retraining. GPU tasks serialize
-on one controller and acquire both existing GPU locks. Each rank uses one thread.
+The runner uses separate external stores for profiles. `adopt` accepts an
+optional thesis config; producer profiles accept an optional producer config.
+Standard `targets::tar_make()` and `tar_outdated()` also use the default profile.
 
-This graph currently covers validated legacy checkpoint adoption, retrieval,
-real-scene inference regression and prepared-data training smoke. Raw-data
-preprocessing, full training/selection, descriptor/figure/Inspector generation
-are not yet integrated. Historical helpers remain for verified provenance.
-Changing scientific settings rejects legacy reuse and requires a future fresh
-training producer. Hash-matched legacy adoption is explicitly labeled legacy.
-No changed experiment silently reuses a historical checkpoint as a fresh result.
-Failed subprocesses fail the target. Completed receipts use immutable stage
-identities; they do not overwrite historical results.
+Current producer scope: raw road ZIP smoke conversion and bounded road windows;
+new P4 views from accepted original P3 scenes; fresh/resume DDP training from the
+accepted prepared dataset; selected-checkpoint inference on original evaluation
+scenes; Standard/Non-local retrieval; diagnostic CSV/PNG/HTML; and independent
+22-descriptor regeneration from original P3 observations. The pilot config uses
+2 epochs × 2 updates and explicit pilot validation/transport settings. Supported
+model families and temperature, negative distance, EMA, queue, seed, masking and
+learning-rate settings pass to the common trainer; unsupported keys fail.
 
-Run isolated incremental checks with
-`python tests/integration/canonical_incremental.py`. The generated canonical
-network is `artifacts/targets-network-canonical/targets-network.html`.
+Raw road scenes are technical fixtures with incomplete topology. They are not
+multimodal model-ready datasets. Newly generated banks do not yet feed a new
+prepared-cache producer. Full raw-to-training reproduction, full thesis figures,
+MC1–MC8, UMAP/variogram and native Inspector bundles remain unintegrated. The
+HTML output is a pilot review page, not the running Inspector service.
+
+Resume requires the same input/config/code/environment identity. Epoch-boundary
+optimizer, scheduler, momentum, queue and per-rank RNG states are restored.
+Changing scientific configuration starts a distinct identity, not a resume.
+Completed checkpoints are validated and reused; incomplete runs require explicit
+`resume`. Current DDP implementation requires two GPUs, batch 32 and d=256.
+`nccl_p2p_disable` is explicit in the pilot configuration; no production transport
+performance claim is made. `timeout_seconds` can set an explicit run time limit.
+
+Use `python tests/integration/producer_execution.py`, `--resume-only` or
+`--source-only` for isolated execution checks. The active consumer network is
+`artifacts/targets-network-canonical/targets-network.html`; the fresh producer
+network is in its `producers/` subdirectory. Historical notes below describe
+previous entrypoints; the removed `run_ablation10.R` operator is superseded by
+this runner. See `docs/refactoring/FINAL_REPORT.md` for tested scope and blockers.
 
 # fuse
 

@@ -49,9 +49,9 @@ def parameters(name):
  assert routed['model']['model']['d']==routed['model']['model']['d_c']==256
  return routed,j['roots'],record if old else None
 
-def load_values(name):
+def load_values(name, verify_payloads=False):
  c=config();r,roots,reuse=parameters(name);cache=Path(c['prepared_cache']);base=yaml.safe_load((ROOT/'config/training.yml').read_text())
- data=ProductionPreparedData(cache,'main_1.0x',8)
+ data=ProductionPreparedData(cache,'main_1.0x',8,verify_payloads=verify_payloads)
  vocab=build_vocabulary(roots['categories'])
  return dict(family=name,config=r['training'],model_config=r['model'],data=data,
              scene_centers=SceneCenterIndex.from_current_contract(base,c['canonical_cache']),

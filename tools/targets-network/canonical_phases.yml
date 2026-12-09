@@ -5,4 +5,4 @@ phases:
   - {id: Canonical, label: Thesis compatibility and validation, color: '#0369A1'}
 exact: {}
 rules:
-  - {phase: Canonical, pattern: '^thesis_', future: false}
+  - {phase: Canonical, pattern: '^(thesis_|producer_)', future: false}

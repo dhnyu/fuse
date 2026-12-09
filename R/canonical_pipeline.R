@@ -28,12 +28,15 @@ canonical_run <- function(stage, request, python) {
   if (status != 0L || !file.exists(response)) stop('Canonical Python stage failed: ', stage)
   path <- readLines(response, warn=FALSE)
   stopifnot(length(path)==1L, file.exists(path), file.info(path)$size > 0)
-  path
+  receipt <- jsonlite::read_json(path)
+  payloads <- switch(stage,bank=vapply(receipt$result$files,function(x)x$path,character(1)),train=receipt$checkpoint,infer=c(receipt$result$embeddings,receipt$result$scene_ids),outputs=vapply(receipt$result$files,function(x)x$path,character(1)),character())
+  stopifnot(all(file.exists(payloads)))
+  c(path,payloads)
 }
 
 canonical_source_files <- function(modules) {
   code <- paste0("import sys,json;sys.path.insert(0,'python');from canonical_identity import local_sources;print(json.dumps(local_sources(",jsonlite::toJSON(modules),")))")
-  cfg <- yaml::read_yaml('config/thesis_pipeline.yml')
+  cfg <- yaml::read_yaml(canonical_config_path)
   result <- system2(cfg$python,c('-c',shQuote(code)),stdout=TRUE)
   if (!is.null(attr(result,'status'))) stop('Source closure inspection failed')
   unlist(jsonlite::fromJSON(result),use.names=FALSE)
@@ -47,11 +50,11 @@ canonical_prepared_manifests <- function() {
   files
 }
 
-canonical_finish <- function(config, checkpoints, retrieval, regression, smoke) {
+canonical_finish <- function(config, checkpoints, retrieval, regression=character(), smoke=character()) {
   files <- c(checkpoints, retrieval, regression, smoke)
   stopifnot(all(file.exists(files)), grepl('^[A-Za-z0-9_-]+$',config$experiment_id))
   record <- list(schema_version=1L, experiment_id=config$experiment_id,
-    mode=config$mode, scope='legacy adoption, six-scene inference regression, retrieval and prepared-data DDP smoke',
+    mode=config$mode, scope='adopted checkpoints and retrieval; validation artifacts only in explicit validation profile',
     files=as.list(tools::md5sum(files)), resolved_configuration=config,
     execution_git_commit=system2('git',c('rev-parse','HEAD'),stdout=TRUE))
   key <- digest::digest(record,algo='sha256')

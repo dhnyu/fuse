@@ -1,3 +1,10 @@
 path,action,replacement,validation
 _targets.R,replaced_historical_default,targets/canonical_research.R,17-target canonical graph with actual execution; historical code preserved in Git
 _targets_ablation10.R,consolidated_entrypoint,_targets.R,compatibility alias; separate ablation10 DAG no longer default
+R/ablation10_targets.R,removed_verified_superseded,canonical targets / run_pipeline.R / baseline_20261209_verified,tracked history at 7bab0a4; no live canonical imports; snapshot caller removed together
+targets/ablation10.R,removed_verified_superseded,canonical targets / run_pipeline.R / baseline_20261209_verified,tracked history at 7bab0a4; no live canonical imports; snapshot caller removed together
+scripts/snapshot_ablation10.py,removed_verified_superseded,canonical targets / run_pipeline.R / baseline_20261209_verified,tracked history at 7bab0a4; no live canonical imports; snapshot caller removed together
+scripts/run_ablation10.R,removed_verified_superseded,canonical targets / run_pipeline.R / baseline_20261209_verified,tracked history at 7bab0a4; no live canonical imports; snapshot caller removed together
+docs/refactoring/baseline_20261209/BASELINE_MANIFEST.json,removed_verified_superseded,canonical targets / run_pipeline.R / baseline_20261209_verified,tracked history at 7bab0a4; no live canonical imports; snapshot caller removed together
+docs/refactoring/baseline_20261209/BASELINE_METRICS.json,removed_verified_superseded,canonical targets / run_pipeline.R / baseline_20261209_verified,tracked history at 7bab0a4; no live canonical imports; snapshot caller removed together
+docs/refactoring/baseline_20261209/FILE_INVENTORY.csv,removed_verified_superseded,canonical targets / run_pipeline.R / baseline_20261209_verified,tracked history at 7bab0a4; no live canonical imports; snapshot caller removed together

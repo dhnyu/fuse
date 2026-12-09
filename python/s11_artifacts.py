@@ -35,8 +35,8 @@ def write_json(path, value):
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
-def configuration():
-    contract, lock = load_frozen_contract()
+def configuration(verify_dissertation=True):
+    contract, lock = load_frozen_contract(verify_dissertation=verify_dissertation)
     execution = read_json(ROOT / "config/s11_execution.json")
     require(execution["contract_sha256"] == lock["contract_sha256"], "EXECUTION_CONTRACT")
     require(execution["workers"] == execution["threads"] == 1, "EXECUTION_RESOURCES")

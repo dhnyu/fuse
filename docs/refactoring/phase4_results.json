@@ -286,6 +286,7 @@
         "evaluation": 3
       },
       "training_only_refit_exact": true,
+      "training_view_reads": 128,
       "training_resource_sha256": "7f569009eba1e1dd73f94f81bcdd363537e97daec7a733dd473e9c214f074cb9",
       "width_m": 500,
       "window_area_m2": 250000,
@@ -308,6 +309,7 @@
         "evaluation": 3
       },
       "training_only_refit_exact": true,
+      "training_view_reads": 128,
       "training_resource_sha256": "ab806b54c66d5cf1900d99d49f0cab82056380809cec21edd54701b66d53976d",
       "width_m": 250,
       "window_area_m2": 62500,
@@ -330,6 +332,7 @@
         "evaluation": 3
       },
       "training_only_refit_exact": true,
+      "training_view_reads": 0,
       "training_resource_sha256": "72b82166a2118c7e9e991609aac61900451225bc03670ef0ed6e40513c3e620e",
       "width_m": 250,
       "window_area_m2": 62500,
@@ -928,7 +931,24 @@
     "main_only_commits": 0,
     "branch_protected": false,
     "strategy": "fast-forward in separate clean worktree; normal non-force push",
-    "execution": "pending integration verification; final receipt records actual local/remote outcome"
+    "execution": "PASS: clean-worktree fast-forward and normal main push succeeded",
+    "validated_integration_commit": "33c7372c022510897b4822ca4ba39fcf243fde5f",
+    "verified_remote_integration_commit": "33c7372c022510897b4822ca4ba39fcf243fde5f",
+    "main_default_validation": {
+      "status": "PASS",
+      "manifest_targets": 12,
+      "completed_config_file_only": 1,
+      "reused_execution_units": 38,
+      "unexpected_GPU_training": false,
+      "log": "logs/20261209_phase4_main_validation_verified.log"
+    },
+    "final_receipt": "/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/promotion_receipt.json",
+    "documentation_followup": "This integration record is committed after the validated revision; final delivery SHA is recorded in the external receipt."
   },
-  "report": "reports/20261209_1801_phase4_final_migration.md"
+  "report": "reports/20261209_1801_phase4_final_migration.md",
+  "safety": {
+    "status": "PASS",
+    "files_preserved_exactly": 134,
+    "main_integration_used_clean_worktree": true
+  }
 }

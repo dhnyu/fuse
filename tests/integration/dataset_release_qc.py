@@ -29,7 +29,23 @@ for label in ('500m','250m','split'):
     query_rows=json.loads(Path(queries['queries']).read_text())
     positives=[q['queries'][0]['positive_scene_id'] for q in query_rows]
     assert set(positives)==groups['validation'] and all(positives.count(x)==2 for x in groups['validation'])
-    results[label]=dict(status='PASS',scene_count=len(release['index']),splits={k:len(v) for k,v in groups.items()},training_only_refit_exact=True,training_resource_sha256=sha(resource['preprocessing']),width_m=width,window_area_m2=width**2,landcover_cell_area_m2=(width/100)**2,geometry_normalization_m=release['geometry_normalization_m'],validation_queries=queries['count'],overlap_pairs=release['split_overlap_pairs'],spatial_independence_claimed=False)
+    consumed=0
+    if label in ('500m','250m'):
+        prepared=read('dataset_prepared')
+        assert prepared['dataset_release']==artifacts['dataset_acceptance'][0]
+        assert prepared['bank']==artifacts['dataset_bank'][0]
+        checkpoint=json.loads(Path(artifacts['dataset_checkpoint'][0]).read_text())
+        assert not checkpoint['legacy'] and checkpoint['binding']['prepared_dataset']==artifacts['dataset_prepared'][0]
+        expected={(e['role'],e['scene_id'],e['view_id'],e['sha256']) for e in prepared['entries']}
+        seen=set()
+        for rank in (0,1):
+            trace=json.loads((Path(artifacts['dataset_checkpoint'][0]).parent/f'input_trace_rank{rank}.json').read_text())
+            for e in trace:
+                assert (e['role'],e['scene_id'],e['view_id'],e['sha256']) in expected
+                if e['role']=='training':
+                    seen.add((e['scene_id'],e['view_id']));consumed+=1
+        assert len(seen)==64
+    results[label]=dict(status='PASS',scene_count=len(release['index']),splits={k:len(v) for k,v in groups.items()},training_only_refit_exact=True,training_view_reads=consumed,training_resource_sha256=sha(resource['preprocessing']),width_m=width,window_area_m2=width**2,landcover_cell_area_m2=(width/100)**2,geometry_normalization_m=release['geometry_normalization_m'],validation_queries=queries['count'],overlap_pairs=release['split_overlap_pairs'],spatial_independence_claimed=False)
 assert {r['scene_id'] for r in releases['250m']['index']}=={r['scene_id'] for r in releases['split']['index']}
 assert set(resources['250m']['training_ids'])!=set(resources['split']['training_ids'])
 assert sha(resources['250m']['preprocessing'])!=sha(resources['split']['preprocessing'])

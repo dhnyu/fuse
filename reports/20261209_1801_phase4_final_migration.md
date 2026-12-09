@@ -69,7 +69,7 @@ Raw geographic input mutation fixture는 이번 Phase에서 NOT RUN. 이전 sour
 
 검증된 obsolete P11 entrypoint/helper/target 파일 3개, 82 LOC를 제거했다. cleanup manifest에 replacement와 근거를 기록했다. 이전 Phase의 26개 제거도 보존되어 있다. root tracked `_targets*.R`은 9→8, canonical research 진입점은 `_targets.R` 하나이다.
 
-Phase 4 시작 tracked 1,133개 → 구현 commit 1,146개. 최종 문서/HTML을 포함한 수는 machine evidence에 기록한다. 같은 보수적 source closure 기준 Python 12,750→13,191 LOC(52→55 files), R 4,214→4,379 LOC(19→22 files). **전체 파일/LOC는 감소하지 않았다.** 기존 kernels를 재작성하지 않고 빠져 있던 producers/분석을 연결한 증가이다. 실질적인 consolidation은 obsolete execution path 제거, 새 실험의 pipeline 복사 제거, 공통 trainer/serializer/analysis 진입점 확정이다.
+Phase 4 시작 tracked 1,133개 → 구현 commit 1,146개. 최종 문서/HTML 포함 tracked 수는 1,150개이다. 같은 보수적 source closure 기준 Python 12,750→13,191 LOC(52→55 files), R 4,214→4,379 LOC(19→22 files). **전체 파일/LOC는 감소하지 않았다.** 기존 kernels를 재작성하지 않고 빠져 있던 producers/분석을 연결한 증가이다. 실질적인 consolidation은 obsolete execution path 제거, 새 실험의 pipeline 복사 제거, 공통 trainer/serializer/analysis 진입점 확정이다.
 
 남은 historical entrypoints는 maintenance, S09 campaign runner, S10 accepted-source identity, 사용자가 소유한 representation/downstream workflow의 실제 참조 때문에 유지한다. 예를 들어 미추적 `representation_refresh.py`가 `_targets_representation.R` 및 `targets/s11_representation.R`을 pin한다. 이 파일들을 삭제하여 사용자 작업을 끊지 않았다. 기존 이름을 가진 안정적인 model/augmentation kernels도 checkpoint/source compatibility 때문에 유지한다.
 
@@ -102,6 +102,8 @@ FUSE_TRAIN_MODE=resume Rscript scripts/run_pipeline.R release my_pilot.yml
 
 baseline/reduced 및 backup branch/tag는 `94081aac4af8c3542cef9675dadc331fe77645d4`로 보존한다. local/remote main은 통합 전 `88c3f19a259a2c095df23f9c1fd04b62b80af888`, refactor의 조상이고 main-only commits는 0개였다. GitHub main protection=false를 실제 조회했다. 사용자의 blueprint/UI/미추적 작업을 commit하거나 stash하지 않았다.
 
-승격은 별도 clean worktree에서 fast-forward 후 기본 entrypoint를 검사하고 정상 non-force push하는 방식이다. **이 문단 최초 작성 시 통합은 아직 실행 전이며**, 아래 최종 실행 기록과 JSON promotion 항목을 실제 결과로 갱신한다.
+승격은 별도 clean worktree에서 fast-forward 후 기본 entrypoint를 검사하고 정상 non-force push하는 방식이다. 최초 작성 이후 실제 clean worktree에서 `88c3f19 → 33c7372` fast-forward와 정상 main push에 성공했다. main에서 기본 manifest 12 targets와 tar_validate를 검사하고 tar_make를 실행했다. worktree 경로가 달라진 config-file target 1개만 실행, 나머지 38개 실행 단위 재사용; unexpected GPU training 없음. 이 통합 결과를 기록한 후속 documentation commit도 동일한 fast-forward 방식으로 반영한다. 최종 delivery SHA와 원격 확인 결과는 외부 `phase4/promotion_receipt.json` 및 최종 사용자 답변에 남긴다.
 
 Evidence: `docs/refactoring/phase4_results.json`; 전체 외부 receipts/실행 store: `/mnt/hdd002/dhnyu/fusedata/refactoring/phase4/`. HTML은 `artifacts/targets-network-canonical/`의 실제 구현 graph이다.
+
+최종 추가 QC: 두 새 release 각각 실제 두 rank의 training tensor reads 128건을 prepared SHA/scene/view ID 및 새 bank receipt와 대조했다. 64개 새 view가 모두 실제로 소비되었다. 사용자 소유 modified/untracked 134개 파일은 승격 전후 SHA-256 정확 일치했다.

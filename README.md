@@ -46,7 +46,7 @@ Use `python tests/integration/producer_execution.py`, `--resume-only` or
 `--source-only` for isolated execution checks. The active consumer network is
 `artifacts/targets-network-canonical/targets-network.html`; the fresh producer
 network is in its `producers/` subdirectory. Historical notes below describe
-previous entrypoints; the removed `run_ablation10.R` operator is superseded by
+previous entrypoints; the removed ablation5/8/10 operators are superseded by
 this runner. See `docs/refactoring/FINAL_REPORT.md` for tested scope and blockers.
 
 # fuse

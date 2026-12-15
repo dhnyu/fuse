@@ -1,0 +1,1 @@
+{"root":"/mnt/hdd002/dhnyu/fusedata/experiments/post_defense/fm_sum/v1","reference":"FM","model":"FM-Sum","change":{"entity_to_scene":["attention","sum"]},"gpu_indices":[0,1]}

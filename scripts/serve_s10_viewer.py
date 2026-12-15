@@ -10,7 +10,20 @@ import subprocess
 import sys
 from urllib.request import urlopen
 
-ROOT = Path('/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_viewers/viewer_eb2cd9af73816e89b1390ded')
+ORIGINAL_ROOT = Path('/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_viewers/viewer_eb2cd9af73816e89b1390ded')
+PUBLICATION_CONFIG = Path(__file__).resolve().parents[1] / 'config/retrieval_publication_viewer.json'
+
+def active_root():
+    if not PUBLICATION_CONFIG.exists():
+        return ORIGINAL_ROOT
+    selected = json.loads(PUBLICATION_CONFIG.read_text())
+    root = Path(selected['root']).resolve()
+    for name, expected in selected['validation_pins'].items():
+        if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+            raise RuntimeError('Publication validation pin mismatch: ' + name)
+    return root
+
+ROOT = active_root()
 BASE_URL = 'http://127.0.0.1:8765'
 ACCESS_URL = BASE_URL + '/?model=main&mode=standard'
 ACCEPTANCE = 's10_acceptance_e41bb7c33d2ae4171a1f2c59'
@@ -72,7 +85,7 @@ def main():
         if args.check or listener() is not None:
             print(json.dumps(verify_http(), indent=2))
             return
-        if not ROOT.joinpath('viewer_receipt.json').is_file():
+        if not any(ROOT.joinpath(name).is_file() for name in ['viewer_receipt.json', 'publication_receipt.json']):
             raise RuntimeError('Missing production viewer receipt')
         print(f'Serving {ROOT} at {ACCESS_URL}; Ctrl+C stops this foreground server.', flush=True)
         os.execv(sys.executable, [sys.executable, '-u', '-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', str(ROOT)])

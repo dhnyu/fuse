@@ -10,7 +10,7 @@ function bandColumns(){
 function bandFail(error){serial++;$('comparison').replaceChildren();$('error').hidden=false;$('error').textContent='Inspection stopped: '+error.message;console.error(error)}
 async function loadScene(id){const s=await artifact('scenes/'+id+'.json');if(s.scene_id!==id||s.thematic.binding.scene_id!==id)throw Error('Scene binding invalid');return s}
 function bandRow(title,content){return `<div class="row"><div class="row-title">${title}</div>${content}</div>`}
-function rasterBlock(s,kind){return `<div data-raster="${kind}"><div class="raster-title">${kind==='LC'?'LC · stored 100 × 100 class fractions':'DEM · stored 17 × 17 standardized means'}</div><div class="map-frame">${kind==='LC'?`<canvas class="lc-canvas" data-png="${s.lc}" aria-label="Land cover, nearest-neighbor display"></canvas>`:`<img src="${s.dem}" alt="Standardized DEM">`}</div></div>`}
+function rasterBlock(s,kind){return `<div data-raster="${kind}"><div class="raster-title">${kind==='LC'?'LC · stored 100 × 100 class fractions':(s.publication?'DEM · accepted 17 × 17 elevation (m)':'DEM · stored 17 × 17 standardized means')}</div><div class="map-frame">${kind==='LC'?`<canvas class="lc-canvas" data-png="${s.lc}" aria-label="Land cover, nearest-neighbor display"></canvas>`:`<img src="${s.dem}" alt="${s.publication?'Elevation (m)':'Standardized DEM'}">`}</div></div>`}
 async function drawLC(canvas){
  const img=new Image();img.src=canvas.dataset.png;await img.decode();
  if(img.naturalWidth!==100||img.naturalHeight!==100)throw Error('Corrupt LC raster dimensions');
@@ -27,16 +27,16 @@ async function renderBandColumns(token){
  const container=document.createDocumentFragment();
  cols.forEach((col,i)=>{
   const item=col.item,s=loaded[i],meta=item.rank?`Rank ${item.rank} · cos ${item.similarity.toFixed(6)} · ${(item.geographic_distance_m/1000).toFixed(2)} km`:'Fixed evaluation original';
-  const strip=col.strip?`<div class="strip">${col.strip.map((x,j)=>`<button data-band="${col.key}" data-index="${j}" data-rank="${x.rank}" data-scene="${esc(x.gallery_scene_id)}" class="${j===bandsSelection[col.key]?'selected':''}" title="Rank ${x.rank} · ${esc(x.gallery_scene_id)} · cosine ${x.similarity} · ${x.geographic_distance_m} m">${thumbMap.get(x.gallery_scene_id).svg}<span>#${x.rank}</span></button>`).join('')}</div>`:'<div class="strip-spacer"></div>';
+  const strip=col.strip?`<div class="strip">${col.strip.map((x,j)=>`<button data-band="${col.key}" data-index="${j}" data-rank="${x.rank}" data-scene="${esc(x.gallery_scene_id)}" class="${j===bandsSelection[col.key]?'selected':''}" title="Rank ${x.rank} · ${esc(x.gallery_scene_id)} · cosine ${x.similarity} · ${x.geographic_distance_m} m">${thumbMap.get(x.gallery_scene_id).publication?.svg || thumbMap.get(x.gallery_scene_id).svg}<span>#${x.rank}</span></button>`).join('')}</div>`:'<div class="strip-spacer"></div>';
   const el=document.createElement('section');el.className='column';el.dataset.scene=s.scene_id;el.dataset.band=col.key;el.dataset.rank=item.rank||'';
   el.innerHTML=`<div class="column-head"><h2>${col.title}</h2><div class="rank-meta" title="${item.rank?`Exact cosine ${item.similarity}; ${item.geographic_distance_m} m`:meta}">${meta}</div><div class="scene-id">${esc(s.scene_id)}</div></div>${strip}`+
    (window.S10Locations?window.S10Locations.block(s):'')+
-   bandRow('Vector data',`<div class="map-frame vector-map">${s.svg}</div>`)+
+   (s.publication && window.FusePublication ? bandRow('Spatial scene',FusePublication.map(s)) : bandRow('Vector data',`<div class="map-frame vector-map">${s.svg}</div>`))+
    bandRow('Raster data',`<div class="raster-pair">${rasterBlock(s,'LC')}${rasterBlock(s,'DEM')}</div>`)+
    bandRow('Attributes & spatial relations',`<div class="summary">${Object.entries(s.counts).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join('')}<div><b>${s.ordered_edges}</b>ordered edges</div></div><div class="display-note">EPSG:5186 · ${s.center.map(x=>x.toFixed(2)).join(', ')}</div>`);
-  const host=document.createElement('div');host.className='row detail-host';host.append(details(s,i));el.append(host);container.append(el);
+  const host=document.createElement('div');host.className='row detail-host';host.append(details(s,i));if(s.publication && window.FusePublication)host.prepend(FusePublication.panel(s));el.append(host);container.append(el);
  });
- $('comparison').replaceChildren(container);bindVectorInteraction();
+ $('comparison').replaceChildren(container);bindVectorInteraction();if(window.FusePublication)FusePublication.bind();
  $('comparison').querySelectorAll('[data-band][data-index]').forEach(b=>b.onclick=()=>{bandsSelection[b.dataset.band]=+b.dataset.index;renderBandColumns(++serial).catch(bandFail)});
  await Promise.all([...document.querySelectorAll('.lc-canvas')].map(drawLC));
  await Promise.all([...document.querySelectorAll('.raster-pair img')].map(async img=>{await img.decode();if(img.naturalWidth!==17||img.naturalHeight!==17)throw Error('Corrupt DEM raster dimensions')}));
@@ -64,6 +64,8 @@ async function initBands(){
  document.querySelectorAll('[data-layer]').forEach(x=>x.onchange=()=>document.body.classList.toggle('hide-'+x.dataset.layer,!x.checked));
  $('resetZoom').onclick=()=>{view={scale:1,dx:0,dy:0};updateZoom()};$('toggleProvenance').onclick=()=>$('provenance').classList.toggle('hidden');
  $('provenanceText').textContent=`Parent ${config.acceptance}\nSupplemental evidence ${config.evidence_id}\nAccepted normalized embeddings only; formal Top50 exact consistency verified.\nRank1 = full eligible rank 1; Top = 2–11; Middle starts floor((N−10)/2)+1; Bottom = N−9…N.\nNo checkpoint/inference/preprocessing/Fourier execution. Formal acceptance is unchanged.\nLC uses identical stored 100×100 fraction-colour pixels; canvas smoothing is off at device resolution.\nDEM is stored standardized 17×17, display smoothing only. Detailed thematic summaries are unchanged.`;
+ if(config.publication)$('provenanceText').textContent=$('provenanceText').textContent.replace('LC uses identical stored 100×100 fraction-colour pixels; canvas smoothing is off at device resolution.','LC uses accepted 100×100 class fractions; selected display palette; no spatial resampling.').replace('DEM is stored standardized 17×17, display smoothing only. Detailed thematic summaries are unchanged.','DEM uses accepted raw 17×17 elevation cell means in metres, nearest display; thematic labels use frozen English metadata.');
+ if(config.publication)$('provenanceText').textContent+='\nPublication display: global A9 Top 20; raw LANES widths; L1/L2 POI colors; accepted raw DEM metres, global limits '+config.publication.dem_limits.join(' to ')+'. LC policy: '+config.publication.lc_policy+'.';
  if(config.location_metadata)$('provenanceText').textContent+='\nLocation: '+config.location_metadata.artifact_id+'\nScene center, WGS84 lon/lat; administrative-dong boundaries 2025-06-30. Metadata-only enrichment; no ranking recomputation or inference.';
  new ResizeObserver(()=>{document.documentElement.style.setProperty('--header-height',document.querySelector('header').getBoundingClientRect().height+'px');document.querySelectorAll('.lc-canvas').forEach(c=>drawLC(c).catch(bandFail))}).observe(document.querySelector('header'));
  window.addEventListener('resize',()=>document.querySelectorAll('.lc-canvas').forEach(c=>drawLC(c).catch(bandFail)));

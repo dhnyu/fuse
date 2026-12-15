@@ -1,8 +1,0 @@
-schema_version: '1.0.0'
-required_phase_ids: [Foundation, Canonical]
-phases:
-  - {id: Foundation, label: Inputs, color: '#475569'}
-  - {id: Canonical, label: Canonical research pipeline, color: '#0369A1'}
-exact: {}
-rules:
-  - {phase: Canonical, pattern: '^(thesis_|producer_|e2e_|geographic_|inspector_|dataset_|analysis_)', future: false}

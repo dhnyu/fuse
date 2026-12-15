@@ -127,7 +127,9 @@ write_marker <- function(cfg, key, marker, values = list()) {
 
 read_marker <- function(cfg, key, marker) {
   path <- marker_path(cfg, key, marker)
-  if (!file.exists(path)) return(NULL)
+  if (!file.exists(path)) {
+    return(NULL)
+  }
   jsonlite::read_json(path, simplifyVector = TRUE)
 }
 
@@ -209,9 +211,13 @@ append_csv_table_to_gpkg <- function(csv, gpkg, layer, create = FALSE) {
 parse_cli <- function(args = commandArgs(trailingOnly = TRUE)) {
   result <- list(mode = "production", config = file.path(repo_root(), "config", "preprocessing.yml"))
   for (arg in args) {
-    if (startsWith(arg, "--mode=")) result$mode <- sub("^--mode=", "", arg)
-    else if (startsWith(arg, "--config=")) result$config <- sub("^--config=", "", arg)
-    else stop("Unknown argument: ", arg, call. = FALSE)
+    if (startsWith(arg, "--mode=")) {
+      result$mode <- sub("^--mode=", "", arg)
+    } else if (startsWith(arg, "--config=")) {
+      result$config <- sub("^--config=", "", arg)
+    } else {
+      stop("Unknown argument: ", arg, call. = FALSE)
+    }
   }
   if (!result$mode %in% c("smoke", "production")) stop("Unsupported mode: ", result$mode, call. = FALSE)
   result

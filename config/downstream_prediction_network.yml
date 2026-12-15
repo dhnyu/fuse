@@ -1,0 +1,12 @@
+schema_version: "1.0.0"
+required_phase_ids: [Foundation, Phase2A, Phase2B, Phase2C]
+phases:
+  - {id: Foundation, label: Sources and pilots, color: "#475569"}
+  - {id: Phase2A, label: Target construction, color: "#0369A1"}
+  - {id: Phase2B, label: Spatial CV acceptance, color: "#0F766E"}
+  - {id: Phase2C, label: Prediction and analysis, color: "#7C3AED"}
+exact:
+  Foundation: [dp2_sources, dp2_source_manifest, dp2_pilots]
+  Phase2A: [dp2_sgis, dp2_living, dp2_land, dp2_lst, dp2_dataset]
+  Phase2B: [dp2_cv]
+  Phase2C: [dp2_fit, dp2_analysis]

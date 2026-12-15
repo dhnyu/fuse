@@ -1,0 +1,4 @@
+profiles:
+  - {profile_id: weak_0.5x, scale: 0.5, removal_fraction: 0.05, jitter_probability: 0.10, jitter_displacement_m: 0.5, simplification_tolerance_m: 0.5, categorical_mask_probability: 0.05, categorical_replacement_probability: 0.05, lane_probability: 0.05, landcover_mask_fraction: 0.05, dem_noise_sd_m: 0.5}
+  - {profile_id: main_1.0x, scale: 1.0, removal_fraction: 0.10, jitter_probability: 0.20, jitter_displacement_m: 1.0, simplification_tolerance_m: 1.0, categorical_mask_probability: 0.10, categorical_replacement_probability: 0.10, lane_probability: 0.10, landcover_mask_fraction: 0.10, dem_noise_sd_m: 1.0}
+  - {profile_id: strong_2.0x, scale: 2.0, removal_fraction: 0.20, jitter_probability: 0.40, jitter_displacement_m: 2.0, simplification_tolerance_m: 2.0, categorical_mask_probability: 0.20, categorical_replacement_probability: 0.20, lane_probability: 0.20, landcover_mask_fraction: 0.20, dem_noise_sd_m: 2.0}

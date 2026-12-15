@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from rotating_padding_sampler import logical_groups, negative_candidate_mask, rotating_padding_state
+from sec_3_5_contrastive_learning_of_the_scene_encoder.sampler import logical_groups, negative_candidate_mask, rotating_padding_state
 
 
 class RotatingPaddingSamplerTest(unittest.TestCase):

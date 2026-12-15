@@ -35,7 +35,7 @@ function thematicMap(s,title){
    node.setAttribute('data-color',item.color);
    // Preserve every geometry attribute and existing transform; change paint only.
    for(const shape of [node,...node.querySelectorAll('*')]){
-     if(theme.layer==='R'&&shape.hasAttribute('stroke'))shape.setAttribute('stroke',item.color);
+     if(theme.layer==='R'&&shape.hasAttribute('stroke')){shape.setAttribute('stroke',item.color);if(item.width!==undefined)shape.setAttribute('stroke-width',item.width);}
      if(theme.layer!=='R'&&shape.hasAttribute('fill')&&shape.getAttribute('fill')!=='none')shape.setAttribute('fill',item.color);
    }
    const text=doc.createElementNS('http://www.w3.org/2000/svg','title');text.textContent=`${item.entity_id} · ${item.label}`;node.append(text);

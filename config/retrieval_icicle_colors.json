@@ -1,0 +1,12 @@
+{
+  "version": "oklch_path_v1",
+  "space": "OKLCH (D65)",
+  "hash": "SHA-256 of full category path, UTF-8",
+  "lightness_offset": 0.075,
+  "depth_lightness_step": -0.006,
+  "chroma_offset_fraction": 0.10,
+  "hue_offset_degrees": 4.0,
+  "lightness_limits": [0.40, 0.78],
+  "preserve_states": ["TERMINAL_DASH", "NULL", "EMPTY", "SOURCE_NA"],
+  "gamut_mapping": "reduce chroma at fixed lightness and hue until in sRGB"
+}

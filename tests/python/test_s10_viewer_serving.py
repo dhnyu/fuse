@@ -41,3 +41,19 @@ def test_config_mismatch_rejected():
     with patch.object(serving, 'listener', return_value={'pid': 123}), patch.object(serving, 'urlopen', return_value=BytesIO(b'{}')), patch.object(Path, 'read_bytes', return_value=b'different'):
         with pytest.raises(RuntimeError, match='differs'):
             serving.verify_http()
+
+
+def test_active_publication_requires_matching_validation_pins(tmp_path):
+    import json
+    import hashlib
+    root=tmp_path/'viewer';root.mkdir();(root/'config.json').write_text('{"palette":"official"}')
+    selection=tmp_path/'selected.json';selection.write_text(json.dumps({'root':str(root),'validation_pins':{'config.json':hashlib.sha256((root/'config.json').read_bytes()).hexdigest()}}))
+    with patch.object(serving,'PUBLICATION_CONFIG',selection):
+        assert serving.active_root()==root
+        (root/'config.json').write_text('changed')
+        with pytest.raises(RuntimeError,match='pin mismatch'):serving.active_root()
+
+
+def test_missing_publication_selection_preserves_scientific_baseline(tmp_path):
+    with patch.object(serving,'PUBLICATION_CONFIG',tmp_path/'absent.json'):
+        assert serving.active_root()==serving.ORIGINAL_ROOT

@@ -1,0 +1,11 @@
+.publication-map{width:100%;aspect-ratio:1;background:white;border:1px solid #b6b6b6;overflow:hidden}
+.publication-map>svg{display:block;width:100%;height:100%}
+.publication-note{font-size:11px;color:#555;margin:4px 0}
+.publication-supplement{font-family:"DejaVu Sans",sans-serif;margin:12px 0;padding:8px;border-top:1px solid #ddd}
+.publication-icicle{overflow:hidden}.publication-icicle svg{width:100%;height:auto}
+.publication-supplement button,.publication-save-map{font-size:11px;margin:3px 0;padding:5px}
+.publication-supplement details{margin-top:10px}.publication-supplement p{font-size:12px;line-height:1.6}
+.publication-dialog{width:min(1400px,95vw);max-height:90vh;border:1px solid #999;padding:20px;font-family:"DejaVu Sans",sans-serif}
+.publication-dialog::backdrop{background:#0007}.publication-expanded{overflow-x:auto}.publication-expanded svg{min-width:1000px;width:100%;height:auto}
+.publication-paths{max-height:40vh;overflow:auto}.publication-paths table{border-collapse:collapse;width:100%;font-size:12px}.publication-paths td,.publication-paths th{padding:6px;border-bottom:1px solid #ddd;text-align:left}
+.hide-B .publication-map [data-layer=B],.hide-R .publication-map [data-layer=R],.hide-P .publication-map [data-layer=P],.hide-LC .publication-map [data-layer=LC],.hide-DEM .publication-map [data-layer=DEM]{visibility:hidden}

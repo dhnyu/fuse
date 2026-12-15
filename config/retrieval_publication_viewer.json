@@ -1,0 +1,13 @@
+{
+  "root": "/mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_viewers/viewer_publication_official_20261119",
+  "url": "http://127.0.0.1:8765/?model=main&mode=standard",
+  "lc_policy": "official",
+  "validation_pins": {
+    "config.json": "9c2f7f1cfd376c4d6a33c6fe57664efb0e484471e9c4e2aaba957820fda73336",
+    "publication_receipt.json": "96cbcf515c8db21f168f05097099f3aff76e60a1f0c21408757c90dfbcad3b3e",
+    "release_status.json": "895c1c3042462dc3b3777f14bd867e21b17d4beeeb21c831e7fff631d61ed766",
+    "release_qc.json": "b4e23b6d68075be907cb30dc14cc20208b0813df2248c05ec3ae467f3328b471",
+    "release_browser_validation/validation.json": "b441550702e096d93572eb766eb0133e5c69d195aab75dfaaaf7576ae8026c20",
+    "pilot_parity.json": "f7cf524c3af3142fe2c5d7460fc181483997852d2c75f18520670d81f2f0076a"
+  }
+}

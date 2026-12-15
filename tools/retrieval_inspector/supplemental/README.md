@@ -1,58 +1,37 @@
 # Supplemental S10 retrieval viewer
 
-## Current serving and browser validation: port 8765 only
+## Current serving: official-color publication, port 8765 only
 
-The current accepted **100-query** production viewer is
-`viewer_eb2cd9af73816e89b1390ded`, bound to
-`s10_acceptance_e41bb7c33d2ae4171a1f2c59` and
-`s10_queries_d8875a530a769040d5ec7fb3`.
-Serving/validation consumes existing files; do not run any publisher, sampling,
-ranking, embedding, inference or scientific target to open this viewer.
-
-Canonical manual command (foreground; Ctrl+C stops it):
-
-```sh
-python -u -m http.server 8765 \
-  --bind 127.0.0.1 \
-  --directory /mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_viewers/viewer_eb2cd9af73816e89b1390ded
-```
-
-Always open **http://127.0.0.1:8765/?model=main&mode=standard**.
-Never choose a fallback port. The optional helper `python scripts/serve_s10_viewer.py`
-starts the same server, or verifies an already running identical server. It
-inspects `ss` and `/proc/<PID>/cmdline`; unknown or different listeners fail closed.
-For an old S10 server, inspect its PID, command line and root and explicitly stop
-that verified server before retrying. Never stop unrelated processes.
-`python scripts/serve_s10_viewer.py --check` verifies root, 100 queries, 28 models,
-acceptance, final query and HTTP/filesystem config byte equality.
-
-For a persistent manual session, run `tmux new -s s10-viewer`, then the canonical
-command inside it. Detach with Ctrl+B then D; manage it with
-`tmux attach -t s10-viewer`, and stop the server with Ctrl+C. No daemon is needed.
-
-Browser validation attaches to this existing production server; it cannot start
-an alternative server or select another port:
+The official-color presentation reuses the accepted **100-query, 28-model**
+scientific baseline `viewer_eb2cd9af73816e89b1390ded`, acceptance
+`s10_acceptance_e41bb7c33d2ae4171a1f2c59`, query manifest
+`s10_queries_d8875a530a769040d5ec7fb3`. Scientific baseline files remain immutable.
+The active presentation is selected by `config/retrieval_publication_viewer.json`
+after complete output QC and real HTTP browser validation. Its config, presentation
+receipt, population QC, and browser validation hashes are pinned there.
 
 ```sh
-python scripts/validate_s10_query_revision_viewer.py \
-  --viewer /mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10_viewers/viewer_eb2cd9af73816e89b1390ded \
-  --audit-root /mnt/hdd002/dhnyu/fusedata/tmp/fuse/s10-fixed-port-browser-audit
+python scripts/serve_s10_viewer.py
+python scripts/serve_s10_viewer.py --check
 ```
 
-It uses fresh Chromium context, disabled cache and blocked service workers, and
-records exact URLs, PID/root, config hashes, DOM counts and queries 1/30/31/50/100.
-Screenshots and validation JSON remain outside Git.
+Open **http://127.0.0.1:8765/?model=main&mode=standard**. The helper starts a
+foreground localhost server if the port is free, or verifies an identical
+existing server. It never kills another listener or selects a fallback port.
+Use a fresh tab or Ctrl+Shift+R when replacing a previously loaded presentation.
+For remote access, retain port 8765 and use SSH forwarding as before.
 
-**Stale document:** do not reuse a still-loaded 30-query document. Open a new tab
-at the canonical URL or press Ctrl+Shift+R. If necessary, enable DevTools → Network
-→ Disable cache and reload. Reload/new tab resolves stale document state; changing
-ports is forbidden. Historical reports retain their original diagnostic ports as
-historical evidence, not current operating instructions.
+Validation of a new full presentation (fresh validation output paths required):
 
-Remote SSH keeps the remote server at `127.0.0.1:8765`. Prefer local 8765 → remote
-8765 forwarding: `ssh -p 22 -L 8765:127.0.0.1:8765 dhnyu@<server>`.
-A Windows local bind limitation is a client-side issue; do not change the server
-port to work around it.
+```sh
+python scripts/validate_retrieval_publication_release.py --viewer /path/to/new/viewer
+python scripts/validate_retrieval_publication_release.py --viewer /path/to/new/viewer --browser
+```
+
+The second command uses the actual server on 127.0.0.1:8765 and requires HTTP
+config bytes to match the specified output. No browser interception is used for
+release validation. The earlier query-revision validator remains a tool for the
+immutable scientific baseline, not the new presentation receipt format.
 
 ## Historical publication contracts
 
@@ -193,3 +172,75 @@ checks immutable byte reuse, gallery-center bindings, query/model/mode switches,
 all three bands, the five documented examples, status rendering, layout,
 rasters/thematic panels and controls. It does not load checkpoint/tensor payloads
 or compute ranks. Browser screenshots and validation JSON belong outside Git.
+
+## Publication presentation revision (November 2026; official palette selected)
+
+`python/retrieval_publication.py` is the common map/Icicle renderer, using the
+accepted 500 m SVG and SHA-bound P3 attributes. `retrieval_publication_sources.py`
+reads the original population; `retrieval_publication_legends.py` exports the
+same mappings as 300-DPI PNG, SVG and PDF. Configuration and frozen English
+metadata are in `config/retrieval_publication_{style,english}.json`.
+The scientific baseline root remains unchanged; the separate presentation is selected by the serving config.
+
+The user selected **official colors** on 2026-11-19. Official 22-class colors
+are now the default in both configuration and the builder. Accepted 22-channel
+fractions, 100×100 alignment and mixture semantics remain unchanged. The earlier
+comparison pilot documents that the old Inspector used a historical palette.
+Explicit `--lc-policy compare` and `--lc-policy preserve` remain available for
+reproducing that display audit; neither is the default.
+
+Read-only population audit (one worker/native thread):
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/build_retrieval_publication.py \
+  --audit-only --output /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/retrieval_publication/NEW_AUDIT
+```
+
+Bounded official-color pilot (eight representative scenes plus the first accepted
+query's 31 main/standard band scenes; 39 distinct scenes):
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/build_retrieval_publication.py \
+  --audit /path/to/NEW_AUDIT/population_audit.json \
+  --output /mnt/hdd002/dhnyu/fusedata/analysis_data/reduced/retrieval_publication/NEW_PILOT
+python scripts/validate_retrieval_publication.py --directory /path/to/NEW_PILOT
+python scripts/validate_retrieval_publication_ui.py --pilot-directory /path/to/NEW_PILOT
+```
+
+Every output path must be new. Browser validation uses Chromium interception
+of the canonical localhost URL, starts no listener, and alters no production
+files. It verifies the original 100-query/28-model controls, rank-1/band IDs,
+selection updates, the full-path dialog, English labels and 300-DPI downloads.
+The intercepted browser is a test harness, not a production publication.
+
+After the pilot passes, `--publish-viewer --lc-policy official` generates a new
+full presentation directory. It copies existing query/ranking evidence without
+embedding or ranking imports. `publication_receipt.json` binds source/code/output
+hashes; it is a presentation receipt, not scientific acceptance. The complete
+release QC checks every scene and all ranking files; the live browser check
+exercises query/model/mode changes, band selection, hierarchy and PNG exports.
+Do not run historical ranking publishers to refresh presentation.
+
+The global A9 selection counts each `source_entity_id` once across all 12,421
+accepted originals, with source-code/category-key tie breaking. Colors are
+opaque; missing is separate from valid `Other`. Roads use raw positive integer
+LANES (1–8 observed), width `0.55 + 0.55 * LANES` in the 500-unit SVG frame;
+invalid lanes use a separate dashed width. POI radius is 1.68 SVG units, 1.4×
+the prior radius, without coordinate changes. DEM uses accepted `raw_mean_m`,
+viridis, the full population valid-cell range, and a 19%-width bottom-right
+inset. Flat urban terrain consequently has little color variation.
+
+The English mapping retains all original labels/codes and distinguishes
+source paths. A9 and L1/L2 labels are editorial translations; deeper POI
+labels use frozen machine-assisted candidates with targeted terminology
+corrections. Coverage, Korean leakage and duplicate-label checks pass, but
+independent bilingual certification of every deep taxonomy term is not claimed.
+No network translation occurs during rendering. The original Korean location
+names remain in location metadata; publication panels show administrative codes
+and coordinates in English.
+
+Unified maps remain at the fixed 500 m extent. Existing detailed vector panels
+retain their linked zoom behavior. Downloaded scene maps always export the
+complete five-modality publication composition; graph JSON retains raw six-level
+states and source/local entity IDs. No jitter, clustering, deduplication of POIs,
+scientific raster resampling, target changes or inference is performed.

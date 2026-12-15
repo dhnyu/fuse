@@ -1,0 +1,17 @@
+configuration_ids:
+  VM-all: ablation8_VM-all
+  VM-geographic: ablation8_VM-geographic
+  VM-semantic-context: ablation8_VM-semantic-context
+new_configuration_prefix: ablation10_
+prepared_cache: /members/dhnyu/fuse-cache/s09cache_dc4e9e271e40ffe8ae17967c
+s10_root: /mnt/hdd002/dhnyu/fusedata/retrieval_data/reduced/s10/s10gen_a24b979d4c1557387cbbec35
+scene_index: /mnt/hdd002/dhnyu/fusedata/scene_data/reduced/index/rsi_55ccb6d830dac6767b822f16/spatial_scene_index.parquet
+scene_index_sha256: 0ff1357c101ff154ee8a1b7f4c9d655050d5d03796f0c40edc614b07fbfcfe23
+categories: /mnt/hdd002/dhnyu/fusedata/scene_data/reduced/observations/obs_ee28248872c4ab0ce8b3ea4f/production/acceptance/bsa_bd504b7e871945a5a6207664/spatial_categories.json
+parameters:
+  K_aug: 8
+  augmentation_intensity: 1
+  d: 256
+  d_c: 256
+  ema_momentum: 0.999
+  peak_learning_rate: 0.001

@@ -1,34 +1,19 @@
 library(targets)
 library(crew)
-source('R/canonical_pipeline.R')
-canonical_profile <- Sys.getenv('FUSE_PROFILE','thesis')
-canonical_config_path <- normalizePath(Sys.getenv('FUSE_CONFIG','config/thesis_pipeline.yml'),mustWork=TRUE)
-stopifnot(canonical_profile %in% c('thesis','validation','raw-pilot','augmentation-pilot','train','resume','descriptors','e2e','geographic','inspector','release','analysis'))
-producer_config_path <- normalizePath(Sys.getenv('FUSE_PRODUCER_CONFIG','config/producer_pilot.yml'),mustWork=TRUE)
-source('R/canonical_producers.R')
-source('R/scene_index_support.R')
-source('R/vector_observations.R')
-if (canonical_profile %in% c('geographic','release')) {
- for (f in c('R/config_paths.R','R/contracts.R','R/io_spatial.R','R/spatial_membership.R','R/raster_observations.R','R/spatial_relations.R','R/spatial_observations.R','R/canonical_geography.R')) source(f)
-}
-# Worker count is deliberately bounded during compatibility pilots.
-controller_05 <- crew_controller_local(name='controller_05', workers=1L)
-controller_gpu_02 <- crew_controller_local(name='controller_gpu_02', workers=1L)
-tar_option_set(packages=c('jsonlite','yaml'), controller=crew_controller_group(controller_05,controller_gpu_02), resources=tar_resources(crew=tar_resources_crew(controller='controller_05')), error='stop', memory='transient', garbage_collection=TRUE)
-if (canonical_profile %in% c('thesis','validation')) {
- source('targets/canonical_research.R')
- list_canonical
-} else if (canonical_profile=='analysis') {
- source('targets/canonical_analysis.R')
- list_analysis
-} else if (canonical_profile=='release') {
- source('R/canonical_dataset.R')
- source('targets/canonical_dataset.R')
- list_dataset
-} else if (canonical_profile=='inspector') {
- source('targets/canonical_inspector.R')
- list_inspector
-} else {
- source('targets/canonical_producers.R')
- list_producers
-}
+source("R/common/analysis.R")
+source("R/common/panels.R")
+tar_source(list.files("R", pattern = "^(sec_4_|app_|ch_1_|sec_3_3)", full.names = TRUE) |>
+             lapply(list.files, pattern = "[.]R$", full.names = TRUE) |> unlist())
+cpu <- crew_controller_local(name = "analysis", workers = as.integer(Sys.getenv("FUSE_WORKERS", "1")))
+tar_option_set(controller = cpu, packages = c("data.table", "ggplot2"),
+               resources = tar_resources(crew = tar_resources_crew(controller = "analysis")))
+
+# The existing embeddings are the starting point. No training imports.
+source("targets/sec_4_1_experimental_setup.R")
+source("targets/sec_4_2_spatial_scene_retrieval.R")
+source("targets/sec_4_3_representation_analysis.R")
+source("targets/sec_4_4_model_comparison_and_ablation.R")
+source("targets/app_b_spatial_scene_visualization_and_retrieval.R")
+source("targets/app_c_geographic_scene_descriptors.R")
+c(experimental_setup, spatial_scene_retrieval, representation_analysis,
+  model_comparison, retrieval_appendix, geographic_descriptors)

@@ -1,0 +1,21 @@
+{
+  "version": "scene-publication-v1",
+  "crs": "EPSG:5186",
+  "frame_m": 500,
+  "print_width_inches": 4,
+  "dpi": 300,
+  "font_family": "DejaVu Sans",
+  "building": {
+    "top_n": 20,
+    "palette": ["#8dd3c7", "#ffffb3", "#bebada", "#fb8072", "#80b1d3", "#fdb462", "#b3de69", "#fccde5", "#bc80bd", "#ccebc5", "#ffed6f", "#a6cee3", "#b2df8a", "#cab2d6", "#f4b6a6", "#a5c9c1", "#d7bc80", "#a7b5db", "#d5a5bc", "#c4d4ab"],
+    "other": "#b6b6b6",
+    "missing": "#eeeeee",
+    "boundary": "#686868",
+    "boundary_width": 0.25,
+    "opacity": 1
+  },
+  "road": {"color": "#414141", "width_base": 0.55, "width_per_lane": 0.55, "invalid_width": 0.7, "invalid_dash": "2 2"},
+  "poi": {"radius": 1.68, "previous_radius": 1.2, "outline": "#ffffff", "outline_width": 0.45, "missing": "#727272", "hues": {"A01": 0.60, "A02": 0.02, "A04": 0.37, "A05": 0.77}},
+  "dem": {"palette": "viridis", "basis": "accepted P3 raw_mean_m", "label": "Elevation (m)", "normalization": "full accepted original population valid-cell minimum and maximum", "inset_fraction": 0.19, "inset_margin": 8, "interpolation": "nearest"},
+  "landcover": {"policy": "official", "palette_file": "config/retrieval_lc_official_palette.json", "semantics": "unchanged 22-channel class-fraction blend, no resampling"}
+}

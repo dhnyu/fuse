@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 
-from augmentation_rng import (
+from sec_3_5_contrastive_learning_of_the_scene_encoder.augmentation_rng import (
     base_digest, canonical_payload, counter_block, removal_count,
     sample_without_replacement, standard_normal, uniform_binary64, uniform_integer,
 )

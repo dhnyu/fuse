@@ -1,200 +1,39 @@
-## Canonical research pipeline
+# Spatial Scene Representation
 
-`_targets.R` is the research entrypoint. The default verifies and reuses the
-256-dimensional thesis assets for **all 9,000 evaluation scenes**. It starts
-no geographic rebuild, training or GPU smoke test.
+논문 절 번호로 코드를 찾는다. 예를 들어 `R/sec_4_2_spatial_scene_retrieval/`은 검색 사례와 그림, `python/sec_4_2_spatial_scene_retrieval/`은 순위 계산과 지도 도구, `targets/sec_4_2_spatial_scene_retrieval.R`은 실행 순서를 담는다. [전체 대응표와 DAG](blueprint/targets_implementation_blueprint.md)
 
-```sh
-Rscript scripts/run_pipeline.R adopt
-Rscript scripts/run_pipeline.R analysis config/analysis.yml
-Rscript scripts/run_pipeline.R release config/dataset_pilot.yml
-Rscript scripts/run_pipeline.R inspector
-```
+## 환경과 입력
 
-`adopt` verifies the ten legacy checkpoint/embedding identities and reproduces
-Standard/Non-local retrieval. `analysis` consumes those verified embeddings and
-22 descriptors: exact eligible-population Random expectations, Top-10/Random Q,
-MC1–MC8 paired Q_B−Q_A differences, UMAP, PCA/Moran and empirical variogram.
-Its thesis mode checks accepted current dissertation results. Approved thesis
-SVGs are checksum-verified and reused; summary charts/tables are regenerated.
-For changed analysis parameters, copy `config/analysis.yml`, select
-`mode: exploratory` and a separate output root. Figure settings have a separate
-scope and do not invalidate numerical analysis, inference or training.
+저장소 루트에서 `conda activate rgeo`로 R과 Python을 함께 활성화한다. R은 targets, crew, data.table, arrow, sf, terra, ggplot2, yaml, jsonlite, png, rsvg를 사용한다. Python은 NumPy, SciPy, pandas, PyArrow, PyYAML, Shapely, Zarr, Numba, scikit-learn, umap-learn, PyTorch를 사용한다. 학습은 CUDA GPU 두 개와 NCCL을 사용한다.
 
-**`release` explicitly starts a geographic rebuild and fresh two-GPU training.**
-The supplied technical pilot uses 37 new Seoul centers: 32 training, two
-validation, three evaluation scenes; two augmentation views and two one-update
-epochs. Its source is verified preprocessed B/R/P/LC/DEM, not a new raw-ZIP run.
-It connects geography → accepted P3-layout release → training-only numerical
-and augmentation resources → fresh bank/fixed Main validation queries → prepared
-tensors → fresh checkpoint → original-scene inference → descriptors/retrieval
-→ native S10-compatible Inspector pages. Existing prepared tensors are not copied.
-The separate `e2e` profile still supports a subset of the existing accepted release;
-it does not fit an independent new dataset.
+외부 루트는 `/mnt/hdd002/dhnyu/fusedata`다. 원본은 original_data, 변환 자료는 main_data, 서울 자료는 study_data에 있다. 기존 모델은 experiments/ablation10_20261119에 있다. 분석에는 config/study.yml의 임베딩·지시자·표본과 논문 reduced의 template/materials가 필요하다.
 
-To register a pilot, copy `config/dataset_pilot.yml` and change its dataset
-centers/splits, window, augmentation, supported training/evaluation fields and
-output root. No pipeline copy or Python edit is needed. Explicit centers/splits,
-EPSG:5186 and 250/500 m windows are supported. Other sampling strategies, 100 m,
-new cities and new pooling implementations require an extension. The frozen
-semantic domain taxonomy uses hard OOV rejection; numerical normalization and
-P4 resources are fitted on the new training split. Fixed validation Main queries
-are independent of training augmentation intensity. Scene-ID disjointness is
-checked; spatial independence is not assumed, and overlap counts are recorded.
-250 m support is a technical test, not a validated scientific scaling policy.
-
-The present trainer supports d=d_c=256, global batch 32, two GPUs and 16 scenes
-per rank. Existing rotating padding determines ceil(training scenes / 32) groups;
-new-release scheduler dimensions use that population, epoch budget and explicit
-warmup. A smaller `updates_per_epoch` is an explicit smoke budget. The original
-2,421-scene schedule retains 76 groups/epoch and 760 warmup updates. Unsupported
-training/model settings fail. `nccl_p2p_disable` is an explicit pilot transport
-workaround, not a universal production default.
-
-Resume the same incomplete identity at its last **complete epoch**:
+## 논문 분석
 
 ```sh
-FUSE_TRAIN_MODE=resume Rscript scripts/run_pipeline.R release my_pilot.yml
+Rscript -e 'targets::tar_make()'
+Rscript -e 'targets::tar_make(names = rankings)'
+Rscript -e 'targets::tar_read(representation_results)'
 ```
 
-Optimizer, scheduler, online/EMA weights, FIFO queue and rank RNG states are
-restored. Mid-epoch bitwise resume is not guaranteed. Completed identities are
-checksum-verified and reused; a changed configuration produces a distinct path.
-The legacy `train`/`resume` profiles consume the old prepared cache; use `release`
-for independent new data and `e2e` for a new bank on the existing release.
+기본 실행은 CPU만 사용한다. 결과 경로는 analysis_data/dissertation 아래에 매번 새로 만들며 최신 파일은 tar_read로 찾는다. 기존 가중치의 GPU 추론은 `PYTHONPATH=python python tests/check_embeddings.py`로 모델별 여섯 장면을 확인한다.
 
-Python is explicitly pinned to rgeo in `config/thesis_pipeline.yml`. Preserve
-that environment and consult `docs/refactoring/phase1_environment.json` and the
-Phase 4 evidence for versions; no shared-library upgrade is required. Stores and
-payloads live outside Git. Errors propagate through the subprocess and targets;
-logs are in `logs/`. Do not delete original data or shared payload directories to
-clear a target cache. Use a separate store for validation.
+## 새 실험
+
+config/train.yml은 **37개 장면으로 구성된 실행 예제**다. 학습 32개 중 일부 관측창이 겹치며 검증 2개, 평가 3개만 있다. 실제 실험은 새 output_root와 dataset_id, 학습 예산, 증강 횟수, 검증·평가 수를 지정한다. dataset.centers에는 직접 지정한 중심 목록 또는 config/models.yml의 scene_index에 적힌 Parquet 경로를 넣는다. 논문 표본을 쓰면 기존 ID와 분할을 읽는다.
 
 ```sh
-FUSE_PROFILE=release FUSE_PRODUCER_CONFIG=my_pilot.yml Rscript -e 'targets::tar_manifest(); targets::tar_validate()'
-Rscript -e 'targets::tar_outdated()'
+export STORE=/mnt/hdd002/dhnyu/fusedata/targets/dissertation-training
+# 공간 관측, 지시자 및 텐서까지만
+Rscript -e 'targets::tar_make(names=c(training_data,new_descriptors),script="_targets_training.R",store=Sys.getenv("STORE"))'
+# 학습, 검증 및 추론 포함
+Rscript -e 'targets::tar_make(script="_targets_training.R",store=Sys.getenv("STORE"))'
 ```
 
-The native ten-model `inspector` bundle and small new-release S10 bundle have
-separate output namespaces. Neither starts/stops the existing Inspector service
-or tunnel. Diagnostic pilot HTML is a separate output.
+같은 입력과 설정에서 중단된 학습을 재개할 때만 두 번째 명령 앞에 `FUSE_RESUME=1`을 붙인다. 예제의 평가 장면 수로는 Top-10을 계산할 수 없다.
 
-Actual DAGs: `artifacts/targets-network-canonical/targets-network.html`,
-`release/targets-network.html`, and `analysis/targets-network.html` below that
-directory. Final migration evidence, limitations and P01–P15 readiness are in
-`docs/refactoring/phase4_results.json` and the timestamped Phase 4 report in
-`reports/`. Full raw-data reconstruction, ten-model retraining, new full-gallery
-inference and an isolated environment restore were not performed.
+## 독립 작업
 
-# fuse
-
-`fuse` implements the current reduced-lineage spatial scene representation
-pipeline. The dissertation `reduced` branch is the scientific authority.
-
-## Layout
-
-- `R/`: reusable R methodology and pipeline-support functions.
-- `targets/`: thin stage-oriented target declarations.
-- `python/`: current model, training, and evaluation libraries.
-- `scripts/`: operator-facing entrypoints and explicit retirement guards.
-- `config/`: current scientific, runtime, and schema contracts.
-- `tests/`: current unit/contract tests and minimal fail-closed guard tests.
-- `reports/`: audits and validation records.
-- `blueprint/targets_implementation_blueprint.md`: current target architecture.
-
-The main research graph is `_targets.R`, with stages s00-s08. It is separate
-from the Seoul canonical-data maintenance graph in `_targets_maintenance.R` and
-its independent targets store.
-
-Dedicated current entrypoints are:
-
-- `_targets_training.R` for the s09 campaign in the dedicated
-  `/mnt/hdd002/dhnyu/fusedata/targets/fuse-training-s09` store. The guarded
-  operator command is `Rscript scripts/run_training_targets.R campaign`.
-  Append-only campaign/per-run progress and separate worker streams are written
-  under `logs/s09/`; `logs/s09/current_status.txt` is updated atomically.
-- `_targets_retrieval_visualization.R` for S10 deterministic retrieval visualization
-  over the 28 accepted S09 models (30 fixed queries, common 9,000-scene gallery).
-- `_targets_evaluation.R` for S11 evaluation, currently fail-closed pending separate
-  lineage repair. S10 does not select models or alter the S11 protocol.
-
-The previous s11 downstream implementation is retired pending a from-scratch
-redesign; no active s11 target entrypoint is retained. P9 v1 execution remains
-fail-closed through the centralized R/Python retirement guards and the
-operator-facing retirement CLIs. Obsolete root retirement entrypoints are not
-retained as executable files.
-
-## Current scientific contract
-
-- Off-grid scenes: 10,000 total, 1,000 validation and 9,000 evaluation.
-- Main model dimensions: `d = d_c = 128`.
-- Objective: symmetric scene-level contrastive learning only.
-- Formal study: 11 unique OFAT configurations and 17 compared models.
-- Information-preservation and reconstruction subsystems are absent.
-
-See `config/current_methodology.yml` and the current P0 methodology authority
-for the complete machine-readable contract.
-
-## Validation
-
-### S09 SSD read replica
-
-The canonical HDD cache remains the immutable authority. An optional SSD copy
-changes only physical prepared/geometry/DS reads, for training and validation.
-P1 scene centers and lineage metadata still resolve from current accepted parents.
-No bind mount, symlink, targets-store editing, or scientific cache rebuild is needed.
-
-```bash
-CANONICAL=/mnt/hdd002/dhnyu/fusedata/models/reduced/formal_training/prepared_cache/s09cache_dc4e9e271e40ffe8ae17967c
-REPLICA="$HOME/fuse-cache/s09cache_dc4e9e271e40ffe8ae17967c"
-python scripts/s09_cache_replica.py plan --canonical-root "$CANONICAL"
-python scripts/s09_cache_replica.py copy --canonical-root "$CANONICAL" --read-root "$REPLICA"
-python scripts/s09_cache_replica.py verify --canonical-root "$CANONICAL" --read-root "$REPLICA"
-```
-
-Copy is sequential and verifies every destination byte against accepted hashes
-before creating `replica_verified.json`. It preserves the HDD original. Existing
-complete destination files are verified and reused, never overwritten. Corrupt
-files or an interrupted `.copying` file stop the operation and remain evidence;
-use a fresh destination parent or explicitly investigate before retrying. Space
-checking reserves an additional 1 GiB. A full copy/verify is substantial HDD I/O;
-schedule it separately from competing raster jobs.
-
-Only after full replica verification and separate training authorization:
-
-```bash
-FUSE_S09_CACHE_READ_ROOT="$REPLICA" Rscript scripts/run_training_targets.R campaign
-```
-
-An unset variable preserves canonical reads; an explicitly empty, missing,
-unverified or mismatched root fails closed before formal GPU launch. There is no
-automatic HDD fallback. Startup verifies all inventory sizes and metadata hashes;
-prepared payloads are hashed at consumption, and geometry/DS retain their existing
-payload hash checks. The runtime records physical placement in per-run
-`.cache_read.jsonl` evidence. `verify` explicitly rehashes the entire replica.
-
-Placement does not change S08 or the accepted cache identity. The implementation
-is S09 runtime-bound and requires fresh campaign authorities after this repair;
-do not reuse the interrupted old campaign's results/checkpoints. No scientific
-target declarations or S01-S08 paths change. Verify main-store currentness before
-any future formal launch. Do not commit replica data, receipts or logs.
-
-Inspect a graph without executing targets:
-
-```bash
-Rscript -e 'targets::tar_manifest(script = "_targets.R")'
-Rscript -e 'targets::tar_validate(script = "_targets.R")'
-Rscript tools/targets-network/render_targets_network.R
-```
-
-Run unit tests:
-
-```bash
-Rscript -e 'testthat::test_dir("tests/testthat")'
-pytest -q
-```
-
-Production execution is deliberately separate from validation. Do not run a
-large or GPU target until its fixture/pilot checks and current authority gates
-pass. Immutable artifacts are published only after staging and QC; historical
-artifacts are never rewritten or relabeled.
+- 원본 변환은 [전처리 안내](scripts/preprocess/README.md)를 따른다. 서울 자료 갱신은 `Rscript scripts/run_maintenance_targets.R`로 별도 실행한다.
+- FM-sum은 config/fm_sum.json과 scripts/fm_sum_train.py, scripts/fm_sum_evaluate.sh를 사용한다. downstream prediction은 config/downstream_prediction.yml의 별도 store로 `_targets_downstream_prediction.R`을 실행한다. 기존 결과를 보호하도록 쓰기 전에 새 실험 경로와 필요한 입력을 확인한다.
+- 소형 검사는 `Rscript tests/research.R`와 `PYTHONPATH=python python -m pytest -q tests`로 실행한다. 그래프는 `Rscript tools/targets-network/render_targets_network.R`로 생성한다.

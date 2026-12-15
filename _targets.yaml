@@ -1,4 +1,4 @@
 main:
-  store: /mnt/hdd002/dhnyu/fusedata/targets/fuse-canonical-v1
+  store: /mnt/hdd002/dhnyu/fusedata/targets/dissertation-analysis
   use_crew: true
   reporter_make: timestamp

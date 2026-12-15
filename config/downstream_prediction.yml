@@ -1,0 +1,14 @@
+output_root: /mnt/hdd002/dhnyu/fusedata/analysis_data/downstream_prediction/20261130_0145_phase2
+store: /mnt/hdd002/dhnyu/fusedata/analysis_data/downstream_prediction/20261130_0145_phase2/targets_store
+seed: 20261130
+workers: 24
+threads_per_worker: 1
+prediction_workers: 24
+resource_status: 'Runtime benchmark PASS: 60000 parcels and 60 scenes; 24 process
+  workers x 1 thread, exact geometry/source/area equivalence; 30 LST acquisitions
+  exact numeric/support equivalence. Current land process retains its startup value
+  4.'
+cv_workers: 11
+prediction_resource_status: '60 fixed Ridge/kNN numeric benchmark units: exact equality
+  at 1/4/12/24/30 workers; 24 selected, 30 slower. Model/fold tasks share read-only
+  model cosine memmaps; 55 scheduling units.'

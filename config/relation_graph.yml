@@ -100,3 +100,6 @@ storage:
   parquet_compression: zstd
   parquet_row_group_size: 65536
   deterministic_bytes_required: true
+
+topology:
+  vertex_tolerance_m: 0.0000001

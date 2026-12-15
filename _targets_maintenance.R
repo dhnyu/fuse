@@ -2,16 +2,16 @@ library(targets)
 library(crew)
 
 maintenance_function_files <- c(
-  "R/config_paths.R",
-  "R/io_spatial.R",
-  "R/spatial_boundary.R",
-  "R/process_buildings.R",
-  "R/process_roads.R",
-  "R/process_pois.R",
-  "R/process_rasters.R",
-  "R/validate_outputs.R",
-  "R/output_manifest.R",
-  "R/pipeline_seoul_data_preprocess.R"
+  "R/maintenance/config_paths.R",
+  "R/maintenance/io_spatial.R",
+  "R/maintenance/spatial_boundary.R",
+  "R/maintenance/process_buildings.R",
+  "R/maintenance/process_roads.R",
+  "R/maintenance/process_pois.R",
+  "R/maintenance/process_rasters.R",
+  "R/maintenance/validate_outputs.R",
+  "R/maintenance/output_manifest.R",
+  "R/maintenance/pipeline_seoul_data_preprocess.R"
 )
 targets::tar_source(maintenance_function_files)
 

@@ -1,0 +1,223 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울 500 m · GS3-A 학습 목적과 이웃 변화</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f6;color:#162e41;font:14px/1.55 system-ui;font-variant-numeric:tabular-nums}header{background:#102f40;color:white;padding:17px 3%;display:flex;align-items:center;gap:22px;flex-wrap:wrap}header b{font-size:20px}a{color:#bcdfdc}header a{margin-left:auto}
+section{background:white;padding:10px 3%;border-bottom:1px solid #dce6ea}button,input,select{font:inherit;padding:6px;border:1px solid #bdcdd4;border-radius:5px;background:white;color:#183d51;accent-color:#008375}button,select,canvas,label{cursor:pointer}button:hover,button.on{color:white;background:#007c72;border-color:#007c72}label{padding:3px 5px;display:inline-block}#q{width:260px}#status{padding:10px 3%;color:#425462}#board{overflow:auto;padding:0 2% 40px}
+article{display:flex;gap:6px;align-items:stretch;margin:6px 0;width:max-content;min-width:100%}article>strong{width:98px;display:flex;flex-direction:column;justify-content:center;background:#23485c;color:#fff;padding:9px;border-radius:6px;font-size:16px}small{font-weight:400;font-size:12px;display:block}
+figure{width:clamp(168px,calc((95vw - 145px)/6),330px);margin:0;background:white;border:2px solid transparent;border-radius:5px;overflow:hidden}figure.shared{border-color:#edb13f}figure.query{border-color:#008375}canvas{width:100%;display:block}figcaption{padding:5px 6px;font-size:13px}figcaption b{color:#006b65}article.active strong{background:#007c72}article.aug figure{width:clamp(275px,calc((95vw - 130px)/3),540px)}article.aug strong{width:98px}#curve{width:100%;height:82px;margin-top:8px;cursor:crosshair}#slider{vertical-align:middle;width:30%}#list{width:175px}em{color:#007475;font-style:normal;font-weight:bold}.note{font-size:13px;color:#567}#bad{color:#a83215}#colors{display:inline-block}nav{display:flex;gap:8px}nav button{padding:7px 14px}
+</style>
+<header><b>서울 500 m　/　GS3-A 학습 목적</b><nav><button id="rel">학습 관계</button><button id="lookup">범주 임베딩</button><button id="models">모델 비교</button><button id="epoch">Epoch별 이웃</button></nav><a href="FINAL_REPORT.html">보고서 ↗</a></header>
+<section><button id="prev">‹</button> <input id="q" placeholder="0–8999 또는 scn_…"> <button id="go">검색</button> <button id="next">›</button> <button id="random">무작위</button>
+<label id="seedbox">Seed <select id="seed"><option>152973715</option><option>101</option><option>202</option></select></label>
+<span id="colors"><label style="color:#527591"><input type="checkbox" id="b" checked>건물</label><label style="color:#ce5017"><input type="checkbox" id="r" checked>도로</label><label style="color:#007852"><input type="checkbox" id="p" checked>POI</label></span> <span id="bad"></span></section>
+<section>지도 <select id="style"><option value="all">통합 속성</option><option value="geo">기하</option><option value="0">건물 용도</option><option value="1">도로 등급</option><option value="2">POI L2</option></select>
+<select id="filter"></select>　<select id="cp"><option value="best">Best-Retrieval</option><option value="geometry">Best-Geometry</option><option value="semantic">Best-Semantic</option><option value="init">Init</option><option value="final">Final</option></select>
+<details><summary>범례 및 모델 표기</summary><div id="key"></div> O1 InfoNCE · O2 ReSSL · O3/4/5 SCE λ .25/.5/.75 · O6 VICReg · O7 고정 교사 · M 단일 ID 사전. A/B/D/Dp는 과거 GS3 모델. G와 S는 기하 및 속성·위치 결합 대응 평균. 관측 부족 시 —.</details></section>
+<section id="relbox" hidden>학습 장면 번호 <input id="trainid" type="number" value="20" min="0" max="2420"> <select id="live"><option value="0">고정 사전 · epoch 종료 · S1 첫 뷰</option><option value="1">실제 마지막 배치 · 첫 행 · E1 이상</option></select> <div>교사 T / 학생 P / 목표 Y / ∂L/∂s. 양수는 분리, 음수는 유인. O1의 T는 진단용. 실제 큐는 ID별 질량의 합. G와 S는 원본 간 대응.</div></section>
+<section id="lookupbox" hidden><select id="typ"><option value="0">건물 용도</option><option value="1">도로 등급</option><option value="2">POI L2</option></select> <select id="cat"></select> 코사인 · 청색 −1 / 흰색 0 / 적색 +1</section><section id="modelsbox" hidden>
+<select id="mode"><option value="1">Non-local ≥ 2 km</option><option value="0">Standard</option></select>
+<select id="n"><option>5</option><option>10</option></select>
+<button id="all">전체</button> <button id="main">주요 모델</button> <button id="compare">학습 전후</button>
+<div id="choices"></div><div class="note">기존 비교군은 당시 Best로 고정합니다.</div></section>
+<section id="epochbox" hidden>
+<label><input type="checkbox" id="multi">동일 epoch 전체 비교</label> <select id="model"></select>
+<button id="back">−</button><input id="slider" type="range" min="0" max="200" value="0"><button id="forward">+</button>
+<em id="current"></em>　
+<button id="play">재생</button>
+<select id="speed"><option value="1400">느리게</option><option value="700" selected>보통</option><option value="250">빠르게</option></select>
+간격 <select id="step"><option>1</option><option>2</option><option>5</option><option>10</option><option>20</option></select>
+<label><input type="checkbox" checked id="pins">Init · CE · Geometry · Semantic · Final 고정</label>
+<input id="list" placeholder="비교 예 1,5,50,100"> <button id="apply">비교</button>
+<canvas id="curve" width="1800" height="120"></canvas>
+<div class="note">공통 validation CE · 곡선을 클릭하면 해당 epoch로 이동합니다. 선택한 시점과 다음 두 시점이 표시됩니다. 순위 변화는 직전 1 epoch 기준입니다. 노란 테두리는 표시된 행에 반복 등장한 이웃입니다.</div>
+</section>
+<div id="status">자료 로딩 중…</div><div id="board"></div>
+<script>
+const $=id=>document.getElementById(id),get=async path=>{let r=await fetch(path);if(!r.ok)throw Error(r.status);return r.json()}
+function color(k){return info.names[k]==='MISSING'?'#888':info.names[k]==='MASK'?'black':'hsl('+((k*137+12)%360)+' 65% '+(k<37?'57':'37')+'%)'}
+function draw(c,g,extra){
+ let x=c.getContext('2d');x.setTransform(c.width/500,0,0,c.height/500,0,0);x.fillStyle='#faf9f4';x.fillRect(0,0,500,500)
+ for(let j=0;j<3;j++){
+ if(!$(['b','r','p'][j]).checked)continue
+ const geo=val('style')==='geo'||extra, focus=geo||['all','ext'].includes(val('style'))||val('style')===String(j)
+ for(let [k,items] of g[j]){
+ if(val('filter')!=='all'&&+val('filter')!==k)continue
+ x.fillStyle=x.strokeStyle=geo?['#859aaa','#bd4e19','#007b61'][j]:focus?color(k):'#d4dce0'
+ x.globalAlpha=focus?1:.35
+ x.beginPath()
+ if(j===2){for(let [a,b] of items){x.moveTo(a+2.8,b);x.arc(a,b,2.8,0,7)}x.fill()}
+ else {for(let l of items){x.moveTo(...l[0]);for(let p of l.slice(1))x.lineTo(...p)}
+ if(j===0){x.fill();x.strokeStyle='#596575';x.lineWidth=.45}else x.lineWidth=geo?3.6:Math.max(2,6-(k-37)*.6)
+ x.stroke()}
+ }}
+ x.globalAlpha=1
+ x.fillStyle='white';x.fillRect(5,454,171,42);x.fillStyle='#102e40';x.font='bold 21px sans-serif';x.fillText('↑ N    100 m',14,477);x.fillRect(63,483,100,5)
+}
+const param=new URLSearchParams(location.search),cache=new Map(),tabs=['rel','lookup','models','epoch'],controls=['seed','model','cp','mode','n','typ','trainid','live','style','filter','slider','step','list','speed'],checks=['multi','pins','b','r','p']
+let info,idx=0,tab='epoch',token=0,timer
+const val=k=>$(k).value,selected=()=>[...document.querySelectorAll('#choices input:checked')].map(x=>x.value)
+function set(names){document.querySelectorAll('#choices input').forEach(x=>x.checked=names.includes(x.value))}
+function remember(){
+ const p=new URLSearchParams({tab,q:idx,models:selected().join(',')})
+ if(tab==='lookup')p.set('cat',val('cat')||param.get('cat')||'0');for(let k of controls)p.set(k,val(k))
+ for(let k of checks)p.set(k,+$(k).checked)
+ history.replaceState(null,'','?'+p)
+}
+function load(path){
+ if(!cache.has(path)){if(cache.size>=450)cache.delete(cache.keys().next().value);cache.set(path,get(path).catch(e=>{cache.delete(path);throw e}))}
+ return cache.get(path)
+}
+function chart(track,e){
+ let c=$('curve'),x=c.getContext('2d'),u=track.ce,l=Math.min(...u),h=Math.max(...u)
+ const y=a=>104-88*(a-l)/(h-l)
+ x.fillStyle='#f4f8fa';x.fillRect(0,0,1800,120);x.beginPath()
+ u.forEach((a,j)=>x.lineTo(9*j,y(a)));x.lineWidth=3;x.strokeStyle='#235070';x.stroke()
+ for(let [a,color] of [[track.best,'#008777'],[e,'#dd5828']]){
+  x.strokeStyle=x.fillStyle=color;x.beginPath();x.moveTo(a*9,0);x.lineTo(a*9,120);x.stroke()
+  x.beginPath();x.arc(9*a,y(u[a]),7,0,7);x.fill()
+ }
+ x.font='bold 21px sans-serif';x.fillStyle='#103650';x.fillText('CE  '+u[e].toFixed(4)+'    /    Best  '+track.best+'  ·  '+l.toFixed(4),65,32)
+}
+function line(title){
+ const a=document.createElement('article');a.innerHTML='<strong>'+title+'</strong>';return a
+}
+async function figure(a,i,caption,cls,g,extra){
+ let f=document.createElement('figure');f.className=cls
+ f.innerHTML='<canvas width="600" height="600"></canvas><figcaption>'+caption+'</figcaption>'
+ f.title=info.ids[i];a.append(f)
+ if(!g)f.onclick=()=>query(i)
+ draw(f.firstChild,g||await load('tile?i='+i+(val('style')==='ext'&&tab!=='perturb'?'&op=extended':'')),extra)
+}
+function fmt(x){return x==null?'—':x.toFixed(3)}
+async function refresh(){
+ const id=++token,board=document.createDocumentFragment(),s=val('seed'),e=+val('slider'),m=val('model'),step=+val('step')
+ $('status').textContent='불러오는 중…';$('bad').textContent='';$('current').textContent='E'+e
+ $('epochbox').hidden=false
+ for(let opt of $('filter').options)opt.hidden=opt.value!=='all'&&((+opt.value>=67)!==(val('style')==='ext'))
+ if($('filter').selectedOptions[0].hidden)$('filter').value='all'
+ $('q').value=idx
+ for(let k of tabs){$(k+'box').hidden=tab!==k;$(k).classList.toggle('on',tab===k)}
+ $('epochbox').hidden=tab==='models';$('cp').disabled=tab!=='models'
+ if(!selected().length)set(['O0'])
+ remember()
+ const pending=[]
+ let rows,best,sem,geom
+ if(tab==='rel'||tab==='lookup'){
+ const base='?m='+m+'&s='+s+'&at='+e
+ const t=await load('track?i='+idx+'&s='+s+'&m='+m)
+ if(id!==token)return
+ chart(t,e)
+ if(tab==='rel'){
+ if(m==='O6')board.append('VICReg에는 교사와 참조 사전이 없습니다.')
+ else if(val('live')==='1'&&!e)board.append('실제 배치는 E1부터 저장됩니다.')
+ else{
+ const u=await load('rel'+base+'&i='+Math.min(2420,Math.max(0,+val('trainid')))+'&live='+val('live'))
+ let a=line('학습 #'+u.i+'<small>'+info.training[u.i]+'</small>');board.append(a)
+ async function map(a,j,desc,v=0){let f=document.createElement('figure');a.append(f);f.innerHTML='<canvas width="600" height="600"></canvas><figcaption>'+desc+'</figcaption>';draw(f.firstChild,await load('train?i='+j+'&v='+v))}
+ pending.push(map(a,u.i,'원본'),map(a,u.i,'S1 뷰 '+u.v,u.v))
+ u.ranks.forEach((rank,h)=>{
+ let r=line(['교사','학생','Init 원본'][h]);board.append(r)
+ rank.forEach(j=>{
+ let [t,p,y,g,geo,joint]=u.values[j]
+ pending.push(map(r,j,'<b>#'+j+'</b> G '+fmt(geo)+' S '+fmt(joint)+'<small>T '+t.toExponential(2)+' · P '+p.toExponential(2)+'<br>Y '+y.toExponential(2)+' · <b style="color:'+(g>0?'#b94222':'#086751')+'">'+g.toExponential(2)+'</b></small>'))
+ })
+ })
+ }
+ }else{
+ const u=await load('lookup'+base+'&type='+val('typ'))
+ if(id!==token)return
+ let sel=val('cat')||param.get('cat')||'0'
+ $('cat').replaceChildren(...u.labels.map((x,j)=>new Option(x,j)))
+ $('cat').value=+sel<u.labels.length?sel:'0'
+ let i=+val('cat'),n=u.labels.length
+ let nearest=x=>x[i].map((v,j)=>[v,j]).filter(y=>y[1]!==i).sort((a,b)=>b[0]-a[0]).slice(0,5).map(([v,j])=>u.labels[j]+' ('+fmt(v)+')').join(' · ')
+ for(let [k,x] of [['Init',u.init],['E'+e,u.x]]){
+ let a=line(k);board.append(a)
+ let div=document.createElement('div');div.textContent=u.labels[i]+' → '+nearest(x);a.append(div)
+ let c=document.createElement('canvas');c.width=c.height=1020;c.style.width='min(75vw,820px)';div.append(c)
+ let ctx=c.getContext('2d'),w=900/n
+ ctx.font='16px sans-serif'
+ u.labels.forEach((name,j)=>{ctx.fillStyle=j===i?'red':'black';ctx.fillText(name,0,125+w*(j+.5));ctx.save();ctx.translate(125+w*(j+.5),115);ctx.rotate(-1.57);ctx.fillText(name,0,0);ctx.restore()
+ x[j].forEach((v,l)=>{ctx.fillStyle='hsl('+(v<0?212:9)+' 63% '+(100-60*Math.abs(v))+'%)';ctx.fillRect(120+l*w,120+j*w,w,w)})})
+ ctx.strokeStyle='#102123';ctx.strokeRect(120,120+i*w,900,w)
+ c.onclick=ev=>{$('cat').value=Math.min(n-1,Math.max(0,Math.floor((ev.offsetY*1020/c.clientHeight-120)/w)));render()}
+ }
+ }
+ }else{if(tab==='models'){
+   rows=await load('models?i='+idx+'&s='+s+'&m='+selected().join(',')+'&mode='+val('mode')+'&n='+val('n')+'&e='+val('cp'))
+  }else{
+   let t=await load('track?i='+idx+'&s='+s+'&m='+m)
+   if(id!==token)return
+   best=t.best;sem=t.semantic;geom=t.geometry;chart(t,e)
+   let picks=val('list').split(/[, ]+/).filter(x=>/^\d+$/.test(x)).map(Number)
+   if(!picks.length)picks=[e,e+step,e+step*2]
+   if($('pins').checked)picks.push(0,best,geom,sem,200)
+   rows=[...new Set(picks.filter(x=>x>=0&&x<=200))].sort((a,b)=>a-b).map(x=>t.rows[x]);if($('multi').checked)rows=await Promise.all(info.models.map(async v=>(await load('track?i='+idx+'&s='+s+'&m='+v)).rows[e]))
+  }
+  if(id!==token)return
+  const freq=new Map()
+  for(let r of rows)for(let [j] of r.items)freq.set(j,(freq.get(j)||0)+1)
+  for(let r of rows){
+   let title=tab==='epoch'?($('multi').checked?r.model.split('-'+s)[0]+' E'+e:'E'+r.e+'<small>'+(r.e===0?'Init ':r.e===200?'Final ':'')+(r.e===best?' CL':'')+(r.e===geom?' Geometry':'')+(r.e===sem?' Semantic':'')+'</small>'):r.model+(r.e===null?'':'<small>E'+r.e+'</small>')
+   let a=line(title);board.append(a)
+   if(tab==='epoch'&&r.e===e)a.className='active'
+   pending.push(figure(a,idx,'<b>Query #'+idx+'</b><small>500 m × 500 m</small>','query'))
+   r.items.forEach(([j,score,d,prev,gs,ss],h)=>{
+    let delta=prev-h-1,mark=tab==='epoch'&&r.e?(prev?delta?(delta>0?'▲':'▼')+Math.abs(delta):'=':'신규'):''
+    pending.push(figure(a,j,'<b>'+(h+1)+'　#'+j+'</b>　'+mark+'<small>'+score.toFixed(5)+' · '+(d/1000).toFixed(2)+' km</small>'+(gs===undefined?'':'<small>G '+fmt(gs)+'　 S '+fmt(ss)+'</small>'),freq.get(j)>1?'shared':''))
+   })
+  }
+ }
+ await Promise.all(pending)
+ if(id!==token)return
+ $('board').replaceChildren(board)
+ $('status').textContent='완료　#'+idx+'　'+info.ids[idx]+'　·　EPSG:5186　↑ N　'+(tab==='epoch'?m+'　Non-local ≥ 2 km　Top 5':'')
+}
+function render(){return refresh().catch(err=>{$('bad').textContent='로딩 오류 '+err;console.error(err);stop()})}
+function stop(){clearTimeout(timer);timer=null;$('play').textContent='재생'}
+function query(i){stop();if(!Number.isInteger(i)||i<0||i>=9000){$('bad').textContent='장면 ID를 확인하세요';return}idx=i;render()}
+function go(e){$('slider').value=Math.max(0,Math.min(200,e));$('list').value='';return render()}
+async function init(){
+ info=await get('meta')
+ $('model').innerHTML=info.models.map(k=>'<option>'+k+'</option>').join('')
+ $('model').value='O1';$('cat').onchange=render
+ $('filter').innerHTML='<option value="all">전체 범주</option>'
+ info.names.forEach((name,k)=>{
+ let label=(k<37?'B':k<47?'R':k<67?'P':k<89?'B+':k<96?'R+':'P+')+' '+name
+ $('filter').add(new Option(label,k))
+ let span=document.createElement('span');span.style.color=color(k);span.textContent=' ■ '+label+'　';$('key').append(span)
+ })
+ $('choices').innerHTML=info.refs.concat(info.models).map(k=>'<label><input type="checkbox" value="'+k+'">'+k+'</label>').join('')
+ const main=['O0','GS2','O1','O2','O4','O6','O7']
+ set(param.has('models')?param.get('models').split(','):main)
+ tab=tabs.includes(param.get('tab'))?param.get('tab'):'epoch'
+ for(let k of tabs)$(k).onclick=()=>{stop();tab=k;render()}
+ for(let k of controls){if(param.has(k))$(k).value=param.get(k);$(k).onchange=render}
+ for(let k of checks){if(param.has(k))$(k).checked=param.get(k)==='1';$(k).onchange=render}
+ $('choices').onchange=render
+ $('all').onclick=()=>{set(info.models.concat(info.refs));render()}
+ $('main').onclick=()=>{set(main);render()}
+ $('compare').onclick=()=>{set(['O0',...info.models]);$('cp').value='best';render()}
+ $('go').onclick=()=>{let v=val('q').trim();query(/^\d+$/.test(v)?+v:info.ids.indexOf(v))}
+ $('q').onkeydown=e=>{if(e.key==='Enter')$('go').click()}
+ $('prev').onclick=()=>query((idx+8999)%9000);$('next').onclick=()=>query((idx+1)%9000)
+ $('random').onclick=()=>query(Math.floor(Math.random()*9000))
+ $('slider').oninput=()=>go(+val('slider'));$('apply').onclick=render
+ $('back').onclick=()=>go(+val('slider')- +val('step'));$('forward').onclick=()=>go(+val('slider')+ +val('step'))
+ $('curve').onclick=e=>go(Math.round(e.offsetX*200/$('curve').clientWidth))
+ $('play').onclick=()=>{
+  if(timer)return stop()
+  $('play').textContent='일시정지'
+  async function tick(){
+   let e=+val('slider')
+   await go(e>=200?0:e+ +val('step'))
+   if(+val('slider')>=200)return stop()
+   if(timer)timer=setTimeout(tick,+val('speed'))
+  }
+  timer=setTimeout(tick,0)
+ }
+ let v=param.get('q')||'20'
+ query(/^\d+$/.test(v)?+v:info.ids.indexOf(v))
+}
+init()
+</script></html>

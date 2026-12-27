@@ -1,0 +1,241 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울 500 m · FM의 이웃 변화</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#183436;font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#122f32;color:#fff;padding:16px 3vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font-size:21px;margin:0;font-weight:650}small{color:#547373}header small{color:#a1d6c9;letter-spacing:.12em;font-size:11px}
+nav{display:flex;gap:4px}a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:6px}a.active{background:#e1f4e4;color:#124340}
+section,main{margin:auto;max-width:1820px;padding:12px 2vw}section{background:white;border-bottom:1px solid #d7e2df}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin:7px 0}
+button,input,select{font:inherit;color:inherit;accent-color:#14766b;max-width:100%;vertical-align:middle}
+button,select,input:not([type=checkbox],[type=range]){background:#fff;border:1px solid #c6d6d4;border-radius:6px;padding:6px 10px}
+button{cursor:pointer}button:hover,select:hover{background:#e9f6ef}button.primary{background:#116a61;color:white;border-color:transparent}
+#q{width:245px}#more{width:175px}#slider{flex:1;min-width:150px}#op{width:92px}#now{font-weight:bold;min-width:58px}
+#status{color:#146c61;font-size:13px}#plot{display:block;width:100%;height:112px;cursor:crosshair}#legend{max-height:46px;overflow:auto;font-size:12px;display:flex;gap:4px 10px;flex-wrap:wrap}
+#legend i{display:inline-block;height:10px;width:10px;margin-right:4px}#chart{border:1px solid #deebe6;border-radius:8px;padding:2px 12px;margin:10px 0}
+#bars{position:sticky;top:0;z-index:2;background:#fff;padding:1px 0}
+#results{overflow-x:auto}article{display:grid;grid-template-columns:110px repeat(var(--n),minmax(170px,1fr));gap:9px;width:max(100%,var(--min));padding:12px 0;border-top:1px solid #d2dfdb}
+article>div{padding:9px 0;font-weight:650;font-size:15px}article.active>div{color:#067768;border-left:4px solid;padding-left:9px}
+figure{margin:0;background:white;min-width:0;border-radius:7px;border:1px solid #d4dedb;overflow:hidden}figure.repeat{box-shadow:0 0 0 2px #dc982e}figure.query{box-shadow:0 0 0 2px #0b6965}
+figure canvas{width:100%;display:block;aspect-ratio:1;cursor:zoom-in}figcaption{padding:8px;font-size:12px}figcaption b{font-size:14px}figcaption em{color:#a2410b;font-style:normal;float:right}
+.sid{display:block;font:10px monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0}
+#models label{background:#eff4f2;padding:4px;border-radius:5px}
+dialog{border:0;border-radius:10px;max-width:96vw;color:inherit}dialog::backdrop{background:#0d2d31bb}dialog canvas{display:block;width:min(73vh,85vw)}.key{font-size:12px;color:#53696a}label{white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+<header><div><small>SEOUL 500 M　/　9,000 SCENES　/　SEED 152973715</small><h1>학습에 따른 공간장면 이웃 변화</h1></div>
+<nav><a id=epochLink href="?tab=epoch">Epoch 추적</a><a id=compareLink href="?tab=compare">모델 비교</a></nav></header>
+<section>
+<div id=bars>
+<div class=bar><b>질의</b><input id=q value=20 placeholder="0–8999 또는 scn_…"><button id=run class=primary>검색</button><button id=random>무작위</button>
+<select id=nl><option value=1>Non-local ≥ 2 km</option><option value=0>Standard</option></select><select id=k><option>5</option><option>10</option></select>
+<select id=mode></select><span id=types></span><label>래스터 <input id=op type=range value=88></label><label><input type=checkbox id=rel>상대 고도</label></div></div>
+<div id=tracking>
+<div class=bar><select id=model><option>FM0</option><option>FM1</option></select><button id=prev>−</button><input type=range id=slider value=0><output id=now></output><button id=next>＋</button><button id=play class=primary>재생</button>
+<label>간격 <select id=step></select></label><label>초 <select id=speed><option>1</option><option>0.5</option><option>2</option><option>4</option></select></label>
+<label><input type=checkbox id=multi>동일 epoch 비교</label></div>
+<div class=bar><input id=more placeholder="추가 epoch 1,3,20"><div id=pins></div><label><input type=checkbox id=all>전 구간</label></div>
+<div id=chart><div class=bar><select id=metric></select><strong id=value></strong><small>두 곡선은 비지역 Top-5 또는 공통 검증 기준입니다. 클릭하면 해당 시점으로 이동합니다.</small></div><canvas id=plot width=1600 height=120></canvas></div>
+</div>
+<div id=comparison hidden><div class=bar id=models></div><div class=bar><label>FM0 추가 epoch <input id=extra0 placeholder="1,3,9,60"></label><label>FM1 추가 epoch <input id=extra1 placeholder="1,3,31,80"></label></div></div>
+<div class=bar><b id=status>준비 중</b><span class=key>지도 클릭 시 확대 · 황색 테두리는 반복 이웃 · 순위 변화는 직전 1 epoch 기준 · G 기하 / J 의미·위치 / LC 피복 일치 / Δ고도 평균 고도 절대 차이 / r 상대 지형 상관 · — 미정의</span></div>
+<div id=legend></div></section>
+<main id=results></main><dialog id=zoom><form method=dialog><button>닫기</button> <span id=ztitle></span></form><canvas width=500 height=500 id=zmap></canvas><div id=zcaption></div></dialog>
+<script>
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),tab=params.get('tab')==='compare'?'compare':'epoch',epoch=tab==='epoch'
+let meta,serial=0,timer,cache=new Map(),legend=new Map(),rows=[],observer
+const modes=['기하','건물 용도','건물 구조','도로 등급','도로 유형','POI L2','통합 의미','토지피복','DEM','음영 기복','벡터 + LC','벡터 + DEM'];
+const lc=["#d8dad8", "#fee6c2", "#c08484", "#ed83b8", "#f6718a", "#f7412a", "#f6b112", "#ffffbf", "#f7f966", "#dfdc73", "#b8b12c", "#b89112", "#33a02c", "#0a4f40", "#336633", "#a1d594", "#607e33", "#b4a7d0", "#997499", "#c1dbec", "#9ff2ff", "#3ea7ff", "#1739ff"],lcLabel=["결측", "110 주거지역", "120 공업지역", "130 상업지역", "140 문화·체육·휴양지역", "150 교통지역", "160 공공시설지역", "210 논", "220 밭", "230 시설재배지", "240 과수원", "250 기타재배지", "310 활엽수림", "320 침엽수림", "330 혼효림", "410 자연초지", "420 인공초지", "510 내륙습지", "520 연안습지", "610 자연나지", "620 인공나지", "710 내륙수", "720 해양수"]
+const num=x=>x==null?'—':Number(x).toFixed(3)
+async function get(path,p={}){let r=await fetch('/'+path+'?'+new URLSearchParams(p));if(!r.ok)throw Error(r.status===404?'해당 실행의 평가 결과가 아직 없습니다.':'조회 실패 '+r.status);return r.json()}
+function opt(k,a){for(let v of a)$(k).add(new Option(v,v))}
+function color(key){key=String(key||'');if(!key||key.includes('∅')||/MISSING|MASK|OOV/.test(key))return '#989898';let h=13;for(let c of key)h=Math.imul(h^c.charCodeAt(0),16777619);return 'hsl('+Math.abs(h)%360+' 57% 47%)'}
+function map(canvas,z){
+ let ctx=canvas.getContext('2d'),m=$('mode').selectedIndex;
+ ctx.fillStyle='#f6f3eb';ctx.fillRect(0,0,500,500)
+ if(m>=7){
+ let land=m===7||m===10,N=land?100:17,a=land?z.lc:z.dem,v=a.filter(t=>t>-99990),lo=$('rel').checked?Math.min(...v):0,hi=$('rel').checked?Math.max(...v):600;
+ ctx.globalAlpha=$('op').value/100
+ a.forEach((t,h)=>{let r=Math.floor(h/N),c=h%N,f=Math.min(1,Math.max(0,(t-lo)/Math.max(1,hi-lo)))
+ if(land){ctx.fillStyle=lc[t];legend.set(lcLabel[t],lc[t])}
+ else if(t< -99990)ctx.fillStyle='#888'
+ else if(m===9){let x=(a[h+(c<16?1:0)]-a[h-(c?1:0)])/58.82,y=(a[h+(r<16?17:0)]-a[h-(r?17:0)])/58.82;ctx.fillStyle='hsl(175 8% '+Math.max(0,Math.min(100,85*(.7+.5*x+.5*y)/Math.hypot(x,y,1)))+'%)'}
+ else ctx.fillStyle='hsl('+(182-150*f)+' 35% '+(85-55*f)+'%)'
+ ctx.fillRect(Math.round(c*500/N),Math.round(r*500/N),Math.round((c+1)*500/N)-Math.round(c*500/N),Math.round((r+1)*500/N)-Math.round(r*500/N))
+ });ctx.globalAlpha=1;if(!land)legend.set(m===9?'북서광':$('rel').checked?'장면별 최저–최고':'0–600 m','#487568')
+ }
+ if(m<7||m>9)z.vectors.forEach((group,j)=>{
+ if(!$('type'+j).checked)return
+ for(let [a,b,paths,fresh] of group){
+ let thematic=m===6||[1,3,5][j]===m||(j===0&&m===2)||(j===1&&m===4)
+ let key=[2,4].includes(m)?b:a,ink=thematic?color(key):['#76898c','#1f4956','#cf5538'][j]
+ legend.set(['건물','도로','POI'][j]+(thematic?' '+(key||'결측'):''),ink)
+ ctx.beginPath()
+ for(let path of paths){if(!path.length)continue;if(j===2){ctx.moveTo(...path[0]);ctx.arc(...path[0],fresh?3.7:2.1,0,2*Math.PI)}else{ctx.moveTo(...path[0]);for(let p of path.slice(1))ctx.lineTo(...p)}}
+ ctx.fillStyle=ink;ctx.strokeStyle=fresh?'#ff1590':ink;ctx.lineWidth=j===1?(thematic?Math.max(2,10-(Number(a)%100||6)):3):2
+ if(j!==1)ctx.fill('evenodd');if(j===1||fresh)ctx.stroke()
+ }
+ })
+ ctx.fillStyle='#ffffffe0';ctx.fillRect(8,462,120,32);ctx.fillStyle='#14393d';ctx.fillRect(16,485,100,4);ctx.font='17px sans-serif';ctx.fillText('100 m  ↑ N',18,480)
+}
+const labels={init:'Init',original:'기존 기준',retrieval:'공통 CE',geometry:'기하',semantic:'의미',raster:'환경',final:'마지막'}
+const metricLabels={G:'기하 G',J:'의미·위치 J',J100:'의미·위치 J100',agreement:'피복 일치',macroIoU:'피복 macro IoU',elevation:'평균 고도 차이 (m)',correlation:'상대 지형 상관',train:'훈련 손실',ce:'검증 CE',hit1:'검증 Hit@1',mrr:'검증 MRR',margin:'검증 margin',effective_rank:'유효 순위',norm:'출력 norm',cosine:'쌍별 cosine',overlap5:'초기 Top-5 유지',top1_init:'초기 1위 유지',turnover:'Top-5 교체율',top5:'Top-5 cosine',gap:'1–5위 차이'}
+const limit=m=>meta.history[m].length-1
+function sync(){
+ let p=new URLSearchParams({tab});document.querySelectorAll('input,select').forEach(x=>{if(x.id)p.set(x.id,x.type==='checkbox'?+x.checked:x.value)})
+ history.replaceState(null,'','?'+p)
+ for(let name of ['epoch','compare']){p.set('tab',name);$(name+'Link').href='?'+p}
+}
+function plot(e){
+ const canvas=$('plot'),c=canvas.getContext('2d'),k=$('metric').value,points=Object.values(meta.history).flat().map(r=>r[k]).filter(Number.isFinite)
+ const lo=Math.min(...points),hi=Math.max(...points),max=Math.max(limit('FM0'),limit('FM1'),1)
+ c.clearRect(0,0,1600,120);c.font='15px system-ui'
+ let x=i=>74+1498*i/max,y=v=>91-79*(v-lo)/(hi-lo||1)
+ c.fillStyle='#516767';c.fillText(num(hi),0,17);c.fillText(num(lo),0,91)
+ for(let i=0;i<=max;i+=max<40?5:20){c.fillText(i,x(i)-9,118);c.fillStyle='#e6e9e6';c.fillRect(x(i),0,1,96);c.fillStyle='#516767'}
+ let result=[]
+ for(let m in meta.history){
+  c.strokeStyle=m==='FM0'?'#087369':'#c56529';c.lineWidth=2.8;c.beginPath()
+  meta.history[m].forEach((a,i)=>{if(a[k]!=null)c.lineTo(x(i),y(a[k]))});c.stroke()
+  let v=meta.history[m][e]?.[k]
+  result.push('<span style="color:'+c.strokeStyle+'">'+m+' '+num(v)+'</span>')
+  if(v!=null){c.fillStyle=c.strokeStyle;c.beginPath();c.arc(x(e),y(v),5,0,7);c.fill()}
+ }
+ c.fillStyle='#122f32';c.fillRect(x(e),0,1,98);$('value').innerHTML=result.join('　')
+ canvas.onclick=ev=>{let r=canvas.getBoundingClientRect();let i=Math.round(((ev.clientX-r.left)*1600/r.width-74)*max/1498)
+ if(i>limit($('model').value))$('model').value='FM0';$('slider').max=max;$('slider').value=i;render()}
+}
+function tile(i){
+ if(!cache.has(i)){
+  if(cache.size>450)cache.delete(cache.keys().next().value)
+  cache.set(i,get('tile',{i}).catch(e=>{cache.delete(i);throw e}))
+ }
+ return cache.get(i)
+}
+function key(){
+ $('legend').replaceChildren()
+ for(let [k,col] of legend){
+  let item=document.createElement('span'),swatch=document.createElement('i');swatch.style.background=col;item.append(swatch,String(k));$('legend').append(item)
+ }
+}
+function paint(){
+ legend.clear()
+ for(let [canvas,z] of rows)map(canvas,z)
+ key()
+}
+function list(){
+ let a=new Set(),m=$('model').value
+ $('slider').max=limit(m)
+ let e=+$('slider').value
+ $('now').textContent='E'+e
+ if(epoch)plot(e)
+ function add(n,i){if(Number.isInteger(i)&&i>=0&&i<=limit(n))a.add(n+':'+i)}
+ function extra(n,field){
+  for(let part of $(field).value.trim().split(/[, ]+/))if(part){
+   let j=Number(part)
+   if(!(Number.isInteger(j)&&j>=0&&j<=limit(n)))throw Error(n+'의 범위는 0–'+limit(n)+'입니다.')
+   add(n,j)
+  }
+ }
+ if(epoch){
+  let ms=$('multi').checked?[m,m==='FM0'?'FM1':'FM0']:[m]
+  for(let n of ms)if(e<=limit(n))add(n,e)
+  if($('all').checked){a.clear();for(let j=0;j<=limit(m);j++)if(j===e||j%+$('step').value===0)for(let n of ms)add(n,j)}
+  for(let k in labels)if($('pin'+k).checked)for(let n of ms)add(n,meta.selected[n][k])
+  extra(m,'more')
+ }else{
+  document.querySelectorAll('#models input:checked').forEach(x=>a.add(x.value))
+  extra('FM0','extra0');extra('FM1','extra1')
+ }
+ if(!a.size)throw Error('모델이나 시점을 선택하세요.')
+ return [...a].join(',')
+}
+async function render(){
+ let seq=++serial
+ try{
+  let value=$('q').value.trim(),q=value.startsWith('scn_')?meta.ids.indexOf(value):Number(value)
+  if(!Number.isInteger(q)||q<0||q>8999)throw Error('0–8999 또는 scene ID를 입력하세요.')
+  let request={q,list:list(),mode:$('nl').value,k:$('k').value}
+  sync();$('status').textContent='검색 중'
+  let result=await get('rows',request)
+  if(seq!==serial)return
+  observer?.disconnect();rows=[];legend.clear();$('results').replaceChildren()
+  let counts={}
+  for(let r of result)for(let t of r.items)counts[t.i]=(counts[t.i]||0)+1
+  let loading=[],lazy=result.length>12
+  if(lazy)observer=new IntersectionObserver(es=>es.forEach(o=>{if(o.isIntersecting){observer.unobserve(o.target);o.target.load()}}),{rootMargin:'400px'})
+  for(let r of result){
+   let line=document.createElement('article'),title=document.createElement('div'),n=r.items.length+1
+   let tags=r.e<0?[]:Object.keys(labels).filter(k=>meta.selected[r.m][k]===r.e).map(k=>labels[k])
+   title.innerHTML=(r.m==='FM'?'Historical FM':r.m)+(r.e<0?'':'<br>E'+r.e)+'<br><small>'+tags.join(' · ')+'</small>'
+   line.style.setProperty('--n',n);line.style.setProperty('--min',(119+n*179)+'px')
+   if(epoch&&r.e===+$('slider').value)line.className='active'
+   line.append(title);$('results').append(line)
+   function card(j,html,cls){
+    let f=document.createElement('figure'),c=document.createElement('canvas'),cap=document.createElement('figcaption')
+    c.width=c.height=500;f.className=cls;cap.innerHTML=html;c.title=meta.ids[j];f.append(c,cap);line.append(f)
+    c.load=async()=>{
+      let z=await tile(j);if(seq!==serial)return
+      if(z.scene_id!==meta.ids[j])throw Error('장면 ID 불일치')
+      rows.push([c,z]);map(c,z);if(lazy)key()
+      c.onclick=()=>{$('ztitle').textContent=meta.ids[j];$('zcaption').innerHTML=html;$('zmap').getContext('2d').drawImage(c,0,0);$('zoom').showModal()}
+    }
+    if(lazy)observer.observe(c);else loading.push(c.load())
+   }
+   card(q,'<b>질의 #'+q+'</b><span class=sid>'+meta.ids[q]+'</span>500 m × 500 m · 북쪽 ↑','query')
+   r.items.forEach((t,i)=>{
+    let d=t.prev-i-1,shift=r.e<=0?'':!t.prev?'신규':d===0?'＝':(d>0?'↑':'↓')+Math.abs(d)
+    card(t.i,'<b>'+(i+1)+'위　#'+t.i+'</b><em>'+shift+'</em><span class=sid>'+meta.ids[t.i]+'</span>cos '+t.cos.toFixed(5)+' · '+Math.round(t.meters).toLocaleString()+' m<br>G '+num(t.G)+'　J '+num(t.J)+'<br>LC '+num(t.lc)+'　r '+num(t.terrain)+'<br>Δ고도 '+(t.dem==null?'—':t.dem.toFixed(1)+' m'),counts[t.i]>1?'repeat':'')
+   })
+  }
+  await Promise.all(loading)
+  if(epoch&&$('all').checked)document.querySelector("article.active")?.scrollIntoView({block:"nearest"})
+  if(seq===serial){key();$('status').textContent='완료 · '+result.length+'행 · #'+q+(lazy?' · 보이는 지도부터 로딩':'')}
+ }catch(err){if(seq===serial)$('status').textContent=err.message}
+}
+function stop(){clearTimeout(timer);timer=null;$('play').textContent='재생'}
+async function move(d){
+ let i=+$('slider').value+d*+$('step').value
+ $('slider').value=i
+ await render()
+}
+async function tick(){
+ if(!timer)return
+ await move(1)
+ if(!timer||+$('slider').value>=+$('slider').max)return stop()
+ timer=setTimeout(tick,1000*+$('speed').value)
+}
+function check(el,id,text,value,checked){
+ let label=document.createElement('label'),input=document.createElement('input')
+ input.type='checkbox';input.id=id;input.checked=checked;input.value=value;label.append(input,text);$(el).append(label)
+}
+async function start(){
+ meta=await get('meta')
+ $(tab+'Link').className='active';$('tracking').hidden=!epoch;$('comparison').hidden=epoch
+ opt('step',[1,2,5,10,20]); opt('mode',modes)
+ for(let [k,name] of Object.entries(metricLabels))$('metric').add(new Option(name,k))
+ ;['건물','도로','POI'].forEach((t,j)=>check('types','type'+j,t,'',true))
+ for(let k in labels)check('pins','pin'+k,labels[k],'',k==='init'||k==='retrieval')
+ for(let m of meta.refs)check('models','ref'+m,m==='FM'?'Historical FM':m,m,true)
+ for(let m in meta.selected){
+  let unique=new Set()
+  for(let k in labels){
+   let i=meta.selected[m][k];if(unique.has(i)||i>limit(m))continue;unique.add(i)
+   check('models',m+k,m+' E'+i+' '+Object.keys(labels).filter(l=>meta.selected[m][l]===i).map(l=>labels[l]).join('/'),m+':'+i,k==='retrieval'||(limit(m)<60&&k==='init'))
+  }
+ }
+ $('slider').max=200
+ for(let x of document.querySelectorAll('input,select')){
+  if(params.has(x.id)){if(x.type==='checkbox')x.checked=params.get(x.id)==='1';else x.value=params.get(x.id)}
+  x.onchange=()=>{if(['mode','op','rel','type0','type1','type2'].includes(x.id)){sync();paint()}else render()}
+ }
+ $('op').oninput=paint
+ $('slider').oninput=()=>{stop();render()}
+ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+ $('run').onclick=render;$('q').onkeydown=ev=>{if(ev.key==='Enter')render()}
+ $('random').onclick=()=>{$('q').value=Math.floor(Math.random()*9000);render()}
+ $('play').onclick=()=>{if(timer)return stop();$('all').checked=false;if(+$('slider').value===+$('slider').max)$('slider').value=0;$('play').textContent='일시정지';timer=setTimeout(tick,50)}
+ await render()
+}
+start().catch(e=>$('status').textContent=e.message)
+</script></html>

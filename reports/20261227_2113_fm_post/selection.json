@@ -1,0 +1,22 @@
+{
+  "FM0": {
+    "init": 0,
+    "original": 60,
+    "retrieval": 71,
+    "geometry": 117,
+    "semantic": 9,
+    "raster": 3,
+    "final": 200,
+    "virtual_stop": 80
+  },
+  "FM1": {
+    "init": 0,
+    "original": 80,
+    "retrieval": 80,
+    "geometry": 100,
+    "semantic": 31,
+    "raster": 3,
+    "final": 119,
+    "virtual_stop": 100
+  }
+}

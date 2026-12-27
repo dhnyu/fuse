@@ -1,0 +1,86 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울 500 m · Geometry retrieval</title>
+<style>
+*{box-sizing:border-box}body{font:15px system-ui;color:#183443;margin:0;background:#eef3f5}header{padding:18px 3%;background:#102f40;color:white}h1{font-size:22px;margin:0 0 6px}
+section{padding:12px 3%;background:white}button,select,input{border:1px solid #bfced6;padding:7px;border-radius:5px;background:white;color:#123447}button,select,label{cursor:pointer}button:hover{background:#cee7e6}
+label{white-space:nowrap;display:inline-block;padding:5px 4px}input{accent-color:#007873}#q{width:270px}#status{padding:10px 3%}#board{overflow:auto;padding:0 2%}article{display:flex;gap:8px;margin-bottom:12px;align-items:stretch;width:max-content}figure{width:255px;margin:0;background:#fff;border-radius:6px;overflow:hidden}canvas{width:100%;display:block}figcaption{font:13px system-ui;padding:6px}figure:first-child{position:sticky;left:0;border:2px solid #168479}b{color:#0d6b63}.match{background:#fff0c6}a{color:#91e9dc}small{font-size:12px}
+</style>
+<header><h1>서울 500 m　/　장면 기하 검색</h1>EPSG:5186　·　북쪽 ↑　·　9,000개 평가 장면　·　<a href="/FINAL_REPORT.html">연구 보고서</a></header>
+<section>
+<button id="prev">이전</button> <input id="q" placeholder="행 번호 0–8999 또는 scn_…" value="20"> <button id="go">검색</button> <button id="next">다음</button> <button id="random">임의</button>
+<select id="mode"><option value="1">Non-local ≥ 2 km</option><option value="0">Standard</option></select>
+<select id="seed"><option>152973715</option><option>101</option><option>202</option></select>
+<select id="n"><option value="3">Top 3</option><option value="1">Top 1</option><option value="5">Top 5</option><option value="10">Top 10</option></select>
+<select id="cases"><option value="">사례 바로가기</option></select>
+<div id="models"></div>
+<button id="all">전체</button> <button id="init">학습 전후</button> <button id="main">주요 모델</button>　
+<label style="color:#517187"><input type="checkbox" id="b" checked>건물</label>
+<label style="color:#c54818"><input type="checkbox" id="r" checked>도로</label>
+<label style="color:#007647"><input type="checkbox" id="p" checked>POI</label>
+<small>노란색은 두 모델 이상에서 검색된 장면입니다. 지도 클릭으로 질의를 바꿉니다. M123은 전국 250 m 전용입니다.</small>
+<details id="pert"><summary>공간 변화 실험 · 실제 표본 256개</summary>
+<select id="pi"></select><select id="pt"></select> 도로 이동은 100 m까지 이동 가능한 도로만 양쪽에 포함합니다. 수치는 1 − cosine의 seed 평균입니다.
+<div style="display:flex;flex-wrap:wrap"><figure>기준<canvas id="before" width="1000" height="1000"></canvas></figure><figure>변환<canvas id="after" width="1000" height="1000"></canvas></figure><pre id="effects"></pre></div></details>
+</section><div id="status"></div><div id="board"></div>
+<script>
+const $=k=>document.getElementById(k),get=async path=>{let r=await fetch(path);if(!r.ok)throw Error(r.status);return r.json()}
+const data=new Map(),main=['FM-Init','FM','G0','G0-equal','G2','G4-Z']
+let d,token=0,idx=20
+function selected(){return [...document.querySelectorAll('#models input:checked')].map(a=>a.value)}
+function setModels(names){document.querySelectorAll('#models input').forEach(a=>a.checked=names.includes(a.value));return render()}
+function draw(c,g){
+ let x=c.getContext('2d');x.scale(2,2);x.fillStyle='#faf9f4';x.fillRect(0,0,500,500)
+ for(let j of [0,1]){
+ if(!$(['b','r'][j]).checked)continue
+ x.beginPath();for(let line of g[j]){x.moveTo(...line[0]);for(let pt of line.slice(1))x.lineTo(...pt)}
+ if(!j){x.fillStyle='#8299a9';x.fill('nonzero');x.lineWidth=.7;x.strokeStyle='#4c6478'}else{x.strokeStyle='#d35920';x.lineWidth=3.6}x.stroke()}
+ if($('p').checked){x.fillStyle='#007852bd';for(let pt of g[2]){x.beginPath();x.arc(...pt,2.7,0,7);x.fill()}}
+ x.fillStyle='white';x.fillRect(5,454,171,42);x.fillStyle='#102e40';x.font='bold 21px sans-serif';x.fillText('↑ N    100 m',14,477);x.fillRect(63,483,100,5)
+}
+async function render(){
+ let id=++token
+ try{
+ let v=$('q').value.trim(),i=/^\d+$/.test(v)?+v:d.ids.indexOf(v)
+ if(i<0||i>=9000||!selected().length)throw Error('질의 ID와 모델을 확인하세요')
+ idx=i;$('status').textContent='불러오는 중…'
+ let z=await get('/search?'+new URLSearchParams({i,mode:$('mode').value,models:selected().join(','),seed:$('seed').value}))
+ if(id!==token)return
+ let rows=z.map(a=>a.hits.slice(0,+$('n').value)),ids=rows.flat().map(a=>a.i)
+ let output=document.createDocumentFragment()
+ for(let j=0;j<z.length;j++){
+ let a=z[j],row=document.createElement('article')
+ for(let [k,h] of [{i},...rows[j]].entries()){
+ let f=document.createElement('figure');f.title=d.ids[h.i];f.onclick=()=>jump(h.i)
+ if(k&&ids.filter(r=>r===h.i).length>1)f.className='match'
+ f.innerHTML='<figcaption><b>'+(k?'#'+k+'　'+h.i:a.name+'　Query '+i)+'</b></figcaption><canvas height="1000" width="1000" data-i="'+h.i+'"></canvas><figcaption>'+(k?h.cos.toFixed(5)+'　·　'+h.km.toFixed(2)+' km':a.zero?'영벡터 · 동점 주의':'B/R/P　'+d.counts[i].join(' / '))+'</figcaption>'
+ row.append(f)}
+ output.append(row)}
+ $('board').replaceChildren(output)
+ for(let c of document.querySelectorAll('#board canvas')){
+ if(id!==token)return
+ let a=c.dataset.i;if(!data.has(a)){if(data.size>180)data.clear();data.set(a,await get('/map?i='+a))}
+ draw(c,data.get(a))}
+ if(id===token)$('status').textContent='완료　'+i+'　'+d.ids[i]+'　·　'+z.length+' models'
+ }catch(e){$('status').textContent=String(e)}
+}
+function jump(i){$('q').value=(i+9000)%9000;return render()}
+get('/meta').then(a=>{
+ const change=async()=>{
+ let z=await get('/change?i='+$('pi').value+'&test='+$('pt').value)
+ for(let k of ['before','after']){let c=$(k);c.width=1000;draw(c,z[k])}
+ $('effects').textContent=Object.entries(z.scores).map(([k,v])=>k.padEnd(14)+v.toFixed(6)).join('\n')
+ }
+ a.samples.forEach(i=>$('pi').add(new Option('#'+i,i)))
+ for(let k of ['P3_5','P3_10','P3_25','P3_50','P3_100','P4_90','P4_180','P4_270','P5_x','P5_y'])$('pt').add(new Option(k,k))
+ $('pi').onchange=$('pt').onchange=change
+ $('pert').ontoggle=()=>{if($('pert').open)change()}
+ d=a;$('models').innerHTML=a.models.map(k=>'<label><input type="checkbox" value="'+k+'">'+k+'</label>').join('')
+ d.examples.forEach((i,j)=>$('cases').add(new Option(['도로 개선','도로 실패','건물','POI','방향'][j]+' #'+i,i)))
+ for(let k of ['models','mode','seed','n','b','r','p'])$(k).onchange=render
+ $('cases').onchange=e=>{if(e.target.value)jump(+e.target.value)}
+ $('prev').onclick=()=>jump(idx-1);$('next').onclick=()=>jump(idx+1);$('random').onclick=()=>jump(Math.floor(Math.random()*9000))
+ $('go').onclick=render;$('q').onkeydown=e=>{if(e.key==='Enter')render()}
+ $('all').onclick=()=>setModels(d.models);$('main').onclick=()=>setModels(main);$('init').onclick=()=>setModels(d.models.filter(m=>/^G[234]/.test(m)))
+ $('q').value=new URLSearchParams(location.search).get('q')||20;setModels(main)
+})
+</script></html>

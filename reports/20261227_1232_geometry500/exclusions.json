@@ -1,0 +1,19 @@
+{
+  "shared": 5738,
+  "shared_allowed": 103,
+  "overlap": 0,
+  "absorption": {
+    "training": [
+      28321,
+      8.890280278469355e-15
+    ],
+    "validation": [
+      3011,
+      7.105427357601002e-15
+    ],
+    "evaluation": [
+      25771,
+      1.0741085019148343e-14
+    ]
+  }
+}

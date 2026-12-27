@@ -1,0 +1,19 @@
+{
+  "dc": 0.0,
+  "linear": 1.3985787785349405e-17,
+  "order": 2.0888836804026045e-17,
+  "joint_shift": 0.0,
+  "shift": 1.1910473436085454e-14,
+  "split": 5.117875266520903e-16,
+  "multi": 0.0,
+  "hole": 3.878959614448864e-18,
+  "rectangle": 3.647047254756147e-17,
+  "quadrature": 2.2215299868541707e-16,
+  "empty": 0.0,
+  "0_shift_sensitivity": 0.04301506189327159,
+  "0_rotate_sensitivity": 0.03886914356274877,
+  "0_scale_sensitivity": 0.12587589587805853,
+  "1_shift_sensitivity": 1.4252088870966133,
+  "1_rotate_sensitivity": 1.839251509759357,
+  "1_scale_sensitivity": 0.9596818939757243
+}

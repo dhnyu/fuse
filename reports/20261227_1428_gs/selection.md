@@ -1,0 +1,1 @@
+공식 Best-CL은 E1–200에서 고정 validation S1/S2/S3 각 두 쿼리의 전체 평균 CE 최소, 별도 Best-Semantic은 validation ≥2km Top5의 관측 범주×4² 셀 결합 질량 Bhattacharyya 계수 최대. 양쪽 유효 pair만 질의별 평균, 유효 질의 평균 후 B/R/P 동일 가중, 동점은 이른 epoch. A0는 흡수 도로의 원천별 속성 분해 불확실성으로 제외. Evaluation 미사용. 주 보고는 Non-local K5. 외부 비교 G5는 역사적 선택 유지. 추가 lookup 고정 대조는 D′에 실시한다.

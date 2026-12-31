@@ -243,7 +243,21 @@ class Handler(BaseHTTPRequestHandler):
                             else b""
                         ),
                     )
+                if os.getenv("REL"):
+                    body = body.replace(
+                        b"/* spatial-controls */",
+                        Path(os.environ["SR"], "spatial.js").read_bytes(),
+                    )
                 mime = "text/html"
+            elif u.path == "/spatial" and os.getenv("REL"):
+                import spatial_view
+
+                body = json.dumps(
+                    spatial_view.query({k: t[0] for k, t in parse_qs(u.query).items()}),
+                    allow_nan=False,
+                    ensure_ascii=False,
+                ).encode()
+                mime = "application/json"
             elif u.path == "/audit" and os.getenv("CF"):
                 body = (lens.root / "dashboard.json").read_bytes()
                 mime = "application/json"

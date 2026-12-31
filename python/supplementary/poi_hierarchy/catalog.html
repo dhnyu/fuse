@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><title>국가관심지점정보 전체 코드북</title>
+  <style>
+    body {
+      margin: 30px;
+      color: #16394a;
+      font: 15px/1.6 system-ui;
+    }
+    button,
+    input {
+      font: inherit;
+      padding: 6px 12px;
+      border: 1px solid #a9cacc;
+      border-radius: 8px;
+      background: white;
+    }
+    button:hover,
+    summary:hover {
+      background: #e5f5f1;
+    }
+    summary,
+    button {
+      cursor: pointer;
+    }
+    details {
+      padding-left: 18px;
+    }
+    small {
+      color: #22746b;
+    }
+    section {
+      overflow: auto;
+      max-height: 72vh;
+      border: 1px solid #cde1e0;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    table {
+      border-collapse: collapse;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    th,
+    td {
+      padding: 5px 10px;
+      text-align: left;
+      border-bottom: 1px solid #dce5e8;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      color: white;
+      background: #123d4a;
+    }
+    tr:hover {
+      background: #e5f5f1;
+    }
+    h1 {
+      margin: 0;
+    }
+  </style>
+  <h1>국가관심지점정보 분류체계</h1>
+  <p>국토지리정보원 · 2026년 5월 25일 배포본 · 2,329개 실제입력코드 · 2,948개 유효 계층 노드</p>
+  <p>
+    대분류 → 중분류 → 소분류 → 세분류 → 세세분류 → 세세세분류. 표시 수는 해당 노드 아래의 모든 원천을
+    포함합니다. 열 이름을 포함한 전체 표는 가로로 스크롤할 수 있습니다.
+  </p>
+  <p>
+    <input id="find" placeholder="한글 명칭 또는 코드" /><button onclick="render(true)">경로 트리</button>
+    <button onclick="render(false)">전체 표</button>
+    <button onclick="document.querySelectorAll('details').forEach((d) => (d.open = true))">
+      모두 펼치기
+    </button>
+    <button onclick="document.querySelectorAll('details').forEach((d) => (d.open = false))">접기</button>
+    <span id="num"></span>
+  </p>
+  <section id="view"></section>
+  <!--DATA-->
+  <script>
+    let branch = true;
+    const kids = new Map(),
+      esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+    for (let t of tree) {
+      if (!kids.has(t.parent)) kids.set(t.parent, []);
+      kids.get(t.parent).push(t);
+    }
+    function render(mode) {
+      branch = mode;
+      let q = document.getElementById("find").value.trim(),
+        data = original.filter((a) =>
+          Object.values(a)
+            .slice(0, 16)
+            .some((x) => x.includes(q)),
+        ),
+        hit = new Set();
+      for (let a of data) {
+        let i = +a["경로ID"];
+        while (i >= 0) {
+          hit.add(i);
+          i = tree[i].parent;
+        }
+      }
+      function node(t) {
+        if (!hit.has(t.id)) return "";
+        let text =
+          "L" +
+          t.level +
+          " " +
+          esc(t.name) +
+          " [" +
+          t.code +
+          "] <small>전국 " +
+          t.national.toLocaleString() +
+          " · 학습 " +
+          t.training_unique.toLocaleString() +
+          " · 검증 " +
+          t.validation_unique.toLocaleString() +
+          " · 평가 " +
+          t.evaluation_unique.toLocaleString() +
+          "</small>";
+        if (!kids.has(t.id)) return '<div style="margin-left:34px">' + text + "</div>";
+        return (
+          "<details " +
+          (q ? "open" : "") +
+          "><summary>" +
+          text +
+          "</summary>" +
+          kids.get(t.id).map(node).join("") +
+          "</details>"
+        );
+      }
+      document.getElementById("num").textContent = hit.size + " 노드 / " + data.length + " 입력코드";
+      document.getElementById("view").innerHTML = mode
+        ? kids.get(-1).map(node).join("")
+        : "<table><tr>" +
+          Object.keys(original[0])
+            .map((x) => "<th>" + x + "</th>")
+            .join("") +
+          "</tr>" +
+          data
+            .map(
+              (a) =>
+                "<tr>" +
+                Object.values(a)
+                  .map((x) => "<td>" + esc(x) + "</td>")
+                  .join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</table>";
+    }
+    document.getElementById("find").oninput = () => render(branch);
+    render(true);
+  </script>
+</html>

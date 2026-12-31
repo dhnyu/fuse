@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    국가관심지점정보 · 계층 탐색
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f1f4f4;
+      color: #1b3540;
+      font:
+        14px/1.55 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #123441;
+      color: white;
+      padding: 20px 3vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header b {
+      font-size: 22px;
+    }
+    header small {
+      display: block;
+      color: #91e4ca;
+      letter-spacing: 2px;
+    }
+    header a {
+      color: #d4fcf2;
+      margin-left: 14px;
+    }
+    main {
+      padding: 16px 2.5vw;
+      max-width: 1900px;
+      margin: auto;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(355px, 35%) minmax(0, 1fr);
+      gap: 15px;
+    }
+    section {
+      background: white;
+      border: 1px solid #dae4e3;
+      border-radius: 11px;
+      padding: 15px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #c6d6d5;
+      border-radius: 6px;
+      padding: 6px 10px;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    .sel {
+      color: #075c52;
+      background: #d5f4ed;
+    }
+    a {
+      color: #087365;
+    }
+    input {
+      flex: 1;
+      min-width: 140px;
+    }
+    .flex {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    h2,
+    h3,
+    p {
+      margin: 4px 0 9px;
+    }
+    h2 {
+      font-size: 21px;
+    }
+    h3 {
+      font-size: 15px;
+    }
+    .note,
+    small {
+      color: #54717a;
+      font-size: 12px;
+    }
+    #list {
+      max-height: 70vh;
+      overflow: auto;
+      margin-top: 8px;
+    }
+    .node {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #edf1f1;
+    }
+    .node button {
+      border: 0;
+      text-align: left;
+      padding: 7px 4px;
+      background: none;
+    }
+    .node:hover {
+      background: #f0f7f5;
+    }
+    .node button:first-child {
+      width: 23px;
+    }
+    .node button:last-child {
+      flex: 1;
+    }
+    .n {
+      float: right;
+      padding-left: 8px;
+      font-variant-numeric: tabular-nums;
+      color: #066b63;
+    }
+    #levels button {
+      padding: 4px 8px;
+    }
+    .pill {
+      background: #edf4f5;
+      padding: 8px 13px;
+      border-radius: 6px;
+    }
+    .bad {
+      color: #ad4421;
+    }
+    .good {
+      color: #00685e;
+    }
+    #merge,
+    #compare {
+      max-height: 245px;
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 5px 8px;
+      border-bottom: 1px solid #e8eeee;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #f4f8f8;
+      white-space: nowrap;
+    }
+    td button {
+      padding: 1px 4px;
+      text-align: left;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cols section {
+      margin: 0;
+    }
+    canvas {
+      width: 100%;
+      max-width: 410px;
+      background: #f1f6f5;
+      cursor: crosshair;
+      display: block;
+      margin: auto;
+    }
+    #selcase {
+      max-width: 100%;
+      width: 100%;
+    }
+    #path {
+      color: #00695f;
+    }
+    #capTitle {
+      font-weight: bold;
+    }
+    @media (max-width: 960px) {
+      .layout,
+      .cols {
+        grid-template-columns: 1fr;
+      }
+      #list {
+        max-height: 320px;
+      }
+    }
+  </style>
+  <header>
+    <div><small>STAGE 1.1–A　/　NGII　·　2026.05.25</small><b>국가관심지점정보 계층 탐색</b></div>
+    <div>
+      CSV <a download href="/classification.csv">원본 코드북 대조</a
+      ><a download href="/nodes.csv">계층 집계</a><a download href="/frequency.csv">깊이별 빈도</a
+      ><a download href="/depth.csv">분포</a>
+    </div>
+  </header>
+  <main>
+    <section class="flex">
+      <label
+        >최대 깊이
+        <select id="cap"></select></label
+      ><label
+        >표시 단위
+        <select id="unit">
+          <option value="training_unique">학습 원천</option>
+          <option value="validation_unique">검증 원천</option>
+          <option value="evaluation_unique">평가 원천</option>
+          <option value="evaluation_obs">평가 관측</option>
+          <option value="national">전국 원천</option>
+        </select></label
+      >
+      <select id="filter">
+        <option value="">모든 경로</option>
+        <option value="rare">희소 · 학습 1~9</option>
+        <option value="oov">미관측 · 검증/평가 출현</option>
+        <option value="absent">학습에 없음</option></select
+      ><span id="summary"></span>
+    </section>
+    <div class="layout">
+      <section>
+        <h3>공식 분류 경로</h3>
+        <div class="flex">
+          <input id="search" placeholder="명칭 · 코드열 · 실제입력코드" /><button id="clear">초기화</button>
+        </div>
+        <div id="levels" class="flex" style="margin: 10px 0"></div>
+        <small id="hint"></small>
+        <div id="list">코드북을 읽고 있습니다…</div>
+      </section>
+      <div>
+        <section>
+          <div id="path"></div>
+          <h2 id="node"></h2>
+          <div id="metrics" class="flex"></div>
+          <p id="capTitle"></p>
+          <div id="merge"></div>
+        </section>
+        <div class="cols">
+          <section>
+            <h3>원천과 전처리 대조</h3>
+            <select id="record" style="width: 100%"></select>
+            <div id="compare"></div>
+            <div id="diff"></div>
+          </section>
+          <section>
+            <h3>실제 POI와 주변 500 m</h3>
+            <select id="selcase"></select>
+            <div id="poi"></div>
+            <canvas id="map" width="540" height="540"></canvas>
+            <div id="hover" class="note"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"),
+      n = (v) => v.toLocaleString("ko-KR"),
+      q = new URLSearchParams(location.search);
+    const names = ["대분류", "중분류", "소분류", "세분류", "세세분류", "세세세분류"];
+    let tree,
+      docs,
+      freq,
+      cases,
+      active,
+      record,
+      open = new Set(),
+      kids = [],
+      rows = [],
+      bykey,
+      frame = 0;
+    for (let i = 1; i <= 6; i++) {
+      $("cap").add(new Option("L" + i + " " + names[i - 1], i));
+      let button = document.createElement("button");
+      button.textContent = "L" + i;
+      button.onclick = () => {
+        open = new Set(tree.filter((t) => t.level < i).map((t) => t.id));
+        $("search").value = "";
+        $("filter").value = "";
+        list();
+      };
+      $("levels").append(button);
+    }
+    $("cap").value = q.get("cap") || 5;
+    function ancestors(id) {
+      let a = [];
+      while (id >= 0) {
+        a.unshift(id);
+        id = tree[id].parent;
+      }
+      return a;
+    }
+    function below(id, root) {
+      return ancestors(id).includes(root);
+    }
+    const unit = () => $("unit").value,
+      cap = () => Number($("cap").value);
+    function tag(t) {
+      return t.oov ? " · 미관측" : t.rare ? " · 희소" : "";
+    }
+    function select(id, ix) {
+      active = +id;
+      ancestors(active)
+        .slice(0, -1)
+        .forEach((i) => open.add(i));
+      record = ix;
+      list();
+      detail();
+    }
+    function list() {
+      let text = $("search").value.trim().toLowerCase(),
+        f = $("filter").value;
+      let all = freq.filter((r) => r.cap === cap()),
+        s = all.filter((r) => r.training_unique > 0);
+      $("summary").textContent =
+        "학습 " +
+        n(s.length) +
+        "경로 · 희소 " +
+        s.filter((r) => r.rare).length +
+        " · 미관측 " +
+        all.filter((r) => r.oov).length;
+      const filtered = f ? all.filter((r) => (f === "absent" ? !r.training_unique : r[f])) : tree;
+      let hits = filtered.filter((t) => {
+        let id = t.node ?? t.id;
+        return text
+          ? (tree[id].name + " " + tree[id].prefix).toLowerCase().includes(text) ||
+              docs.some((d) => d.key === text && d.node === id)
+          : !!f ||
+              ancestors(id)
+                .slice(0, -1)
+                .every((j) => open.has(j));
+      });
+      $("hint").textContent =
+        (f ? "최대 깊이 적용 후 집계" : "각 노드와 하위 전체 합계") + " · " + n(hits.length) + "행";
+      $("list").innerHTML =
+        hits
+          .map((t) => {
+            let id = t.node ?? t.id,
+              a = tree[id],
+              brief = f || text;
+            return (
+              '<div class="node ' +
+              (id === active ? "sel" : "") +
+              '" style="padding-left:' +
+              (brief ? 0 : 12 * (a.level - 1)) +
+              'px"><button aria-label="펼치기" data-toggle="' +
+              id +
+              '">' +
+              (kids[id].length ? (open.has(id) ? "−" : "+") : "·") +
+              '</button><button data-id="' +
+              id +
+              '"><span class="n">' +
+              n(t[unit()]) +
+              "</span><small>L" +
+              a.level +
+              " " +
+              a.code +
+              "</small> " +
+              esc(a.name) +
+              (f ? tag(t) : "") +
+              (brief ? "<br><small>" + esc(a.path) + "</small>" : "") +
+              "</button></div>"
+            );
+          })
+          .join("") || "일치하는 분류 없음";
+    }
+    $("list").onclick = (e) => {
+      let b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.id !== undefined) select(+b.dataset.id);
+      else {
+        let i = +b.dataset.toggle;
+        if ($("filter").value || $("search").value) {
+          $("filter").value = "";
+          $("search").value = "";
+          ancestors(i).forEach((j) => open.add(j));
+          list();
+          $("list")
+            .querySelector('[data-id="' + i + '"]')
+            .scrollIntoView({ block: "nearest" });
+        } else {
+          open.has(i) ? open.delete(i) : open.add(i);
+          list();
+        }
+      }
+    };
+    function detail() {
+      let a = tree[active],
+        target = ancestors(active)[Math.min(a.level, cap()) - 1];
+      $("path").innerHTML = ancestors(active)
+        .map((i) => '<button onclick="select(' + i + ')">' + esc(tree[i].name) + "</button>")
+        .join(" › ");
+      $("node").textContent = "L" + a.level + " " + names[a.level - 1] + " · " + a.prefix;
+      $("metrics").innerHTML = [
+        ["전국", a.national],
+        ["학습", a.training_unique],
+        ["검증", a.validation_unique],
+        ["평가", a.evaluation_unique],
+        ["평가 관측", a.evaluation_obs],
+        ["평가 장면", a.evaluation_scenes],
+      ]
+        .map(([k, v]) => '<span class="pill">' + k + " <b>" + n(v) + "</b></span>")
+        .join("");
+      let merged = freq
+        .filter((t) => t.cap === cap() && below(t.node, target))
+        .sort((a, b) => b[unit()] - a[unit()]);
+      $("capTitle").textContent =
+        "L" +
+        cap() +
+        " 적용 · " +
+        tree[target].name +
+        " 아래 " +
+        merged.length +
+        "개 경로 (조기 종료 포함)";
+      $("merge").innerHTML =
+        "<table><tr><th>통합 후 경로</th><th>학습 원천</th><th>선택 단위</th></tr>" +
+        merged
+          .map(
+            (t) =>
+              '<tr><td><button onclick="select(' +
+              t.node +
+              ')">' +
+              esc(t.path) +
+              tag(t) +
+              "</button></td><td>" +
+              n(t.training_unique) +
+              "</td><td>" +
+              n(t[unit()]) +
+              "</td></tr>",
+          )
+          .join("") +
+        "</table>";
+      let ds = docs.filter((d) => below(d.node, active)).sort((a, b) => b.training - a.training);
+      $("record").replaceChildren(
+        ...ds.map((d) => new Option(d.key + " · " + d.source + " (" + n(d.national) + ")", d.ix)),
+      );
+      $("record").value = ds.some((d) => d.ix === record)
+        ? record
+        : (ds.find((d) => d.node === active)?.ix ?? ds[0].ix);
+      compare();
+    }
+    function compare() {
+      record = +$("record").value;
+      let d = docs[record],
+        path = d.source.split(" › "),
+        legacy = d.old.split(" › ");
+      history.replaceState(null, "", "?code=" + d.key + "&cap=" + cap());
+      $("compare").innerHTML =
+        "<table><tr><th>층</th><th>코드북</th><th>기존 FM</th><th>수정 전체</th></tr>" +
+        d.raw
+          .map(
+            (v, j) =>
+              "<tr><td>L" +
+              (j + 1) +
+              "</td><td>" +
+              esc(v) +
+              '</td><td class="' +
+              (path[j] && !legacy[j] ? "bad" : "") +
+              '">' +
+              esc(legacy[j] ?? (path[j] ? "유실" : "—")) +
+              '</td><td class="good">' +
+              esc(path[j] ?? "—") +
+              "</td></tr>",
+          )
+          .join("") +
+        "</table>";
+      $("diff").innerHTML =
+        '<p class="note">전국 ' +
+        n(d.national) +
+        " · 학습 " +
+        n(d.training) +
+        " · 평가 " +
+        n(d.evaluation) +
+        " 원천</p><b>최대 L" +
+        cap() +
+        "</b><p>" +
+        esc(path.slice(0, cap()).join(" › ")) +
+        "</p><small>같은 유효 경로로 합쳐지는 코드북 행</small>";
+      let group = docs.filter(
+        (x) => x.source.split(" › ").slice(0, cap()).join(" › ") === path.slice(0, cap()).join(" › "),
+      );
+      $("diff").innerHTML +=
+        '<div style="max-height:162px;overflow:auto">' +
+        group
+          .map(
+            (x) =>
+              '<button onclick="select(' +
+              x.node +
+              "," +
+              x.ix +
+              ')">' +
+              esc(x.source) +
+              " · " +
+              n(x.training) +
+              "</button>",
+          )
+          .join("") +
+        "</div>";
+      let samples = cases
+        .filter((x) => x.ix === record)
+        .sort((a, b) => (a.split === "national") - (b.split === "national"));
+      $("selcase").replaceChildren(...samples.map((x) => new Option(x.POI_NM + " · " + x.split, x.id)));
+      show();
+    }
+    async function show() {
+      let tick = ++frame,
+        m = $("map"),
+        v = $("selcase").value;
+      rows = [];
+      m.hidden = !v;
+      $("hover").textContent = "";
+      if (!v) {
+        $("poi").textContent = "전국 원천에 해당 코드가 없어 사례를 표시할 수 없습니다.";
+        return;
+      }
+      let a = cases[+v];
+      $("poi").innerHTML =
+        "<b>" +
+        esc(a.POI_NM) +
+        "</b> · " +
+        a.NF_ID +
+        '<br><a target="_blank" rel="noreferrer" href="https://www.openstreetmap.org/?mlat=' +
+        a.lat +
+        "&mlon=" +
+        a.lon +
+        "#map=17/" +
+        a.lat +
+        "/" +
+        a.lon +
+        '">위치 지도 열기</a> · ' +
+        a.lat.toFixed(5) +
+        ", " +
+        a.lon.toFixed(5);
+      let c = m.getContext("2d");
+      c.clearRect(0, 0, 540, 540);
+      let data = await (await fetch("/near/" + a.id)).json();
+      if (tick !== frame) return;
+      rows = data;
+      c.strokeStyle = "#c5d8d9";
+      for (let j = 0; j < 6; j++) {
+        c.beginPath();
+        c.moveTo(20, 20 + j * 100);
+        c.lineTo(520, 20 + j * 100);
+        c.moveTo(20 + j * 100, 20);
+        c.lineTo(20 + j * 100, 520);
+        c.stroke();
+      }
+      for (let [x, y, name, id, key] of rows) {
+        c.fillStyle = key === docs[record].key ? "#007b64" : "#63889b88";
+        c.beginPath();
+        c.arc(270 + x, 270 - y, key === docs[record].key ? 4 : 2, 0, 7);
+        c.fill();
+      }
+      c.fillStyle = "#cc4528";
+      c.beginPath();
+      c.arc(270, 270, 8, 0, 7);
+      c.fill();
+      c.font = "17px sans-serif";
+      c.fillText("N ↑", 475, 42);
+      c.fillText("100 m", 24, 514);
+      $("hover").textContent =
+        "EPSG 5179 · 주변 " +
+        n(rows.length) +
+        "건 · 녹색은 같은 실제입력코드, 빨강은 선택 지점. 점을 누르면 해당 분류로 이동합니다.";
+    }
+    function nearest(e) {
+      let w = $("map").getBoundingClientRect().width,
+        x = (e.offsetX * 540) / w - 270,
+        y = 270 - (e.offsetY * 540) / w;
+      let best = 15,
+        r;
+      for (let a of rows) {
+        let d = Math.hypot(a[0] - x, a[1] - y);
+        if (d < best) {
+          best = d;
+          r = a;
+        }
+      }
+      return r;
+    }
+    $("map").onmousemove = (e) => {
+      let r = nearest(e);
+      if (r) $("hover").textContent = r[2] + " · " + bykey.get(r[4]).source;
+    };
+    $("map").onclick = (e) => {
+      let r = nearest(e);
+      if (r) {
+        let d = bykey.get(r[4]);
+        select(d.node, d.ix);
+      }
+    };
+    $("record").onchange = compare;
+    $("selcase").onchange = show;
+    $("cap").onchange = $("unit").onchange = () => {
+      list();
+      detail();
+    };
+    $("filter").onchange = $("search").oninput = list;
+    $("clear").onclick = () => {
+      $("search").value = "";
+      $("filter").value = "";
+      open.clear();
+      list();
+    };
+    fetch("/catalog")
+      .then((r) => r.json())
+      .then((data) => {
+        ({ tree, freq, docs, cases } = data);
+        kids = tree.map(() => []);
+        bykey = new Map(docs.map((d) => [d.key, d]));
+        tree.forEach((a) => {
+          if (a.parent >= 0) kids[a.parent].push(a.id);
+        });
+        let d = bykey.get(q.get("code")) || bykey.get("203046020000");
+        select(d.node, d.ix);
+      });
+  </script>
+</html>

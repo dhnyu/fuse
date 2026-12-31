@@ -1,0 +1,11 @@
+# Official two-row heading, then one row per POI_CL_DC (as text).
+root <- Sys.getenv("PH")
+archive <- file.path(Sys.getenv("D"),"original_data","POI_ngii_20260525.zip")
+stopifnot(dir.exists(root))
+file <- unzip(archive,files="POI_ngii/POI_CL_DC_code.xlsx",exdir=root,junkpaths=TRUE)
+s <- readxl::excel_sheets(file)
+a <- readxl::read_excel(file, col_names=FALSE, col_types="text",na=character(),.name_repair="minimal")
+stopifnot(length(s)==1, nrow(a)==2331, ncol(a)==16)
+writeLines(c(s, paste(a[1,],collapse="|"),paste(a[2,],collapse="|")), file.path(root,"heading.txt"))
+names(a) <- c(as.vector(rbind(paste0("label",1:6),paste0("code",1:6))),"ASORTCD","DSORTCD","ADSORTCD","POI_CL_DC")
+write.csv(a[-(1:2),],file.path(root,"official.csv"),row.names=FALSE,na="")

@@ -25,6 +25,8 @@ from retrieval import geometry
 
 if os.getenv("ED"):
     import inspector_dims
+if os.getenv("CF"):
+    import lens
 
 scenes = frame("evaluation")
 centers = scenes[["center_x", "center_y"]].values
@@ -234,9 +236,17 @@ class Handler(BaseHTTPRequestHandler):
                 if os.getenv("ED"):
                     body = body.replace(
                         b"/* study-controls */",
-                        Path(inspector_dims.__file__).with_name("study.js").read_bytes(),
+                        Path(inspector_dims.__file__).with_name("study.js").read_bytes()
+                        + (
+                            b"\n" + Path(lens.__file__).with_name("lens.js").read_bytes()
+                            if os.getenv("CF")
+                            else b""
+                        ),
                     )
                 mime = "text/html"
+            elif u.path == "/audit" and os.getenv("CF"):
+                body = (lens.root / "dashboard.json").read_bytes()
+                mime = "application/json"
             elif u.path == "/study" and os.getenv("ED"):
                 body = json.dumps(inspector_dims.dashboard(), allow_nan=False).encode()
                 mime = "application/json"

@@ -1,0 +1,16 @@
+{
+  "widths": { "96": [64, 32], "64": [48, 16], "48": [32, 16] },
+  "training": "Stage 1.1-B schedules. Separate optimizers and clipping. Validation minima per branch and minimum sum for same epoch.",
+  "mlp": {
+    "seed": 2301,
+    "hidden": 64,
+    "activation": "GELU",
+    "epochs": 20,
+    "batch": 4096,
+    "lr": 0.006,
+    "weight_decay": 0.0001,
+    "selection": "minimum validation CE or MSE"
+  },
+  "selection": "Use three-seed validation information retention, search errors and cost separately, default seed. Exclude evaluation from selection.",
+  "type": "E7-96 e0 frozen, appended only for 112"
+}

@@ -1,0 +1,3 @@
+Validation selection, 2027-01-01 KST
+E8-96 GS, seed 152973715, g60/s60. Keep geometry and semantic outputs individually and retain type metadata.
+Three-seed linear use F1 0.6103 (sd 0.0307), rank F1 1, Fourier B/R .9882/.9853, path5 .6613. GS is smaller than GST at equal validation purity. Normalization weakens raw readout. The 16D semantic variants trade away POI and use readout. Keep E7-96 Fused as nonlinear-use alternative (.9521 vs .7958 validation MLP use F1). Training worsens some geometry neighbors and linear building use vs Init. No evaluation or scalar score for selection.

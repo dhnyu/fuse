@@ -1,6 +1,7 @@
 """Stage 1.1-B controls inside the original Stage 1 inspector."""
 
 import json
+import os
 from functools import lru_cache
 
 import numpy as np
@@ -163,21 +164,39 @@ def compare(s, p, k, i, scene, ok):
         rank = np.argsort(np.where(ok, -sim.round(7), np.inf), kind="stable")
         return sim, rank, rec
 
-    for v, ep in choices(p):
-        sim, rank, rec = score(v, ep)
-        initial = np.argsort(score(v, 0)[1] if ep else rank) if ep is not None else None
+    audit = p.get("mode", "").startswith("audit") and os.getenv("CF")
+    if audit:
+        import lens
+
+        specs = lens.panels(p, k)
+    else:
+        specs = ((v, stage, ep, v) for v, ep in choices(p))
+    for v, layer, ep, title in specs:
+        diag = {}
+        if audit and v != "Raw":
+            sim, rank, rec, diag = lens.score(s, k, i, v, ep, layer, match, ok)
+            initial = np.argsort(lens.score(s, k, i, v, 0, layer, match, ok)[1] if ep else rank)
+            if ep == 61:
+                from stages import root
+
+                ck = torch.load(root / v / "encoder.pt", weights_only=True, map_location="cpu")
+                ep = f"{ck['geometry_epoch']}/{ck['semantic_epoch']}"
+        else:
+            sim, rank, rec = score(v, ep)
+            initial = np.argsort(score(v, 0)[1] if ep else rank) if ep is not None else None
         neighbors = []
         for n, r in enumerate(rank[:count]):
             hit = describe(k, idx[r], s)
             neighbors.append(
                 dict(
                     **hit,
+                    **{name: x[n] for name, x in diag.items()},
                     score=float(sim[r]),
                     rank=n + 1,
                     change=int(initial[r] - n) if initial is not None else None,
                 )
             )
-        results.append({"model": v, "ep": ep, "rec": rec, "neighbors": neighbors})
+        results.append({"model": title, "ep": ep, "rec": rec, "neighbors": neighbors})
     return {
         "query": query,
         "original": s.attrs(k, b),

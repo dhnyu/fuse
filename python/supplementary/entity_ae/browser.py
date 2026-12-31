@@ -68,7 +68,7 @@ with sync_playwright() as pw:
     select("stage", "semantic")
     select("k", "P")
     shot("poi")
-    assert p.locator('option[value="geometry"]').is_disabled()
+    assert p.locator('#stage option[value="geometry"]').is_disabled()
     loaded(lambda: p.locator(".hit button").first.click())
     select("stage", "environment")
     select("stage", "position")

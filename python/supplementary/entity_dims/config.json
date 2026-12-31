@@ -1,0 +1,10 @@
+{
+  "seeds": [152973715, 101, 202],
+  "widths": [128, 96, 64, 32],
+  "depths": [5, 6],
+  "queries": 512,
+  "candidate_count": 32768,
+  "top": [1, 5, 10, 20],
+  "rare_below": 10,
+  "selection": "minimum validation loss per run, then compare E7 widths using three-seed validation probes, retrieval and costs only; no aggregate score"
+}

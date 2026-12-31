@@ -1,0 +1,1 @@
+E7-128,152973715,60. Validation only. Strongest and most stable building use macro F1 and preserved road rank, Fourier. Keep 96 as lower cost alternative. No rare path success.

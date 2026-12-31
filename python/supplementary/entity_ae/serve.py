@@ -1,6 +1,8 @@
 """One loopback-only inspector for evaluation GIS, reconstructions and training."""
 
 import json
+import os
+import sys
 import traceback
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -20,6 +22,9 @@ from panel import indices, legacy, metadata, modern, path, stages
 from probe import models, raw_features
 from reference import forward, network, subset
 from retrieval import geometry
+
+if os.getenv("ED"):
+    import inspector_dims
 
 scenes = frame("evaluation")
 centers = scenes[["center_x", "center_y"]].values
@@ -162,6 +167,8 @@ def query(p):
     ok = (np.linalg.norm(centers[t["scene"][idx]] - centers[s], axis=1) >= 2000) & (
         t["source"][idx] != t[i]["source"]
     )
+    if os.getenv("ED") and p.get("mode"):
+        return inspector_dims.compare(sys.modules[__name__], p, k, i, scene, ok)
     res = []
     for v in p.get("models", "").split(","):
         if v not in models or (stage == "context" and v not in legacy):
@@ -224,7 +231,15 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if u.path == "/":
                 body = Path(__file__).with_name("index.html").read_bytes()
+                if os.getenv("ED"):
+                    body = body.replace(
+                        b"/* study-controls */",
+                        Path(inspector_dims.__file__).with_name("study.js").read_bytes(),
+                    )
                 mime = "text/html"
+            elif u.path == "/study" and os.getenv("ED"):
+                body = json.dumps(inspector_dims.dashboard(), allow_nan=False).encode()
+                mime = "application/json"
             elif u.path in ["/api", "/dash"]:
                 payload = (
                     dash()

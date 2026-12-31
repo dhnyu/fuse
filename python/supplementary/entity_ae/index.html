@@ -453,7 +453,7 @@
         drawPaths(
           c,
           k === "P" ? [[x.xy]] : x.paths,
-          88 / max,
+          88 / (window.comparisonScale?.(x) || max),
           [100 + 200 * i, 105],
           i ? "#007e72" : "#db552a",
           k === "P" ? 6 : 3,
@@ -494,34 +494,49 @@
       );
     }
     function recon(el, p) {
-      let a = result.original,
-        dx = p.xy[0] - a.xy[0],
-        dy = p.xy[1] - a.xy[1],
-        d = Math.hypot(dx, dy);
-      el.insertAdjacentHTML(
-        "beforeend",
-        "<b>위치 오차 " + fmt(d) + " m</b>　Δ (" + fmt(dx) + ", " + fmt(dy) + ")",
-      );
-      let c = canvas(el, 540, 190),
-        t = Math.atan2(-dy, dx);
-      c.strokeStyle = colors[1];
-      c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(270, 95);
-      c.lineTo(270 + 78 * Math.cos(t), 95 + 78 * Math.sin(t));
-      c.stroke();
-      c.fillStyle = colors[0];
-      c.beginPath();
-      c.arc(270, 95, 7, 0, 7);
-      c.fill();
-      c.fillStyle = colors[1];
-      c.beginPath();
-      c.arc(270 + 78 * Math.cos(t), 95 + 78 * Math.sin(t), 6, 0, 7);
-      c.fill();
-      let rows = a.xy.map((x, i) => ["XY"[i] + " (m)", fmt(x), fmt(p.xy[i])]);
+      let a = result.original;
+      let rows = [];
+      if (p.xy) {
+        let dx = p.xy[0] - a.xy[0],
+          dy = p.xy[1] - a.xy[1],
+          d = Math.hypot(dx, dy);
+        el.insertAdjacentHTML(
+          "beforeend",
+          "<b>위치 오차 " + fmt(d) + " m</b>　Δ (" + fmt(dx) + ", " + fmt(dy) + ")",
+        );
+        let c = canvas(el, 540, 190),
+          t = Math.atan2(-dy, dx);
+        c.strokeStyle = colors[1];
+        c.lineWidth = 4;
+        c.beginPath();
+        c.moveTo(270, 95);
+        c.lineTo(270 + 78 * Math.cos(t), 95 + 78 * Math.sin(t));
+        c.stroke();
+        c.fillStyle = colors[0];
+        c.beginPath();
+        c.arc(270, 95, 7, 0, 7);
+        c.fill();
+        c.fillStyle = colors[1];
+        c.beginPath();
+        c.arc(270 + 78 * Math.cos(t), 95 + 78 * Math.sin(t), 6, 0, 7);
+        c.fill();
+        rows = a.xy.map((x, i) => ["XY"[i] + " (m)", fmt(x), fmt(p.xy[i])]);
+      }
+      if (p.input)
+        el.insertAdjacentHTML(
+          "beforeend",
+          table(
+            ["계층", "수정 입력"],
+            p.input.map((x, i) => [i + 1, x]),
+          ),
+        );
       for (let key in a.category)
-        rows.push([key, a.category[key], key === "CLASS_L6" ? "학습 불가" : p.category[key]]);
-      for (let key in a.numeric)
+        rows.push([
+          key,
+          p.input ? (result.query.correct[+key.slice(-1) - 1] ?? "종료") : a.category[key],
+          p.category[key] ?? "—",
+        ]);
+      for (let key in p.numeric)
         rows.push([
           key.replace("building_observed_", "").replace("object_", ""),
           fmt(a.numeric[key]),
@@ -533,7 +548,7 @@
         ["phase", "위상 (−π ~ π)"],
         ["lc", "LC 조성 (0 ~ 1)"],
       ])
-        if (a[key]) {
+        if (a[key] && p[key]) {
           el.insertAdjacentHTML("beforeend", "<p>" + title + "</p>");
           linechart(
             canvas(el, 540, 145),
@@ -542,15 +557,16 @@
             key === "phase" ? Math.PI : key === "lc" ? 1 : Math.max(...a[key], ...p[key]),
           );
         }
-      el.insertAdjacentHTML(
-        "beforeend",
-        "<details><summary>LC 22종 값</summary>" +
-          table(
-            ["순번", "원본", "복원"],
-            a.lc.map((x, i) => [i + 1, fmt(x, 4), fmt(p.lc[i], 4)]),
-          ) +
-          "</details>",
-      );
+      if (p.lc)
+        el.insertAdjacentHTML(
+          "beforeend",
+          "<details><summary>LC 22종 값</summary>" +
+            table(
+              ["순번", "원본", "복원"],
+              a.lc.map((x, i) => [i + 1, fmt(x, 4), fmt(p.lc[i], 4)]),
+            ) +
+            "</details>",
+        );
     }
     function render() {
       if (!result || tab === "dash") return;
@@ -561,7 +577,7 @@
           ? '<p><span class="tag">왼쪽 질의</span> · <b>오른쪽 이웃</b>　같은 축척과 북쪽 기준, POI는 상대위치. 원천별 한 건, 장면 중심 2 km 이상. 후보 ' +
             result.n.toLocaleString() +
             "개</p>"
-          : '<p><b>원본</b> / <span class="tag">복원</span>　위치 벡터는 방향을 확대해 표시합니다. AE 학습 Decoder의 Fourier 표본 128개로 원본 도형을 완전히 복원할 수 없습니다. 결측과 POI L6 예측은 평가 제외.</p>';
+          : '<p><b>원본</b> / <span class="tag">복원</span>　위치 벡터는 방향을 확대해 표시합니다. AE 학습 Decoder의 Fourier 표본 128개로 원본 도형을 완전히 복원할 수 없습니다. 기존 E3~E5의 L6에는 학습 정답이 없습니다.</p>';
       for (let r of result.results) {
         if (tab === "recon" && !r.rec) continue;
         let el = document.createElement("article");
@@ -699,7 +715,9 @@
     }
     function switchTo(t) {
       tab = t;
-      document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
+      document
+        .querySelectorAll("nav button")
+        .forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
       $("dashboard").hidden = t !== "dash";
       $("work").style.display = t === "dash" ? "none" : "grid";
       $("controls").hidden = t === "dash";
@@ -744,7 +762,8 @@
       let rows = [["scene", "entity", "stage", "model", "epoch", "rank", "field", "value"]];
       function flatten(m, ep, j, key, v) {
         if (v != null && typeof v === "object") {
-          for (let [name, x] of Object.entries(v)) if (name !== "paths") flatten(m, ep, j, key + "." + name, x);
+          for (let [name, x] of Object.entries(v))
+            if (name !== "paths") flatten(m, ep, j, key + "." + name, x);
         } else rows.push([result.query.scene, result.query.id, $("stage").value, m, ep, j, key, v]);
       }
       flatten("Query", "", 0, "input", { ...result.query, ...result.original });
@@ -796,6 +815,7 @@
       });
       img.toBlob((b) => download(b, "png"));
     };
+    /* study-controls */
     switchTo(tab);
     load(params.has("row") ? { row: params.get("row") } : {});
   </script>

@@ -1,0 +1,23 @@
+{
+  "seed": 152973715,
+  "position": 32,
+  "geometry": 64,
+  "semantic": 32,
+  "environment": 16,
+  "type": 16,
+  "entity": 128,
+  "epochs": 60,
+  "steps": 96,
+  "lr": 0.002,
+  "weight_decay": 0.0001,
+  "warmup": 3,
+  "early_stopping": false,
+  "selection": "minimum validation loss, earliest tie",
+  "phase_threshold": 0.05,
+  "probe_seed": 2301,
+  "probe_train": 32768,
+  "probe_validation": 8192,
+  "probe_evaluation": 16384,
+  "gallery": 32768,
+  "queries": 512
+}

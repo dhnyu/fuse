@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>서울 객체 표현 실험실 · Stage 1</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f5f2;
+      color: #192e36;
+      font:
+        14px/1.55 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #10333b;
+      color: white;
+      padding: 21px 4vw;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    strong {
+      font-size: 18px;
+    }
+    header small {
+      letter-spacing: 2px;
+      color: #97e1d3;
+    }
+    nav {
+      display: flex;
+      gap: 5px;
+      margin-left: auto;
+    }
+    main {
+      max-width: 1700px;
+      margin: auto;
+      padding: 18px 3vw;
+    }
+    button,
+    input,
+    select {
+      background: white;
+      color: #14323b;
+      border-radius: 7px;
+      border: 1px solid #cad6d5;
+      font: inherit;
+      padding: 7px 10px;
+      min-width: 0;
+    }
+    button,
+    select,
+    label {
+      cursor: pointer;
+    }
+    button:hover,
+    .active {
+      background: #0f776f;
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.4;
+    }
+    h2,
+    h3,
+    p {
+      margin: 6px 0 12px;
+    }
+    section,
+    article {
+      border: 1px solid #dce3e0;
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+    }
+    section {
+      margin-bottom: 13px;
+    }
+    .bar {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .bar label {
+      white-space: nowrap;
+    }
+    #models {
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    input {
+      accent-color: #087b74;
+    }
+    .win {
+      display: grid;
+      grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+      gap: 14px;
+    }
+    .track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      align-items: start;
+      padding-bottom: 10px;
+      scrollbar-color: #649993 #ecf2ef;
+    }
+    article {
+      min-width: 234px;
+      flex: 1;
+    }
+    article h3 {
+      border-bottom: 2px solid #6eb1a5;
+      padding-bottom: 7px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+      background: #f2f6f4;
+      margin: 6px 0;
+    }
+    #map {
+      cursor: crosshair;
+    }
+    #status,
+    small,
+    .note {
+      font-size: 12px;
+      color: #517076;
+      overflow-wrap: anywhere;
+    }
+    #status {
+      margin: 10px 0;
+    }
+    #query {
+      overflow-wrap: anywhere;
+    }
+    .num,
+    td {
+      font-variant-numeric: tabular-nums;
+    }
+    table {
+      border-collapse: collapse;
+      font-size: 13px;
+      width: 100%;
+    }
+    th,
+    td {
+      text-align: right;
+      padding: 5px;
+      border-bottom: 1px solid #e5eae7;
+      white-space: nowrap;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    summary {
+      cursor: pointer;
+    }
+    .hit {
+      padding: 7px 0 10px;
+      border-bottom: 1px solid #d9e3df;
+    }
+    .hit button {
+      font-size: 12px;
+      padding: 3px 7px;
+      float: right;
+    }
+    .hit canvas {
+      height: 108px;
+    }
+    b {
+      color: #0d706f;
+    }
+    .tag {
+      color: #aa432b;
+      font-weight: bold;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 12px;
+    }
+    .rec {
+      min-width: 325px;
+    }
+    .rec td {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    #dashboard section {
+      overflow: auto;
+    }
+    .right {
+      margin-left: auto;
+    }
+    #scene {
+      width: 242px;
+    }
+    #entity {
+      width: 91px;
+    }
+    #source {
+      width: 180px;
+    }
+    #plot {
+      width: 100%;
+    }
+    a {
+      color: #086c68;
+    }
+    @media (max-width: 760px) {
+      .win {
+        grid-template-columns: 1fr;
+      }
+      #map {
+        max-width: 300px;
+      }
+      nav {
+        margin: 0;
+      }
+      header {
+        gap: 10px;
+      }
+    }
+  </style>
+  <header>
+    <div><small>SEOUL　/　STAGE 01</small><br /><strong>객체 표현 실험실</strong></div>
+    <span>500 m · 평가 9,000장면 · EPSG 5186</span>
+    <nav>
+      <button data-tab="search">이웃 검색</button><button data-tab="recon">객체 복원</button
+      ><button data-tab="dash">학습 기록</button>
+    </nav>
+  </header>
+  <main>
+    <section id="controls">
+      <form class="bar" id="finder">
+        <select id="k">
+          <option value="B">건물</option>
+          <option value="R">도로</option>
+          <option value="P">POI</option>
+        </select>
+        <input id="scene" placeholder="Scene ID 또는 장면 번호" /><input
+          id="entity"
+          placeholder="객체 ID"
+        /><button>찾기</button><input id="source" placeholder="원천 ID" /><button type="button" id="lookup">
+          원천 검색</button
+        ><button type="button" id="random">무작위</button>
+      </form>
+      <div class="bar" style="margin-top: 10px">
+        <select id="stage">
+          <option value="position">상대위치</option>
+          <option value="geometry">기하</option>
+          <option value="semantic">의미</option>
+          <option value="environment">환경</option>
+          <option value="fused" selected>통합 h₀ / h</option>
+          <option value="context">FM 문맥 h₃</option>
+        </select>
+        <label
+          >Top K
+          <select id="count">
+            <option>1</option>
+            <option>3</option>
+            <option selected>5</option>
+            <option>10</option>
+            <option>20</option>
+          </select></label
+        >
+        <label
+          >AE epoch
+          <select id="epoch">
+            <option value="best">검증 최저</option>
+          </select></label
+        >
+        <button id="all">모두</button><button id="none">선택 해제</button><span class="right"></span
+        ><button id="share">URL 복사</button><button id="png">PNG</button><button id="csv">CSV</button>
+      </div>
+      <div class="bar" id="models"></div>
+    </section>
+    <div id="status" role="status"></div>
+    <div class="win" id="work">
+      <aside>
+        <section>
+          <strong>질의 객체</strong><canvas width="520" height="520" id="map"></canvas
+          ><small>북쪽 ↑　500 × 500 m　같은 유형 선택</small>
+          <div id="query"></div>
+        </section>
+      </aside>
+      <div>
+        <div id="notes"></div>
+        <div id="cards" class="track"></div>
+      </div>
+    </div>
+    <div id="dashboard" hidden></div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      fmt = (x, n = 2) => (x == null ? "—" : Number(x).toFixed(n)),
+      esc = (x) =>
+        String(x ?? "결측")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;"),
+      labels = {
+        Raw: "Raw",
+        E0: "FM Init",
+        E1: "FM CL · 60",
+        "E2-15": "FM R3 · 15",
+        "E2-60": "FM R3 · 60",
+        "E3-0": "E3 Init",
+        E3: "E3 Linear",
+        "E4-0": "E4 Init",
+        E4: "E4 Shallow",
+        "E5-0": "E5 Init",
+        E5: "E5 Poly2Vec",
+      },
+      params = new URLSearchParams(location.search),
+      colors = ["#007e72", "#c04c2a", "#6957b3"];
+    let result,
+      tab = params.get("tab") || "search",
+      ticket = 0,
+      dash;
+    for (let j = 0; j <= 60; j++) $("epoch").add(new Option(j, j));
+    for (const id of ["k", "stage", "count", "epoch"]) if (params.has(id)) $(id).value = params.get(id);
+    $("models").innerHTML = Object.entries(labels)
+      .map(
+        ([v, name]) =>
+          '<label><input type="checkbox" value="' +
+          v +
+          '" ' +
+          ((params.get("models") ?? Object.keys(labels).join(",")).split(",").includes(v) ? "checked" : "") +
+          ">" +
+          name +
+          "</label>",
+      )
+      .join("");
+    function settings() {
+      let p = new URLSearchParams();
+      for (const id of ["k", "stage", "count", "epoch"]) p.set(id, $(id).value);
+      p.set(
+        "models",
+        [...document.querySelectorAll("#models :checked")].map((x) => x.value),
+      );
+      p.set("tab", tab);
+      return p;
+    }
+    function updateURL() {
+      if (!result) return;
+      let p = settings();
+      p.set("row", result.query.row);
+      history.replaceState(null, "", "?" + p);
+    }
+    function drawPaths(c, paths, scale, origin, color, width, k) {
+      c.strokeStyle = color;
+      c.fillStyle = color;
+      c.lineWidth = width;
+      c.beginPath();
+      for (const line of paths)
+        line.forEach(([x, y], i) => {
+          let a = origin[0] + x * scale,
+            b = origin[1] - y * scale;
+          if (k === "P") {
+            c.moveTo(a + width, b);
+            c.arc(a, b, width, 0, Math.PI * 2);
+          } else i ? c.lineTo(a, b) : c.moveTo(a, b);
+        });
+      if (k === "B") {
+        c.globalAlpha = 0.24;
+        c.fill("evenodd");
+        c.globalAlpha = 1;
+      }
+      if (k === "P") c.fill();
+      else c.stroke();
+    }
+    function map() {
+      let c = $("map").getContext("2d"),
+        q = result.query,
+        k = $("k").value;
+      c.clearRect(0, 0, 520, 520);
+      for (let pass of [false, true])
+        for (const [j, paths] of result.scene)
+          if ((j === q.row) === pass)
+            drawPaths(c, paths, 1.04, [260, 260], pass ? "#eb4c22" : "#548486", pass ? 5 : 1.8, k);
+      $("scene").value = q.scene;
+      $("entity").value = q.id;
+      $("source").value = q.source;
+      $("query").innerHTML =
+        "<h3>#" + q.id + " · " + q.scene + "</h3>" + esc(q.source) + "<p>" + details(q) + "</p>";
+    }
+    function details(q) {
+      return (
+        "XY " +
+        q.xy.map((x) => fmt(x)).join(", ") +
+        " m<br>" +
+        (q.size != null
+          ? fmt(q.size) + ($("k").value === "B" ? " m²" : " m") + " · " + fmt(q.angle) + "°<br>"
+          : "") +
+        Object.values(q.category).map(esc).join(" / ") +
+        "<br><small>" +
+        Object.entries(q.numeric)
+          .map(([k, x]) => k.replace("building_observed_", "").replace("object_", "") + " " + fmt(x))
+          .join("<br>") +
+        "<br>LC 최다 유형 " +
+        (1 + q.lc.indexOf(Math.max(...q.lc))) +
+        "</small>"
+      );
+    }
+    $("map").onclick = (e) => {
+      let r = e.target.getBoundingClientRect(),
+        x = (e.offsetX / r.width - 0.5) * 500,
+        y = (0.5 - e.offsetY / r.height) * 500,
+        best = Infinity,
+        row;
+      for (let [j, paths] of result.scene)
+        for (let line of paths)
+          for (let i = 0; i < line.length; i++) {
+            let [a, b] = line[i],
+              [u, v] = line[i + 1] || line[i];
+            u -= a;
+            v -= b;
+            let t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v || 1))),
+              d = Math.hypot(x - a - t * u, y - b - t * v);
+            if (d < best) {
+              best = d;
+              row = j;
+            }
+          }
+      load({ row });
+    };
+    function canvas(parent, w, h) {
+      let el = document.createElement("canvas");
+      el.width = w;
+      el.height = h;
+      parent.append(el);
+      return el.getContext("2d");
+    }
+    function comparison(el, r) {
+      let q = result.query,
+        k = $("k").value;
+      el.innerHTML = "<button>질의로</button><b>cos " + fmt(r.score, 5) + "</b>　#" + r.id;
+      el.querySelector("button").onclick = () => load({ row: r.row });
+      let c = canvas(el, 400, 216),
+        max = k === "P" ? 250 : Math.max(1, ...[q, r].flatMap((x) => x.paths.flat(2).map(Math.abs)));
+      for (let [i, x] of [q, r].entries())
+        drawPaths(
+          c,
+          k === "P" ? [[x.xy]] : x.paths,
+          88 / max,
+          [100 + 200 * i, 105],
+          i ? "#007e72" : "#db552a",
+          k === "P" ? 6 : 3,
+          k,
+        );
+      el.insertAdjacentHTML(
+        "beforeend",
+        "<small>" + esc(r.scene) + "<br>" + esc(r.source) + "</small><br>" + details(r),
+      );
+    }
+    function linechart(c, ys, lo, hi, cols = colors) {
+      let w = c.canvas.width,
+        h = c.canvas.height;
+      c.strokeStyle = "#cdd8d4";
+      c.beginPath();
+      c.moveTo(0, h / 2);
+      c.lineTo(w, h / 2);
+      c.stroke();
+      ys.forEach((y, j) => {
+        c.strokeStyle = cols[j];
+        c.lineWidth = 2.7;
+        c.beginPath();
+        y.forEach((v, i) => {
+          let a = 9 + (i * (w - 18)) / (y.length - 1),
+            b = h - 10 - ((v - lo) * (h - 20)) / (hi - lo || 1);
+          i ? c.lineTo(a, b) : c.moveTo(a, b);
+        });
+        c.stroke();
+      });
+    }
+    function table(head, rows) {
+      return (
+        "<table><tr>" +
+        head.map((h) => "<th>" + esc(h) + "</th>").join("") +
+        "</tr>" +
+        rows.map((r) => "<tr>" + r.map((x) => "<td>" + esc(x) + "</td>").join("") + "</tr>").join("") +
+        "</table>"
+      );
+    }
+    function recon(el, p) {
+      let a = result.original,
+        dx = p.xy[0] - a.xy[0],
+        dy = p.xy[1] - a.xy[1],
+        d = Math.hypot(dx, dy);
+      el.insertAdjacentHTML(
+        "beforeend",
+        "<b>위치 오차 " + fmt(d) + " m</b>　Δ (" + fmt(dx) + ", " + fmt(dy) + ")",
+      );
+      let c = canvas(el, 540, 190),
+        t = Math.atan2(-dy, dx);
+      c.strokeStyle = colors[1];
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(270, 95);
+      c.lineTo(270 + 78 * Math.cos(t), 95 + 78 * Math.sin(t));
+      c.stroke();
+      c.fillStyle = colors[0];
+      c.beginPath();
+      c.arc(270, 95, 7, 0, 7);
+      c.fill();
+      c.fillStyle = colors[1];
+      c.beginPath();
+      c.arc(270 + 78 * Math.cos(t), 95 + 78 * Math.sin(t), 6, 0, 7);
+      c.fill();
+      let rows = a.xy.map((x, i) => ["XY"[i] + " (m)", fmt(x), fmt(p.xy[i])]);
+      for (let key in a.category)
+        rows.push([key, a.category[key], key === "CLASS_L6" ? "학습 불가" : p.category[key]]);
+      for (let key in a.numeric)
+        rows.push([
+          key.replace("building_observed_", "").replace("object_", ""),
+          fmt(a.numeric[key]),
+          fmt(p.numeric[key]),
+        ]);
+      el.insertAdjacentHTML("beforeend", table(["항목", "원본", "복원"], rows));
+      for (let [key, title] of [
+        ["mag", "log(1 + 진폭)"],
+        ["phase", "위상 (−π ~ π)"],
+        ["lc", "LC 조성 (0 ~ 1)"],
+      ])
+        if (a[key]) {
+          el.insertAdjacentHTML("beforeend", "<p>" + title + "</p>");
+          linechart(
+            canvas(el, 540, 145),
+            [a[key], p[key]],
+            key === "phase" ? -Math.PI : Math.min(0, ...p[key]),
+            key === "phase" ? Math.PI : key === "lc" ? 1 : Math.max(...a[key], ...p[key]),
+          );
+        }
+      el.insertAdjacentHTML(
+        "beforeend",
+        "<details><summary>LC 22종 값</summary>" +
+          table(
+            ["순번", "원본", "복원"],
+            a.lc.map((x, i) => [i + 1, fmt(x, 4), fmt(p.lc[i], 4)]),
+          ) +
+          "</details>",
+      );
+    }
+    function render() {
+      if (!result || tab === "dash") return;
+      map();
+      $("cards").replaceChildren();
+      $("notes").innerHTML =
+        tab === "search"
+          ? '<p><span class="tag">왼쪽 질의</span> · <b>오른쪽 이웃</b>　같은 축척과 북쪽 기준, POI는 상대위치. 원천별 한 건, 장면 중심 2 km 이상. 후보 ' +
+            result.n.toLocaleString() +
+            "개</p>"
+          : '<p><b>원본</b> / <span class="tag">복원</span>　위치 벡터는 방향을 확대해 표시합니다. AE 학습 Decoder의 Fourier 표본 128개로 원본 도형을 완전히 복원할 수 없습니다. 결측과 POI L6 예측은 평가 제외.</p>';
+      for (let r of result.results) {
+        if (tab === "recon" && !r.rec) continue;
+        let el = document.createElement("article");
+        $("cards").append(el);
+        el.innerHTML = "<h3>" + labels[r.model] + (r.ep == null ? "" : " · e" + r.ep) + "</h3>";
+        if (tab === "recon") {
+          el.className = "rec";
+          recon(el, r.rec);
+        } else
+          for (let n of r.neighbors) {
+            let item = document.createElement("div");
+            el.append(item);
+            item.className = "hit";
+            comparison(item, n);
+          }
+      }
+      if (!$("cards").children.length)
+        $("cards").textContent =
+          tab === "recon" ? "복원은 E3~E5를 선택하세요." : "해당 단계의 모델을 선택하세요.";
+    }
+    async function load(extra = {}) {
+      let id = ++ticket;
+      $("stage").options[1].disabled = $("k").value === "P";
+      if ($("stage").selectedOptions[0].disabled) $("stage").value = "fused";
+      let p = settings();
+      for (let key in extra) p.set(key, extra[key]);
+      if (!Object.keys(extra).length && result) p.set("row", result.query.row);
+      $("status").textContent = "동일 질의를 비교하고 있습니다…";
+      try {
+        let r = await fetch("/api?" + p);
+        if (!r.ok) throw Error(await r.text());
+        let data = await r.json();
+        if (id !== ticket) return;
+        result = data;
+        updateURL();
+        render();
+        $("status").textContent = "평가 장면 · " + result.query.scene + "　/　객체 " + result.query.id;
+      } catch (err) {
+        if (id === ticket) $("status").textContent = "검색 실패 · " + err.message;
+      }
+    }
+    async function dashboard() {
+      if (!dash) dash = await (await fetch("/dash")).json();
+      let div = $("dashboard"),
+        vs = Object.keys(dash.history);
+      div.innerHTML =
+        "<section><h2>학습 경과　0 → 60 epoch</h2>" +
+        vs
+          .map(
+            (v, i) => '<b style="color:' + colors[i] + '">' + labels[v] + " · 선택 e" + dash.best[v] + "</b>",
+          )
+          .join("　　 ") +
+        '<p>유형별 평균과 모달리티별 기여량은 검증 기준입니다. Gradient는 첫 학습 배치에서 측정했습니다.</p><div class="grid" id="plots"></div></section>';
+      for (let key of [
+        "loss",
+        "val_loss",
+        "rank",
+        "val_pos",
+        "val_geo",
+        "val_sem",
+        "val_env",
+        "val_B",
+        "val_R",
+        "val_P",
+        "grad_pos",
+        "grad_geo",
+        "grad_sem",
+        "grad_env",
+        "cos_pos_geo",
+        "cos_sem_env",
+        "lr",
+      ]) {
+        let box = document.createElement("div");
+        $("plots").append(box);
+        let log = key.includes("loss") || key.startsWith("val_") || key.startsWith("grad_");
+        let y = vs.map((v) => dash.history[v].map((r) => r[key])),
+          u = y.map((t) => t.map((v) => (log ? Math.log10(Math.max(v, 1e-12)) : v)));
+        box.innerHTML =
+          "<b>" +
+          key +
+          "</b>" +
+          (log ? " · log₁₀" : "") +
+          "<small>　" +
+          fmt(Math.min(...u.flat()), 3) +
+          " ~ " +
+          fmt(Math.max(...u.flat()), 3) +
+          "</small>";
+        linechart(canvas(box, 560, 172), u, Math.min(...u.flat()), Math.max(...u.flat()));
+        box.insertAdjacentHTML("beforeend", "e60　" + y.map((t) => fmt(t.at(-1), 5)).join(" / "));
+      }
+      div.insertAdjacentHTML(
+        "beforeend",
+        '<section><h3>독립 Ridge · 평가 표본 / Δ = 학습 − 초기</h3><select id="layer"><option value="fused">통합</option><option value="position">위치</option><option value="geometry">기하</option><option value="semantic">의미</option><option value="environment">환경</option><option value="context">FM 문맥</option></select><div id="pt"></div></section><section><h3>파라미터와 객체당 선형 MAC</h3>' +
+          table(
+            ["모델", "유형", "인코더", "기하", "기하 MAC", "인코더 MAC", "디코더", "디코더 MAC"],
+            dash.cost.map((r) => Object.values(r).map((x) => x ?? "—")),
+          ) +
+          "</section>",
+      );
+      $("layer").onchange = () => {
+        let rows = dash.probe.filter((r) => r.stage === $("layer").value);
+        $("pt").innerHTML = table(
+          [
+            "모델",
+            "유형",
+            "거리 m ↓",
+            "Δ m",
+            "축 ° ↓",
+            "Fourier ↑",
+            "주범주 정확도 ↑",
+            "Δ 정확도",
+            "LC TV ↓",
+            "DEM m ↓",
+          ],
+          rows.map((r) => {
+            let init = rows.find((x) => x.model === r.model + "-0" && x.kind === r.kind),
+              key = { B: "A9_acc", R: "ROAD_RANK_acc", P: "CLASS_L3_acc" }[r.kind];
+            const change = (k) => (init && init[k] != null && r[k] != null ? fmt(r[k] - init[k], 4) : "—");
+            return [
+              labels[r.model],
+              r.kind,
+              fmt(r.dist),
+              change("dist"),
+              fmt(r.angle),
+              fmt(r.fourier, 4),
+              fmt(r[key], 4),
+              change(key),
+              fmt(r.lc, 4),
+              fmt(r.object_dem_mean_m_mae),
+            ];
+          }),
+        );
+      };
+      $("layer").onchange();
+    }
+    function switchTo(t) {
+      tab = t;
+      document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
+      $("dashboard").hidden = t !== "dash";
+      $("work").style.display = t === "dash" ? "none" : "grid";
+      $("controls").hidden = t === "dash";
+      $("status").hidden = t === "dash";
+      if (t === "dash") dashboard();
+      else if (t === "recon" && $("stage").value === "context") {
+        $("stage").value = "fused";
+        load();
+      } else render();
+      updateURL();
+    }
+    document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => switchTo(b.dataset.tab)));
+    $("finder").onsubmit = (e) => {
+      e.preventDefault();
+      load({ scene: $("scene").value, id: $("entity").value });
+    };
+    $("lookup").onclick = () => load({ source: $("source").value });
+    $("random").onclick = () => load({ random: 1 });
+    $("k").onchange = () => load({ rowDefault: 1 });
+    for (let key of ["stage", "count", "models", "epoch"]) $(key).onchange = () => load();
+    for (let key of ["all", "none"])
+      $(key).onclick = () => {
+        document.querySelectorAll("#models input").forEach((x) => (x.checked = key === "all"));
+        load();
+      };
+    $("share").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        $("status").textContent = "URL 복사 완료";
+      } catch {
+        prompt("URL", location.href);
+      }
+    };
+    function download(blob, ext) {
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "entity-" + result.query.row + "-" + tab + "." + ext;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    $("csv").onclick = () => {
+      let rows = [["scene", "entity", "stage", "model", "epoch", "rank", "field", "value"]];
+      function flatten(m, ep, j, key, v) {
+        if (v != null && typeof v === "object") {
+          for (let [name, x] of Object.entries(v)) if (name !== "paths") flatten(m, ep, j, key + "." + name, x);
+        } else rows.push([result.query.scene, result.query.id, $("stage").value, m, ep, j, key, v]);
+      }
+      flatten("Query", "", 0, "input", { ...result.query, ...result.original });
+      for (let r of result.results)
+        if (tab === "recon") {
+          if (r.rec) flatten(r.model, r.ep, 0, "pred", r.rec);
+        } else r.neighbors.forEach((n, i) => flatten(r.model, r.ep, i + 1, "neighbor", n));
+      download(
+        new Blob(
+          [
+            "\ufeff" +
+              rows
+                .map((r) => r.map((x) => '"' + String(x ?? "").replaceAll('"', '""') + '"').join(","))
+                .join("\n"),
+          ],
+          { type: "text/csv" },
+        ),
+        "csv",
+      );
+    };
+    $("png").onclick = () => {
+      let cols = [...$("cards").children],
+        img = document.createElement("canvas"),
+        ctx = img.getContext("2d");
+      img.width = 360 * (cols.length + 1);
+      img.height = tab === "search" ? 160 + Number($("count").value) * 264 : 1120;
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, img.width, img.height);
+      ctx.font = "18px sans-serif";
+      ctx.fillStyle = "#15343a";
+      ctx.fillText(result.query.scene + " / " + result.query.id + " · " + $("stage").value, 12, 30);
+      ctx.drawImage($("map"), 12, 65, 322, 322);
+      cols.forEach((el, i) => {
+        let x = 360 * (i + 1);
+        ctx.fillText(el.querySelector("h3").innerText, x, 64);
+        el.querySelectorAll("canvas").forEach((a, j) => {
+          let y = 92 + j * (tab === "search" ? 264 : 182);
+          ctx.drawImage(a, x, y, 323, 155);
+          let line =
+            tab === "search"
+              ? el.querySelectorAll(".hit")[j].innerText.split("\n").slice(1, 5)
+              : [a.previousElementSibling.innerText];
+          line.forEach((s, l) => ctx.fillText(s, x, y + 177 + l * 21, 327));
+        });
+        if (tab === "recon")
+          el.querySelectorAll("tr").forEach((tr, i) => {
+            if (i < 11) ctx.fillText(tr.innerText.replaceAll("\t", "  "), x, 840 + i * 23, 324);
+          });
+      });
+      img.toBlob((b) => download(b, "png"));
+    };
+    switchTo(tab);
+    load(params.has("row") ? { row: params.get("row") } : {});
+  </script>
+</html>

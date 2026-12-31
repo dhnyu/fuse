@@ -248,7 +248,21 @@ class Handler(BaseHTTPRequestHandler):
                         b"/* spatial-controls */",
                         Path(os.environ["SR"], "spatial.js").read_bytes(),
                     )
+                if os.getenv("CX"):
+                    body = body.replace(
+                        b"/* context-controls */",
+                        Path(os.environ["CT"], "context.js").read_bytes(),
+                    )
                 mime = "text/html"
+            elif u.path == "/context" and os.getenv("CX"):
+                import context_view
+
+                body = json.dumps(
+                    context_view.query({k: t[0] for k, t in parse_qs(u.query).items()}),
+                    ensure_ascii=False,
+                    allow_nan=False,
+                ).encode()
+                mime = "application/json"
             elif u.path == "/spatial" and os.getenv("REL"):
                 import spatial_view
 

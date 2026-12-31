@@ -817,7 +817,8 @@
     };
     /* study-controls */
     /* spatial-controls */
+    /* context-controls */
     switchTo(tab);
-    load(params.has("row") ? { row: params.get("row") } : {});
+    if (tab !== "context") load(params.has("row") ? { row: params.get("row") } : {});
   </script>
 </html>

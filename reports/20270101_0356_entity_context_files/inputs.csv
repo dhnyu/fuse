@@ -1,0 +1,10 @@
+split,kind,n,masked,novel,unknownpath
+training,B,738115,147623,147623,
+training,R,78457,15691,15691,
+training,P,1573538,314708,314708,0.0
+validation,B,300190,60038,385,
+validation,R,31843,6369,64,
+validation,P,625900,125180,624,0.0
+evaluation,B,2716363,543273,2340,
+evaluation,R,287604,57521,387,
+evaluation,P,5763072,1152614,5111,5.0

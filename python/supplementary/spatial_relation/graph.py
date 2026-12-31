@@ -36,7 +36,7 @@ def rank(i, n):
 
 
 class Scene:
-    def __init__(self, num):
+    def __init__(self, num, root=root, scenes=scenes):
         self.num = num
         self.center = scenes.loc[num, ["center_x", "center_y"]].to_numpy(float)
         a, e, road = pickle.loads((root / "input" / str(num)).read_bytes())

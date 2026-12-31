@@ -27,10 +27,11 @@ jobs = index[index.scene_id.isin(sc.scene_id)].drop_duplicates("branch_id")
 
 
 def extract(r):
+    members = set(index.scene_id[index.branch_id == r[0]])
     dest = {
         s: root / "input" / str(i)
         for i, s in enumerate(sc.scene_id)
-        if s in set(index.scene_id[index.branch_id == r[0]])
+        if s in members
     }
     if all(x.exists() for x in dest.values()):
         return

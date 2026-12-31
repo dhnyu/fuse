@@ -1,0 +1,7 @@
+{
+ "epochs":60,"max_nodes":80000,"seed":152973715,"replicates":[101,202],
+ "schedule":"AdamW 0.002 warmup 3 cosine to 0.0001 wd=0.0001 clip=1, full FP32",
+ "mask":"20% independently per type, same held-out targets for all runs. fixed split-specific masks, train mask changes per epoch.",
+ "choice":"Min validation loss for checkpoint; lowest primary G7 validation loss among C2-C5 for graph/ablation, best attention and C0 C1b C3 repeated, compare held-out attributes and costs separately. Graph by same validation objective. Keep R3 as control for ablation and E8 initialization. Ties earliest.",
+ "block":"western 10% Training centers held out, exclude adjacent scenes and all shared sources, upstream E8 remains frozen"
+}

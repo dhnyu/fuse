@@ -3,9 +3,10 @@
 import json
 from urllib.parse import parse_qs, urlsplit
 
-from graph import root
+from fuse_paths import browser_target
 from playwright.sync_api import sync_playwright
 
+origin,root=browser_target("spatial_relation")
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=["--no-sandbox"])
     p = b.new_page(
@@ -31,7 +32,7 @@ with sync_playwright() as pw:
     def url():
         return parse_qs(urlsplit(p.url).query)
 
-    run(lambda: p.goto("http://127.0.0.1:8953/?tab=relation&srScene=1127&srEntity=844"))
+    run(lambda: p.goto(origin+"?tab=relation&srScene=1127&srEntity=844"))
     p.wait_for_selector("#srCity")
     p.screenshot(path=root / "overview.png")
     for j, count in enumerate([4, 3, 3, 4, 2, 2, 3]):

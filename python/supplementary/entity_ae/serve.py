@@ -303,4 +303,4 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    HTTPServer(("127.0.0.1", 8953), Handler).serve_forever()
+    HTTPServer(("127.0.0.1", int(os.environ.get("FUSE_PORT", "8953"))), Handler).serve_forever()

@@ -41,10 +41,11 @@ def gallery(s):
     return n, idx, loc
 
 
-def prep(s):
+def prep(s, graph="7"):
+    prefix = s if graph=="7" else s+"G"+graph
     _n, idx, _loc = gallery(s)
-    x = array(s, "7x")
-    j = array(s, "7y")
+    x = array(s, graph+"x")
+    j = array(s, graph+"y")
     a = x.searchsorted(idx)
     b = x.searchsorted(idx, "right")
     count = b - a
@@ -65,9 +66,9 @@ def prep(s):
             [0, 10, 30, 100, 300, 1000, 3000], array(s, "size")[dest]
         ),
         "shape": np.searchsorted([1, 2, 4, 5, 8, 16, 32], array(s, "shape")[dest]),
-        "distance": np.searchsorted([0, 5, 10, 25, 50], array(s, "7d")[p]),
+        "distance": np.searchsorted([0, 5, 10, 25, 50], array(s, graph+"d")[p]),
         "direction": dirs,
-        "topology": array(s, "7bit")[p],
+        "topology": array(s, graph+"bit")[p],
     }
     from scipy.sparse import save_npz
 
@@ -77,8 +78,8 @@ def prep(s):
             shape=(len(idx), int(cat.max()) + 1),
             dtype=np.float32,
         )
-        save_npz(base / (s + k + ".npz"), z)
-    np.save(base / (s + "sem.npy"), sem[idx])
+        save_npz(base / (prefix + k + ".npz"), z)
+    np.save(base / (prefix + "sem.npy"), sem[idx])
 
 
 @lru_cache
@@ -119,8 +120,12 @@ def order(row, ok, k=20):
     return ids[np.argsort(-row[ids], kind="stable")]
 
 
-def run(name):
-    dest = artifacts(name) / "search.csv"
+def run(name, both=False, output_dir=None):
+    dest = base / "metrics" / (name+".search.csv") if both else artifacts(name) / "search.csv"
+    if output_dir is not None:
+        if not both:
+            raise ValueError("A staging directory requires both evaluation graphs")
+        dest = output_dir / dest.name
     if dest.exists():
         return
     records = []
@@ -128,6 +133,9 @@ def run(name):
     cfg = config(name)
     for s in ["validation", "evaluation"]:
         n, idx, loc, centers, y, hist = data(s)
+        if both:
+            from scipy.sparse import load_npz
+            hist = {**hist, **{"G4_"+k:load_npz(base/(s+"G4"+k+".npz")) for k in hist}}
         h = array(s, "h" if cfg["pre"] else "h0")[idx]
         for ep in sorted(set(states(name).values())):
             layers = np.load(panel_file(name, ep, s), mmap_mode="r")[0][:, loc]
@@ -225,7 +233,7 @@ def run(name):
                                 )
                             )
             print(name, s, ep, flush=True)
-    pd.DataFrame(diag).to_csv(artifacts(name) / "layers.csv", index=False)
+    pd.DataFrame(diag).to_csv(dest.with_suffix(".layers.csv") if both else artifacts(name) / "layers.csv", index=False)
     pd.DataFrame(records).to_csv(dest, index=False)
 
 

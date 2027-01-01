@@ -1,5 +1,6 @@
 """Extract frozen FM layers from complete scenes using the earlier inspector's edge split."""
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -8,15 +9,31 @@ import ablation5_runtime as rt
 import numpy as np
 import pandas as pd
 import torch
+import yaml
 from ablation5_models import encoder
 from data import device, frame, ip, kinds, load, raw
+from fuse_paths import path as data_path
 from panel import indices, legacy, path, splits, stages
 
 
 def network(model):
-    c, p, _ = rt.parameters("FM")
+    # Retain the FM manifest and materializer. Resolve its two historical paths
+    # relative to the dataset recorded in that same ablation configuration.
+    run = rt.config()
+    original = Path(run["output_root"]).parents[1]
+    s10 = data_path("D", Path(run["s10_root"]).relative_to(original))
+    body = json.loads((s10 / "model_manifest.json").read_text())["body"]
+    spec = next(m for m in body["models"] if m["configuration_id"] == run["reuse"]["FM"])
+    config = rt.ROOT / "config"
+    c = rt.materialize_hyperparameter_configuration(
+        spec["scientific_configuration"]["content"],
+        yaml.safe_load((config / "training.yml").read_text()),
+        yaml.safe_load((config / "model_inputs.yml").read_text()),
+    )
+    assert c["model"]["model"]["d"] == c["model"]["model"]["d_c"] == 256
+    categories = data_path("D", Path(body["roots"]["categories"]).relative_to(original))
     net = encoder(
-        c["model"], rt.validate_vocabulary_contract(rt.build_vocabulary(p["categories"])), "FM"
+        c["model"], rt.validate_vocabulary_contract(rt.build_vocabulary(categories)), "FM"
     )
     base = Path(os.environ["BASE"])
     file = {

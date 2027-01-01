@@ -1,0 +1,11 @@
+table,runs,rows,groups,three_seed_groups,reference_groups
+attention,32,189,75,57,18
+cost,32,32,12,10,2
+effects,12,4320,1440,1440,0
+history,32,1952,732,610,122
+layers,32,1512,600,456,144
+overlap,12,49248,16416,16416,0
+prediction,32,9600,3600,3000,600
+probes,32,10752,4144,3304,840
+readings,32,60792,21352,19720,1632
+retrieval,32,27936,10464,8736,1728

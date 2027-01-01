@@ -1,0 +1,61 @@
+{
+  "recorded": "2027-01-01T07:11:05+09:00",
+  "basis": "Stage 2.1-C paired validation, costs and graph size. The prior experiment already saw Evaluation.",
+  "name": "C5-3L_4_3_1_152973715_all",
+  "epoch": 60,
+  "state": "best",
+  "graph": "G4",
+  "relation": 3,
+  "mode": "U",
+  "ties": "T0",
+  "alternatives": [
+    "C5-3L R2 near-equivalent",
+    "C4 R3 light comparison",
+    "same architecture Init"
+  ],
+  "decision_notes": [
+    "G4 C5-3L R3 minimized three-seed validation loss and had the highest POI exact path accuracy amongst compared three-seed models.",
+    "Retain R3 with no extra weights. R3 versus R2 sign varies by seed and direction decoding does not consistently favor R3.",
+    "U avoids independent graph copies and has lower linear squared error than LOO on the seven G4 neighborhood distributions. LOO remains the control for self-semantic leakage.",
+    "T0 keeps training topology. Tall costs more than twice the training edges and reduces same-label POI semantic retrieval agreement on validation, despite a small prediction gain.",
+    "Retain Init. It has lower G4 same-meaning neighborhood TV and better readouts for several neighborhood distributions."
+  ],
+  "validation_mean_loss": 0.872112631797791,
+  "paired_deltas": [
+    -0.000108239551385281,
+    -0.000458911061286926,
+    0.000159285962581635
+  ],
+  "linear_validation": {
+    "U": {
+      "type": 0.0791001121203104,
+      "distance": 0.152377595504125,
+      "direction": 0.174792061249415,
+      "topology": 0.0622126758098602,
+      "building": 0.405821998914083,
+      "road": 0.168701276183128,
+      "poi": 0.470749626557032
+    },
+    "LOO": {
+      "type": 0.0824563751618067,
+      "distance": 0.15606685479482,
+      "direction": 0.176063279310862,
+      "topology": 0.0629005419711272,
+      "building": 0.408703903357188,
+      "road": 0.170756836732229,
+      "poi": 0.470966835816701
+    }
+  },
+  "inputs": {
+    "layers.csv": "29c2783fe5651ed63388ab5959581dd2c586676a670effd2d38c861470d221cc",
+    "retrieval.csv": "7e87892d71676b235c7f944884792beac6adc7a75827d293f60e51e04aa1374a",
+    "probe.csv": "5c28ae33df1efcee9f1ca56e4ad594559dc203bf51cb18e0d46e28faaf088972",
+    "architecture.csv": "742d9e6eb24fd2e8585337c0555ccaee9ac6df6ac3dcdc1f4c71120207580099",
+    "native.csv": "73b290f73ba8afa898887981d0f4a05df4e7d810fdd8a6a2e5a00687d9a96a3e",
+    "neighborhood.csv": "cd5416d9aef8cd115ec86becb7a025fd8c4ef04464d3505cee4a467da445bc5a",
+    "sensitivity.csv": "2d0336645c05b612216c2b6691d4c4d045621a2e5191badd7bf57a03d805a182",
+    "stability.csv": "b5c2a159d711722c1c28e36a95c6442b85c1fa42922e38bb7c4d66dae4dc1fc4",
+    "paired.csv": "cffd9f22a72ce05c176852d90ebb6a280050d6933bd7fc0388167bd42f604a69",
+    "unmasked.csv": "dca153bbaa9ddd2e3734d21e07b50e1a15602194f9c88bc6829f9a5086323043"
+  }
+}

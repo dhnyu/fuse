@@ -1,0 +1,16 @@
+{
+  "name": "C5-3L_4_3_1_152973715_all",
+  "graph": "G4",
+  "radius_m": 50,
+  "knn": 8,
+  "relation": 3,
+  "graph_ties": "T0",
+  "seed": 152973715,
+  "state": "best",
+  "epoch": 60,
+  "mode": "U",
+  "E8": "E8-96 Trained e60 GS",
+  "encoder": 140052,
+  "context": 52464,
+  "validation": 0.8721787060300509
+}

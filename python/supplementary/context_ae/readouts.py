@@ -58,7 +58,8 @@ def small_gpu(x, y, ok, n, b, cat, dev):
         return model(X[n:]).cpu(), chosen
 
 
-def read(name, k, dev="cpu"):
+def read(name, k, dev="cpu", output_dir=None):
+    output_dir = artifacts(name) if output_dir is None else output_dir
     kind = "BRP".index(k)
     ix, tasks, groups = panel_data(k)
     ids = [panels(s)[kind] for s in splits]
@@ -165,9 +166,9 @@ def read(name, k, dev="cpu"):
                 out.extend(rec.values())
                 print(name, k, ep, stage, method, flush=True)
     pd.DataFrame(opts, columns=["ep", "stage", "method", "key", "choice"]).to_csv(
-        artifacts(name) / ("params" + k + ".csv"), index=False
+        output_dir / ("params" + k + ".csv"), index=False
     )
-    pd.DataFrame(out).to_csv(artifacts(name) / ("probe" + k + ".csv"), index=False)
+    pd.DataFrame(out).to_csv(output_dir / ("probe" + k + ".csv"), index=False)
 
 
 if __name__ == "__main__":

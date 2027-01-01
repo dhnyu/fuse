@@ -12,7 +12,9 @@ import shapely as sh
 from graph import Scene, rank, settings
 from scipy.sparse import csr_matrix
 
-base = Path(os.environ["CX"])
+from fuse_paths import path
+
+base = path("CX")
 frame = pd.read_csv(base / "scenes.csv")
 offset = {"training": 0, "validation": 2421, "evaluation": 3421}
 

@@ -3,8 +3,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-dest = Path(os.environ["CX"]) / "proof"
-dest.mkdir(exist_ok=True)
+from fuse_paths import browser_target
+
+origin, dest = browser_target("context_ae")
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=["--no-sandbox"])
     p = b.new_page(
@@ -35,7 +36,7 @@ with sync_playwright() as pw:
     def choose(id, n):
         return run(lambda: p.select_option("#cx" + id, index=n))
 
-    url = "http://127.0.0.1:8953/?tab=context"
+    url = origin + "?tab=context"
     first = run(lambda: p.goto(url))
     for i, count in enumerate([4, 5, 5, 4, 4, 4]):
         v = first if not i else choose("preset", i)

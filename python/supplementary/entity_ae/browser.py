@@ -3,8 +3,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-proof = Path(os.environ["AE"]) / "proof"
-proof.mkdir(exist_ok=True)
+from fuse_paths import browser_target
+
+origin, proof = browser_target("entity_ae")
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=["--no-sandbox"])
     p = b.new_page(
@@ -29,7 +30,7 @@ with sync_playwright() as pw:
         p.screenshot(path=proof / (n + ".png"))
         print(n, p.url)
 
-    loaded(lambda: p.goto("http://127.0.0.1:8953/"))
+    loaded(lambda: p.goto(origin + ""))
     assert p.locator("article").count() == 11
     shot("search")
     q = p.input_value("#entity")

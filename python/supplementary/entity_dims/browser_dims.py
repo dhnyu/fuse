@@ -3,8 +3,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-proof = Path(os.environ["ED"]) / "proof"
-proof.mkdir(exist_ok=True)
+from fuse_paths import browser_target
+
+origin, proof = browser_target("entity_dims")
 with sync_playwright() as w:
     b = w.chromium.launch(args=["--no-sandbox"])
     p = b.new_page(viewport={"width": 1640, "height": 1120})
@@ -25,7 +26,7 @@ with sync_playwright() as w:
         p.screenshot(path=proof / (name + ".png"))
         print(name, p.url)
 
-    check(lambda: p.goto("http://127.0.0.1:8953/?mode=width&stage=fused&count=3&k=B"))
+    check(lambda: p.goto(origin + "?mode=width&stage=fused&count=3&k=B"))
     shot("dimensions")
     query = p.input_value("#entity")
     for mode, n in [

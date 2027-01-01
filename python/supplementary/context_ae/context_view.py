@@ -185,9 +185,10 @@ def decode(net, z, d, a):
     return out
 
 
-def mapdata(s, id, g, p):
+def mapdata(s, id, g, p, d=None, extra=()):
     j, a = where(s, id)
-    d = data(s, j, g, True)
+    if d is None:
+        d = data(s, j, g, True)
     rows, geom = gis(s, j)
     xy = d.xy.numpy()
     center = xy[a]
@@ -216,6 +217,8 @@ def mapdata(s, id, g, p):
         | (ring == 1)
         | (ring == -1)
     )[0]
+    if extra:
+        ids0=np.union1d(ids0,sorted(extra))
     points = [
         [
             int(i),
@@ -311,8 +314,8 @@ def live(s, name, ep, masked, subset):
     q = np.array(subset)
     nodes = np.unique(q)
     for j in range(depths[cfg["arch"]]):
-        a = x.searchsorted(nodes)
-        b = x.searchsorted(nodes, "right")
+        a = x.searchsorted(nodes.astype(x.dtype))
+        b = x.searchsorted(nodes.astype(x.dtype), "right")
         e = np.concatenate([np.arange(l, r) for l, r in zip(a, b)])
         nodes = np.union1d(nodes, y[e])
     h = torch.from_numpy(array(s, "h" if cfg["pre"] else "h0")[nodes])
@@ -371,6 +374,12 @@ def dashboard():
 
 @torch.inference_mode()
 def query(p):
+    if "cases" in p:
+        file=base/"examples.json"
+        return json.loads(file.read_text()) if file.exists() else []
+    if "panels" in p and len(json.loads(p["panels"])[0])==5:
+        from view_final import compare
+        return compare(p)
     if "list" in p:
         return names()
     if "stats" in p:

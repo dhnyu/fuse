@@ -9,7 +9,8 @@ from pathlib import Path
 import pandas as pd
 from batches import config, key
 from links import base
-from network import depths
+# Keep the Stage 2.1-B selection set fixed when new depths are added.
+depths = ("C0", "C1a", "C1b", "C2", "C3", "C3-3L", "C4", "C5", "C5-3L")
 
 
 def ready(name):

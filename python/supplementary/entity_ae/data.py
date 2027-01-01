@@ -9,9 +9,11 @@ import numpy as np
 import pandas as pd
 import torch
 
-root = Path(os.environ["AE"])
-ip = Path(os.environ["IP"])
-w = Path(os.environ["W"])
+from fuse_paths import path
+
+root = path("AE", required=False)
+ip = path("IP", required=False)
+w = path("W", required=False)
 from encoder import group as parts
 from encoder import names as kinds
 
@@ -19,7 +21,12 @@ seed = 152973715
 
 
 def device(rank):
-    h = open(Path(os.environ["D"]) / f"runtime/gpu_locks/gpu{rank}.lock", "a+")  # noqa: SIM115 - returned handle holds the lock
+    if os.environ.get("FUSE_DEVICE") != "gpu" or rank != 0:
+        raise RuntimeError("Request GPU 0 via run_worker.sh")
+    if "FUSE_GPU_LOCK_FD" in os.environ:
+        h = os.fdopen(os.dup(int(os.environ["FUSE_GPU_LOCK_FD"])), "a+")
+    else:
+        h = (path("FUSE_RUNTIME_ROOT") / "gpu0.lock").open("a+")
     fcntl.flock(h, fcntl.LOCK_EX | fcntl.LOCK_NB)
     torch.cuda.set_device(rank)
     torch.manual_seed(seed)

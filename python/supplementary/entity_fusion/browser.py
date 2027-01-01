@@ -3,8 +3,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-proof = Path(os.environ["CF"]) / "proof"
-proof.mkdir(exist_ok=True)
+from fuse_paths import browser_target
+
+origin, proof = browser_target("entity_fusion")
 with sync_playwright() as w:
     b = w.chromium.launch(args=["--no-sandbox"])
     p = b.new_page(
@@ -42,7 +43,7 @@ with sync_playwright() as w:
             p.screenshot(path=proof / (label + ".png"))
         print(label, p.url[:110])
 
-    loaded(lambda: p.goto("http://127.0.0.1:8953/?mode=auditFlow&k=B&count=5"))
+    loaded(lambda: p.goto(origin + "?mode=auditFlow&k=B&count=5"))
     click("#buildingCase")
     assert p.locator("article").count() == 8
     assert p.evaluate("result.results[1].neighbors[1].row") == 2463161
